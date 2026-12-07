@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NTET Daily Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FDFBF7;
+    --card: #FFFFFF;
+    --ink: #2A1B3A;
+    --ink-soft: #5B4A6A;
+    --muted: #8A7E95;
+    --accent: #D88E73;
+    --accent-soft: #FBE9E0;
+    --correct: #4A8A6A;
+    --correct-soft: #E4F2EA;
+    --wrong: #B5546A;
+    --wrong-soft: #F8E4E8;
+    --border: #EEE7E0;
+    --shadow: 0 2px 12px rgba(42, 27, 58, 0.06);
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      /* keep light-mode look — quiz reads best on bright background */
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 16px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .wrap { width: 100%; max-width: 560px; }
+
+  /* Header */
+  header { text-align: center; padding: 20px 8px 14px; }
+  .brand {
+    font-family: 'Crimson Text', serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 4px;
+  }
+  .unit {
+    font-family: 'Crimson Text', serif;
+    font-size: 24px;
+    color: var(--ink);
+    margin: 0;
+    font-weight: 600;
+  }
+  .sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 4px 0 0;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    margin: 10px 0 20px;
+    padding: 0 4px;
+  }
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    width: 20%;
+    transition: width 0.4s ease;
+  }
+  .progress-text {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 24px 20px 20px;
+    border: 1px solid var(--border);
+  }
+  .q {
+    font-family: 'Crimson Text', serif;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0 0 20px;
+  }
+  @media (min-width: 420px) { .q { font-size: 24px; } }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    line-height: 1.35;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .opt:disabled { cursor: default; }
+  .opt-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .opt-text { flex: 1; }
+  .opt-icon { flex-shrink: 0; width: 22px; height: 22px; opacity: 0; transition: opacity 0.2s; }
+
+  .opt.correct {
+    background: var(--correct-soft);
+    border-color: var(--correct);
+    color: var(--ink);
+  }
+  .opt.correct .opt-label {
+    background: var(--correct);
+    color: #FFF;
+    border-color: var(--correct);
+  }
+  .opt.correct .opt-icon { opacity: 1; color: var(--correct); }
+
+  .opt.wrong {
+    background: var(--wrong-soft);
+    border-color: var(--wrong);
+    color: var(--ink);
+  }
+  .opt.wrong .opt-label {
+    background: var(--wrong);
+    color: #FFF;
+    border-color: var(--wrong);
+  }
+  .opt.wrong .opt-icon { opacity: 1; color: var(--wrong); }
+
+  .opt.correct-reveal {
+    background: var(--correct-soft);
+    border-color: var(--correct);
+  }
+  .opt.correct-reveal .opt-label {
+    background: var(--correct);
+    color: #FFF;
+    border-color: var(--correct);
+  }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--correct-soft); color: #2F5A47; border-left: 3px solid var(--correct); }
+  .feedback.wrong { background: var(--wrong-soft); color: #7A2E42; border-left: 3px solid var(--wrong); }
+  .feedback-head {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  /* Next button */
+  .next-wrap {
+    margin-top: 18px;
+    display: none;
+  }
+  .next-wrap.show { display: block; }
+  .next-btn {
+    width: 100%;
+    min-height: 54px;
+    background: var(--ink);
+    color: #FFF;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.2s ease;
+  }
+  .next-btn:hover { background: #3E2B52; }
+  .next-btn:active { transform: scale(0.98); }
+
+  /* Result screen */
+  .result {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .result-emoji { font-size: 48px; margin-bottom: 8px; }
+  .result-score {
+    font-family: 'Crimson Text', serif;
+    font-size: 64px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+    margin: 4px 0 2px;
+  }
+  .result-score-total {
+    font-family: 'Crimson Text', serif;
+    font-size: 24px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .result-label {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 10px 0 20px;
+  }
+  .result-headline {
+    font-family: 'Crimson Text', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+  .result-tip {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 auto;
+    max-width: 420px;
+  }
+  .result-actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .result-btn {
+    min-height: 48px;
+    padding: 0 22px;
+    background: var(--card);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .result-btn.primary {
+    background: var(--ink);
+    color: #FFF;
+    border-color: var(--ink);
+  }
+
+  /* Review breakdown */
+  .review { margin-top: 22px; text-align: left; }
+  .review-head {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .review-item {
+    padding: 10px 12px;
+    border-left: 3px solid var(--border);
+    margin-bottom: 8px;
+    font-size: 14px;
+    background: var(--bg);
+    border-radius: 0 8px 8px 0;
+  }
+  .review-item.r-correct { border-left-color: var(--correct); }
+  .review-item.r-wrong { border-left-color: var(--wrong); }
+  .review-item .r-q { color: var(--ink-soft); margin-bottom: 2px; }
+  .review-item .r-a { color: var(--ink); font-weight: 500; }
+
+  /* Footer */
+  footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  footer .ntet {
+    font-family: 'Crimson Text', serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .fade-in { animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NTET Daily Quiz</p>
+    <h1 class="unit">Unit 1 · Teaching &amp; Training</h1>
+    <p class="sub">Sample · 5 questions · 2 minutes</p>
+  </header>
+
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-text" id="progress-text">QUESTION 1 OF 5</div>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <footer>
+    <span class="ntet">NTET Online · Dr. Vimal Vijayan</span>
+    ntetonline@gmail.com · +91 70128 98502
+  </footer>
+</div>
+
+<script>
+  const QUESTIONS = [
+    {
+      q: "Who defined teaching as “a form of interpersonal influence aimed at changing the behaviour potential of another person”?",
+      options: ["B. F. Skinner", "N. L. Gage", "Jean Piaget", "John Dewey"],
+      correct: 1,
+      explanation: "N. L. Gage (1963), in Handbook of Research on Teaching, offered this classic definition. Three key words: interpersonal, influence, behaviour potential."
+    },
+    {
+      q: "Microteaching was first developed in 1963 at which university?",
+      options: ["Harvard University", "Columbia University", "Stanford University", "Cambridge University"],
+      correct: 2,
+      explanation: "Dwight W. Allen pioneered microteaching at Stanford University in 1963 as a scaled-down training format for teacher education."
+    },
+    {
+      q: "The standard microteaching cycle is characterised by:",
+      options: [
+        "2 to 5 minutes with 2 to 5 pupils",
+        "5 to 10 minutes with 5 to 10 pupils",
+        "10 to 15 minutes with 10 to 15 pupils",
+        "20 to 30 minutes with a full class"
+      ],
+      correct: 1,
+      explanation: "A microteaching encounter runs 5–10 minutes with 5–10 pupils, focused on ONE teaching skill at a time — the distinguishing feature."
+    },
+    {
+      q: "In Jackson’s three-phase model, which phase involves PLANNING and preparation before classroom delivery?",
+      options: ["Interactive", "Pre-active", "Post-active", "Reflective"],
+      correct: 1,
+      explanation: "Jackson (1966) distinguished three phases: Pre-active (planning) → Interactive (delivery) → Post-active (evaluation and reflection)."
+    },
+    {
+      q: "Who is the main proponent of the Reflective Level of Teaching?",
+      options: ["J. F. Herbart", "H. C. Morrison", "Hunt", "B. S. Bloom"],
+      correct: 2,
+      explanation: "Three Levels of Teaching: Memory (Herbart) → Understanding (Morrison) → Reflective (Hunt). Reflective is the highest, focused on independent problem-solving."
+    }
+  ];
+
+  const ICONS = {
+    check: '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    cross: '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+  };
+
+  const state = { idx: 0, score: 0, answers: [] };
+  const container = document.getElementById('quiz-container');
+  const progressFill = document.getElementById('progress-fill');
+  const progressText = document.getElementById('progress-text');
+  const progressWrap = document.getElementById('progress-wrap');
+
+  function letter(i) { return String.fromCharCode(65 + i); }
+
+  function renderQuestion() {
+    const q = QUESTIONS[state.idx];
+    progressFill.style.width = ((state.idx) / QUESTIONS.length * 100) + '%';
+    progressText.textContent = `QUESTION ${state.idx + 1} OF ${QUESTIONS.length}`;
+
+    container.innerHTML = `
+      <div class="card fade-in">
+        <p class="q">${q.q}</p>
+        <div class="options" id="options">
+          ${q.options.map((opt, i) => `
+            <button class="opt" data-i="${i}">
+              <span class="opt-label">${letter(i)}</span>
+              <span class="opt-text">${opt}</span>
+              ${ICONS.check}
+            </button>
+          `).join('')}
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <div class="next-wrap" id="next-wrap">
+          <button class="next-btn" id="next-btn">${state.idx === QUESTIONS.length - 1 ? 'See my score →' : 'Next question →'}</button>
+        </div>
+      </div>
+    `;
+
+    const optButtons = container.querySelectorAll('.opt');
+    optButtons.forEach(btn => {
+      btn.addEventListener('click', () => handleAnswer(parseInt(btn.dataset.i, 10)));
+    });
+    document.getElementById('next-btn').addEventListener('click', advance);
+  }
+
+  function handleAnswer(chosen) {
+    const q = QUESTIONS[state.idx];
+    const isCorrect = chosen === q.correct;
+    if (isCorrect) state.score++;
+    state.answers.push({ q: q.q, chosen, correct: q.correct, isCorrect });
+
+    const optButtons = container.querySelectorAll('.opt');
+    optButtons.forEach((btn, i) => {
+      btn.disabled = true;
+      if (i === chosen) {
+        btn.classList.add(isCorrect ? 'correct' : 'wrong');
+        if (!isCorrect) {
+          btn.querySelector('.opt-icon').outerHTML = ICONS.cross.replace('class="opt-icon"', 'class="opt-icon" style="opacity:1"');
+        }
+      }
+      if (i === q.correct && !isCorrect) {
+        btn.classList.add('correct-reveal');
+      }
+    });
+
+    const feedback = document.getElementById('feedback');
+    feedback.classList.add('show', isCorrect ? 'correct' : 'wrong');
+    feedback.innerHTML = `
+      <div class="feedback-head">${isCorrect ? '✓ Correct' : '✗ Not quite — correct answer: ' + letter(q.correct)}</div>
+      <div>${q.explanation}</div>
+    `;
+
+    document.getElementById('next-wrap').classList.add('show');
+
+    // progress bar inches forward on answer so the student sees acknowledgement
+    progressFill.style.width = ((state.idx + 1) / QUESTIONS.length * 100) + '%';
+  }
+
+  function advance() {
+    if (state.idx < QUESTIONS.length - 1) {
+      state.idx++;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      renderResult();
+    }
+  }
+
+  function tipFor(score, total) {
+    const pct = score / total;
+    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks on today\'s Unit 1 set. Keep this pace through the week — tomorrow\'s questions will stretch into the behaviourist school (Thorndike, Pavlov, Skinner).' };
+    if (pct >= 0.8) return { emoji: '🌟', head: 'Excellent.', tip: 'Strong grasp of Unit 1. One revision point: re-read the question you missed before tomorrow\'s session — the examiner reuses this exact style of wording.' };
+    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Revisit the two cards on the topics you missed — Day 01–04 of the WhatsApp Daily Cards series covers each one in a single line you can memorise.' };
+    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'You have the foundation but need a second pass. Re-read Unit 1 Chapter 1 (Teaching & Training) in your NTET notes, then retake this quiz tomorrow.' };
+    return { emoji: '💪', head: 'Fresh start tomorrow.', tip: 'Unit 1 Chapter 1 needs a fuller read — start with the four Day 01–04 cards, they distil the examiner-favourite facts. Retake the quiz once you\'ve been through them.' };
+  }
+
+  function renderResult() {
+    progressFill.style.width = '100%';
+    progressWrap.style.display = 'none';
+    const t = tipFor(state.score, QUESTIONS.length);
+
+    const review = state.answers.map((a, i) => `
+      <div class="review-item r-${a.isCorrect ? 'correct' : 'wrong'}">
+        <div class="r-q">Q${i + 1}. ${a.isCorrect ? '✓' : '✗'}</div>
+        <div class="r-a">${a.isCorrect ? 'Correct' : 'You chose ' + letter(a.chosen) + ' · correct was ' + letter(a.correct)}</div>
+      </div>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="result fade-in">
+        <div class="result-emoji">${t.emoji}</div>
+        <div><span class="result-score">${state.score}</span><span class="result-score-total">/${QUESTIONS.length}</span></div>
+        <p class="result-label">Your Score</p>
+        <h2 class="result-headline">${t.head}</h2>
+        <p class="result-tip">${t.tip}</p>
+        <div class="result-actions">
+          <button class="result-btn primary" id="retake">Retake quiz</button>
+        </div>
+        <div class="review">
+          <div class="review-head">Your answers</div>
+          ${review}
+        </div>
+      </div>
+    `;
+    document.getElementById('retake').addEventListener('click', () => {
+      state.idx = 0; state.score = 0; state.answers = [];
+      progressWrap.style.display = '';
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  renderQuestion();
+</script>
+</body>
+</html>
