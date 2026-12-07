@@ -338,8 +338,8 @@
 <div class="wrap">
   <header>
     <p class="brand">NTET Daily Quiz</p>
-    <h1 class="unit">Unit 1 · Teaching &amp; Training</h1>
-    <p class="sub">Sample · 5 questions · 2 minutes</p>
+    <h1 class="unit">Unit 1.1 · Teaching Foundations</h1>
+    <p class="sub">Day 05 · 5 questions · 2 min</p>
   </header>
 
   <div class="progress-wrap" id="progress-wrap">
@@ -358,39 +358,34 @@
 <script>
   const QUESTIONS = [
     {
-      q: "Who defined teaching as “a form of interpersonal influence aimed at changing the behaviour potential of another person”?",
-      options: ["B. F. Skinner", "N. L. Gage", "Jean Piaget", "John Dewey"],
+      q: "John Dewey compared teaching to which activity in his classic definition?",
+      options: ["Mentoring", "Selling", "Sculpting", "Coaching"],
       correct: 1,
-      explanation: "N. L. Gage (1963), in Handbook of Research on Teaching, offered this classic definition. Three key words: interpersonal, influence, behaviour potential."
+      explanation: "Dewey said: “Teaching is like selling — no one has sold unless someone has bought; no one has taught unless someone has learnt.” Teaching is complete only when learning occurs."
     },
     {
-      q: "Microteaching was first developed in 1963 at which university?",
-      options: ["Harvard University", "Columbia University", "Stanford University", "Cambridge University"],
+      q: "In Herbart's five formal steps, the step IMMEDIATELY AFTER “Association” is:",
+      options: ["Preparation", "Presentation", "Generalisation", "Application"],
       correct: 2,
-      explanation: "Dwight W. Allen pioneered microteaching at Stanford University in 1963 as a scaled-down training format for teacher education."
+      explanation: "Herbart's sequence: Preparation → Presentation → Association → Generalisation → Application. Mnemonic: “Please Present And Give Applications.”"
     },
     {
-      q: "The standard microteaching cycle is characterised by:",
-      options: [
-        "2 to 5 minutes with 2 to 5 pupils",
-        "5 to 10 minutes with 5 to 10 pupils",
-        "10 to 15 minutes with 10 to 15 pupils",
-        "20 to 30 minutes with a full class"
-      ],
+      q: "Morrison's five-step unit teaching method BEGINS with which step?",
+      options: ["Presentation", "Exploration", "Assimilation", "Recitation"],
       correct: 1,
-      explanation: "A microteaching encounter runs 5–10 minutes with 5–10 pupils, focused on ONE teaching skill at a time — the distinguishing feature."
+      explanation: "Morrison's cycle (E→P→A→O→R) opens with Exploration — a pre-test to establish what learners already know. Mastery is required before the next unit."
     },
     {
-      q: "In Jackson’s three-phase model, which phase involves PLANNING and preparation before classroom delivery?",
-      options: ["Interactive", "Pre-active", "Post-active", "Reflective"],
-      correct: 1,
-      explanation: "Jackson (1966) distinguished three phases: Pre-active (planning) → Interactive (delivery) → Post-active (evaluation and reflection)."
+      q: "In Anderson & Krathwohl's revised Bloom's taxonomy, which is a HIGHER-order thinking skill (HOTS)?",
+      options: ["Remember", "Understand", "Apply", "Create"],
+      correct: 3,
+      explanation: "LOTS = Remember, Understand, Apply. HOTS = Analyse, Evaluate, Create. The revised taxonomy placed Create at the pinnacle, replacing Synthesis."
     },
     {
-      q: "Who is the main proponent of the Reflective Level of Teaching?",
-      options: ["J. F. Herbart", "H. C. Morrison", "Hunt", "B. S. Bloom"],
+      q: "Ryan's Pattern Z, in “Characteristics of Teachers” (1960), refers to the teacher dimension:",
+      options: ["Warm vs Aloof", "Responsible vs Slipshod", "Stimulating vs Dull", "Democratic vs Autocratic"],
       correct: 2,
-      explanation: "Three Levels of Teaching: Memory (Herbart) → Understanding (Morrison) → Reflective (Hunt). Reflective is the highest, focused on independent problem-solving."
+      explanation: "Pattern X = Warm/Aloof (climate), Pattern Y = Responsible/Slipshod (achievement), Pattern Z = Stimulating/Dull (engagement). Stimulating behaviour drives learner interest."
     }
   ];
 
@@ -483,11 +478,11 @@
 
   function tipFor(score, total) {
     const pct = score / total;
-    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks on today\'s Unit 1 set. Keep this pace through the week — tomorrow\'s questions will stretch into the behaviourist school (Thorndike, Pavlov, Skinner).' };
-    if (pct >= 0.8) return { emoji: '🌟', head: 'Excellent.', tip: 'Strong grasp of Unit 1. One revision point: re-read the question you missed before tomorrow\'s session — the examiner reuses this exact style of wording.' };
-    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Revisit the two cards on the topics you missed — Day 01–04 of the WhatsApp Daily Cards series covers each one in a single line you can memorise.' };
-    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'You have the foundation but need a second pass. Re-read Unit 1 Chapter 1 (Teaching & Training) in your NTET notes, then retake this quiz tomorrow.' };
-    return { emoji: '💪', head: 'Fresh start tomorrow.', tip: 'Unit 1 Chapter 1 needs a fuller read — start with the four Day 01–04 cards, they distil the examiner-favourite facts. Retake the quiz once you\'ve been through them.' };
+    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks on U1.1 Teaching Foundations. You\'re ready for tonight\'s U1.2 class (Teaching Methods & Basic Skills) at 7:30 PM — see you there.' };
+    if (pct >= 0.8) return { emoji: '🌟', head: 'Excellent.', tip: 'Strong grasp of U1.1. Quickly re-read the question you missed before tonight\'s 7:30 PM U1.2 class — keep the foundations fresh.' };
+    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Revisit the two topics you missed in U1.1 before tonight\'s 7:30 PM class on U1.2 Teaching Methods.' };
+    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'U1.1 needs a quick revision pass before tonight\'s U1.2 class at 7:30 PM. Open the U1.1 note once more — foundations matter.' };
+    return { emoji: '💪', head: 'Fresh start tonight.', tip: 'Re-read U1.1 Teaching Foundations before the 7:30 PM U1.2 class — the foundations here carry into every unit ahead.' };
   }
 
   function renderResult() {
