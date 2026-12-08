@@ -338,13 +338,13 @@
 <div class="wrap">
   <header>
     <p class="brand">NTET Daily Quiz</p>
-    <h1 class="unit">Unit 1.1 · Teaching Foundations</h1>
-    <p class="sub">Day 02 · 5 questions · 2 min</p>
+    <h1 class="unit">Unit 1.2+1.3 · Teaching Methods & Basic Skills</h1>
+    <p class="sub">Day 03 · 10 questions · 4 min</p>
   </header>
 
   <div class="progress-wrap" id="progress-wrap">
     <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-    <div class="progress-text" id="progress-text">QUESTION 1 OF 5</div>
+    <div class="progress-text" id="progress-text">QUESTION 1 OF 10</div>
   </div>
 
   <div id="quiz-container"></div>
@@ -358,34 +358,84 @@
 <script>
   const QUESTIONS = [
     {
-      q: "John Dewey compared teaching to which activity in his classic definition?",
-      options: ["Mentoring", "Selling", "Sculpting", "Coaching"],
+      q: "The defining feature of the Flipped Classroom approach is that:",
+      options: [
+        "Students teach each other while the teacher observes silently",
+        "Content delivery happens outside class (via video or reading) and class time is used for application, discussion and problem-solving",
+        "Classes are divided into a theory half and a practical half within the same session",
+        "The teacher presents all material in digital form during the class"
+      ],
       correct: 1,
-      explanation: "Dewey said: “Teaching is like selling — no one has sold unless someone has bought; no one has taught unless someone has learnt.” Teaching is complete only when learning occurs."
+      explanation: "Flipped Classroom inverts the traditional order — content at home, application in class. Class time is used at its highest value — practice, feedback, discussion."
     },
     {
-      q: "In Herbart's five formal steps, the step IMMEDIATELY AFTER “Association” is:",
-      options: ["Preparation", "Presentation", "Generalisation", "Application"],
+      q: "Problem-Based Learning (PBL) as a formal medical-education method was first introduced at McMaster University in:",
+      options: ["1918", "1962", "1969", "1988"],
       correct: 2,
-      explanation: "Herbart's sequence: Preparation → Presentation → Association → Generalisation → Application. Mnemonic: “Please Present And Give Applications.”"
+      explanation: "Howard Barrows introduced PBL at McMaster's medical school in 1969. The other years are distractors from adjacent methods — 1918 (Project Method), 1962 (Glaser's Basic Teaching Model)."
     },
     {
-      q: "Morrison's five-step unit teaching method BEGINS with which step?",
-      options: ["Presentation", "Exploration", "Assimilation", "Recitation"],
+      q: "In Cooperative / Collaborative learning, the principle of “positive interdependence” means that:",
+      options: [
+        "Group members compete with one another for the same marks",
+        "Each learner's success depends on every other member's contribution",
+        "Only the strongest member is responsible for the final output",
+        "The group is allowed to split into individual work midway"
+      ],
       correct: 1,
-      explanation: "Morrison's cycle (E→P→A→O→R) opens with Exploration — a pre-test to establish what learners already know. Mastery is required before the next unit."
+      explanation: "Positive interdependence is the core of cooperative learning — the group's success is impossible unless every member contributes."
     },
     {
-      q: "In Anderson & Krathwohl's revised Bloom's taxonomy, which is a HIGHER-order thinking skill (HOTS)?",
-      options: ["Remember", "Understand", "Apply", "Create"],
+      q: "In Dewey's five-phase Problem-Solving method, the phase that comes IMMEDIATELY AFTER “formulate hypotheses” is:",
+      options: [
+        "Recognise and define the problem",
+        "Collect and organise data",
+        "Reason out consequences of each hypothesis",
+        "Test the best hypothesis in action"
+      ],
+      correct: 1,
+      explanation: "Dewey's order — Recognise & define → Hypothesise → Collect & organise data → Reason out consequences → Test the best hypothesis."
+    },
+    {
+      q: "Glaser's Basic Teaching Model runs through its four components in which order?",
+      options: [
+        "Entering Behaviour → Objectives → Procedure → Assessment",
+        "Objectives → Procedure → Entering Behaviour → Assessment",
+        "Objectives → Entering Behaviour → Instructional Procedure → Performance Assessment",
+        "Procedure → Objectives → Assessment → Entering Behaviour"
+      ],
+      correct: 2,
+      explanation: "Glaser's sequence is Objectives → Entering Behaviour → Procedure → Assessment, with a feedback loop from Assessment back to Objectives."
+    },
+    {
+      q: "Which of the following is NOT considered a new / innovative teaching approach?",
+      options: ["Problem-Based Learning", "Team-Based Learning", "Flipped Classroom", "Tutorial method"],
       correct: 3,
-      explanation: "LOTS = Remember, Understand, Apply. HOTS = Analyse, Evaluate, Create. The revised taxonomy placed Create at the pinnacle, replacing Synthesis."
+      explanation: "The Tutorial method is a traditional teaching method (small-group follow-up to a lecture). PBL, TBL and Flipped Classroom are post-1960s learner-centred approaches."
     },
     {
-      q: "Ryan's Pattern Z, in “Characteristics of Teachers” (1960), refers to the teacher dimension:",
-      options: ["Warm vs Aloof", "Responsible vs Slipshod", "Stimulating vs Dull", "Democratic vs Autocratic"],
+      q: "Which of the following is NOT one of the seven TEACHER-talk categories in Flanders' Interaction Analysis Model?",
+      options: ["Praises or encourages", "Asks questions", "Accepts feelings", "Learner initiation"],
+      correct: 3,
+      explanation: "Flanders' 10 categories = 7 teacher talk (accepts feelings, praises, accepts ideas, asks questions, lectures, gives directions, criticises) + 2 learner talk (response, initiation) + 1 silence or confusion. “Learner initiation” belongs to LEARNER talk, not teacher talk."
+    },
+    {
+      q: "A faculty member begins a session on a complex clinical topic by having each student take a short individual readiness quiz, then immediately retake the same quiz as a fixed four-member team, before moving on to a case-application exercise. Which new teaching approach is being used?",
+      options: ["Case-Based Learning", "Team-Based Learning", "Problem-Based Learning", "Collaborative Learning"],
+      correct: 1,
+      explanation: "The individual Readiness Assurance Test (iRAT) → team Readiness Assurance Test (tRAT) → team application sequence is the signature structure of Team-Based Learning."
+    },
+    {
+      q: "A clinical teacher wants to train first-year students in a specific examination procedure. She performs each step slowly in front of the class, explaining the rationale at every move, and then asks the learners to repeat the procedure under her observation. Which traditional method is she using?",
+      options: ["Lecture method", "Discussion method", "Demonstration method", "Tutorial method"],
       correct: 2,
-      explanation: "Pattern X = Warm/Aloof (climate), Pattern Y = Responsible/Slipshod (achievement), Pattern Z = Stimulating/Dull (engagement). Stimulating behaviour drives learner interest."
+      explanation: "The “show first, then tell, then let the learner repeat” sequence for a procedural skill with a fixed order of steps is the classic Demonstration method."
+    },
+    {
+      q: "In the six-step microteaching cycle, the step that comes IMMEDIATELY BEFORE “Re-teach” is:",
+      options: ["Teach", "Feedback", "Re-plan", "Re-feedback"],
+      correct: 2,
+      explanation: "Cycle order — Plan → Teach → Feedback → Re-plan → Re-teach → Re-feedback. Re-plan is the revision step that must precede Re-teach."
     }
   ];
 
@@ -478,11 +528,11 @@
 
   function tipFor(score, total) {
     const pct = score / total;
-    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks on U1.1 Teaching Foundations. You\'re ready for tonight\'s U1.2 class (Teaching Methods & Basic Skills) at 7:30 PM — see you there.' };
-    if (pct >= 0.8) return { emoji: '🌟', head: 'Excellent.', tip: 'Strong grasp of U1.1. Quickly re-read the question you missed before tonight\'s 7:30 PM U1.2 class — keep the foundations fresh.' };
-    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Revisit the two topics you missed in U1.1 before tonight\'s 7:30 PM class on U1.2 Teaching Methods.' };
-    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'U1.1 needs a quick revision pass before tonight\'s U1.2 class at 7:30 PM. Open the U1.1 note once more — foundations matter.' };
-    return { emoji: '💪', head: 'Fresh start tonight.', tip: 'Re-read U1.1 Teaching Foundations before the 7:30 PM U1.2 class — the foundations here carry into every unit ahead.' };
+    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks on yesterday\'s Teaching Methods & Basic Skills. You\'re ready for tonight\'s 7:30 PM class — see you there.' };
+    if (pct >= 0.8) return { emoji: '🌟', head: 'Excellent.', tip: 'Strong grasp of yesterday\'s module. Quickly re-read the one or two items you missed before tonight\'s 7:30 PM class — keep it fresh.' };
+    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Revisit the topics you missed on Teaching Methods & Basic Skills before tonight\'s 7:30 PM class.' };
+    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'Yesterday\'s module needs a quick revision pass before tonight\'s 7:30 PM class. Open the Teaching Methods & Basic Skills note once more — this material returns again and again.' };
+    return { emoji: '💪', head: 'Fresh start tonight.', tip: 'Re-read yesterday\'s Teaching Methods & Basic Skills note before the 7:30 PM class — the method families (traditional vs new) and the nine basic skills are the backbone of Unit 1.' };
   }
 
   function renderResult() {
