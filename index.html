@@ -338,8 +338,8 @@
 <div class="wrap">
   <header>
     <p class="brand">NTET Daily Quiz</p>
-    <h1 class="unit">Unit 1.2+1.3 · Teaching Methods & Basic Skills</h1>
-    <p class="sub">Day 03 · 10 questions · 4 min</p>
+    <h1 class="unit">Unit 1.4+1.7 · Learner Characteristics & VARK</h1>
+    <p class="sub">Day 04 · 10 questions · 4 min</p>
   </header>
 
   <div class="progress-wrap" id="progress-wrap">
@@ -358,84 +358,94 @@
 <script>
   const QUESTIONS = [
     {
-      q: "The defining feature of the Flipped Classroom approach is that:",
+      q: "Which of the following is a key difference between the adolescent and adult learner on the dimension of MOTIVATION?",
       options: [
-        "Students teach each other while the teacher observes silently",
-        "Content delivery happens outside class (via video or reading) and class time is used for application, discussion and problem-solving",
-        "Classes are divided into a theory half and a practical half within the same session",
-        "The teacher presents all material in digital form during the class"
+        "Adolescents are driven internally by purpose; adults by external rewards",
+        "Adults are driven internally by growth and purpose; adolescents largely by external rewards such as grades and teacher approval",
+        "Both are driven primarily by peer approval",
+        "Both are driven primarily by family expectations"
       ],
       correct: 1,
-      explanation: "Flipped Classroom inverts the traditional order — content at home, application in class. Class time is used at its highest value — practice, feedback, discussion."
+      explanation: "Adolescent motivation is largely external (grades, teacher approval). Adult motivation is largely internal (growth, promotion, purpose). This is a core distinction in the Adolescent vs Adult summary."
     },
     {
-      q: "Problem-Based Learning (PBL) as a formal medical-education method was first introduced at McMaster University in:",
-      options: ["1918", "1962", "1969", "1988"],
-      correct: 2,
-      explanation: "Howard Barrows introduced PBL at McMaster's medical school in 1969. The other years are distractors from adjacent methods — 1918 (Project Method), 1962 (Glaser's Basic Teaching Model)."
-    },
-    {
-      q: "In Cooperative / Collaborative learning, the principle of “positive interdependence” means that:",
+      q: "Which of the following is NOT typically listed among the causes of individual differences?",
       options: [
-        "Group members compete with one another for the same marks",
-        "Each learner's success depends on every other member's contribution",
-        "Only the strongest member is responsible for the final output",
-        "The group is allowed to split into individual work midway"
+        "Heredity — genes and neuro-anatomy",
+        "Home environment and parenting",
+        "School, teachers, curriculum and peers",
+        "Date and time of birth"
       ],
-      correct: 1,
-      explanation: "Positive interdependence is the core of cooperative learning — the group's success is impossible unless every member contributes."
-    },
-    {
-      q: "In Dewey's five-phase Problem-Solving method, the phase that comes IMMEDIATELY AFTER “formulate hypotheses” is:",
-      options: [
-        "Recognise and define the problem",
-        "Collect and organise data",
-        "Reason out consequences of each hypothesis",
-        "Test the best hypothesis in action"
-      ],
-      correct: 1,
-      explanation: "Dewey's order — Recognise & define → Hypothesise → Collect & organise data → Reason out consequences → Test the best hypothesis."
-    },
-    {
-      q: "Glaser's Basic Teaching Model runs through its four components in which order?",
-      options: [
-        "Entering Behaviour → Objectives → Procedure → Assessment",
-        "Objectives → Procedure → Entering Behaviour → Assessment",
-        "Objectives → Entering Behaviour → Instructional Procedure → Performance Assessment",
-        "Procedure → Objectives → Assessment → Entering Behaviour"
-      ],
-      correct: 2,
-      explanation: "Glaser's sequence is Objectives → Entering Behaviour → Procedure → Assessment, with a feedback loop from Assessment back to Objectives."
-    },
-    {
-      q: "Which of the following is NOT considered a new / innovative teaching approach?",
-      options: ["Problem-Based Learning", "Team-Based Learning", "Flipped Classroom", "Tutorial method"],
       correct: 3,
-      explanation: "The Tutorial method is a traditional teaching method (small-group follow-up to a lecture). PBL, TBL and Flipped Classroom are post-1960s learner-centred approaches."
+      explanation: "Causes of individual differences interact across heredity (nature) and environment (nurture) — genes, brain structure, home, school, culture, society. Birth date / time is not part of the classical framework."
     },
     {
-      q: "Which of the following is NOT one of the seven TEACHER-talk categories in Flanders' Interaction Analysis Model?",
-      options: ["Praises or encourages", "Asks questions", "Accepts feelings", "Learner initiation"],
-      correct: 3,
-      explanation: "Flanders' 10 categories = 7 teacher talk (accepts feelings, praises, accepts ideas, asks questions, lectures, gives directions, criticises) + 2 learner talk (response, initiation) + 1 silence or confusion. “Learner initiation” belongs to LEARNER talk, not teacher talk."
+      q: "A teacher plans a mixed-ability group discussion so that stronger learners informally teach weaker ones, while separately scheduling same-ability drill groups for extended practice. This illustrates which teacher move for handling individual differences?",
+      options: ["Flexible grouping", "Normative grading", "Random seating", "Streamlined curriculum"],
+      correct: 0,
+      explanation: "Flexible grouping — rotating between mixed-ability groups (peer teaching) and same-ability groups (pace-matched practice) — is one of the six recommended teacher moves for handling individual differences."
     },
     {
-      q: "A faculty member begins a session on a complex clinical topic by having each student take a short individual readiness quiz, then immediately retake the same quiz as a fixed four-member team, before moving on to a case-application exercise. Which new teaching approach is being used?",
-      options: ["Case-Based Learning", "Team-Based Learning", "Problem-Based Learning", "Collaborative Learning"],
+      q: "A 16-year-old student in a junior college class says, “You don't get it — no one has ever felt what I'm feeling right now.” Which classical adolescent cognitive feature is this an expression of?",
+      options: ["Imaginary audience", "Personal fable", "Metacognition", "Formal operations"],
       correct: 1,
-      explanation: "The individual Readiness Assurance Test (iRAT) → team Readiness Assurance Test (tRAT) → team application sequence is the signature structure of Team-Based Learning."
+      explanation: "‘Personal fable’ — the belief that one's experience is unique and incomparable — is one of Elkind's two constructs of adolescent egocentrism (the other being the ‘imaginary audience’)."
     },
     {
-      q: "A clinical teacher wants to train first-year students in a specific examination procedure. She performs each step slowly in front of the class, explaining the rationale at every move, and then asks the learners to repeat the procedure under her observation. Which traditional method is she using?",
-      options: ["Lecture method", "Discussion method", "Demonstration method", "Tutorial method"],
-      correct: 2,
-      explanation: "The “show first, then tell, then let the learner repeat” sequence for a procedural skill with a fixed order of steps is the classic Demonstration method."
+      q: "Which of the following is NOT a typical characteristic of the adult learner?",
+      options: [
+        "Draws heavily on lived experience to learn",
+        "Readily changes well-formed views once new information is presented",
+        "Values a psychologically safe classroom",
+        "Filters out material that seems irrelevant"
+      ],
+      correct: 1,
+      explanation: "Adults are SLOWER to change well-formed views, not quicker. The other three are classical adult-learner characteristics across the academic and emotional domains."
     },
     {
-      q: "In the six-step microteaching cycle, the step that comes IMMEDIATELY BEFORE “Re-teach” is:",
-      options: ["Teach", "Feedback", "Re-plan", "Re-feedback"],
+      q: "The four VARK modalities — Visual, Aural, Reading/Writing, Kinesthetic — were developed by Fleming by extending which earlier framework?",
+      options: [
+        "Kolb's experiential learning cycle",
+        "Honey & Mumford's four styles",
+        "Barbe & Swassing's VAK model",
+        "Gardner's multiple intelligences"
+      ],
       correct: 2,
-      explanation: "Cycle order — Plan → Teach → Feedback → Re-plan → Re-teach → Re-feedback. Re-plan is the revision step that must precede Re-teach."
+      explanation: "Fleming's VARK (1987) grew out of Barbe & Swassing's VAK model (1979), with ‘Reading/Writing’ added as a distinct fourth preference."
+    },
+    {
+      q: "Kolb's experiential learning cycle, starting from Concrete Experience (CE), proceeds in which order?",
+      options: [
+        "CE → AC → RO → AE",
+        "CE → RO → AC → AE",
+        "CE → AE → AC → RO",
+        "CE → AC → AE → RO"
+      ],
+      correct: 1,
+      explanation: "Kolb's cycle runs Concrete Experience → Reflective Observation → Abstract Conceptualisation → Active Experimentation, then back to CE."
+    },
+    {
+      q: "Which of the following is NOT one of Kolb's four learning styles?",
+      options: ["Diverger", "Assimilator", "Pragmatist", "Converger"],
+      correct: 2,
+      explanation: "Kolb's four styles are Diverger, Assimilator, Converger and Accommodator. Pragmatist belongs to Honey & Mumford (and corresponds to Kolb's Active Experimentation stage)."
+    },
+    {
+      q: "In a workshop session, one participant waits quietly and takes notes while others jump into the role-play, prefers to think before contributing, and dislikes being rushed. In Honey & Mumford's framework, this participant best fits the style:",
+      options: ["Activist", "Reflector", "Theorist", "Pragmatist"],
+      correct: 1,
+      explanation: "The Reflector style (which corresponds to Kolb's Reflective Observation) watches from the back, thinks before speaking and dislikes rushed activity — exactly the described pattern."
+    },
+    {
+      q: "Pashler and colleagues (2008) concluded that the better predictor of learning gain is:",
+      options: [
+        "Matching the teaching method to the learner's VARK preference",
+        "Fit between the content and the teaching method (e.g. anatomy → images, procedures → practice)",
+        "Using only Kinesthetic methods for every learner",
+        "Avoiding visual aids for all auditory learners"
+      ],
+      correct: 1,
+      explanation: "Pashler and colleagues found no evidence for the ‘meshing hypothesis’. Preferences are real but do not translate into learning gains; content–method fit is a stronger predictor."
     }
   ];
 
@@ -528,11 +538,11 @@
 
   function tipFor(score, total) {
     const pct = score / total;
-    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks on yesterday\'s Teaching Methods & Basic Skills. You\'re ready for tonight\'s 7:30 PM class — see you there.' };
+    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks on yesterday\'s Learner Characteristics & VARK. You\'re ready for tonight\'s 7:30 PM class — see you there.' };
     if (pct >= 0.8) return { emoji: '🌟', head: 'Excellent.', tip: 'Strong grasp of yesterday\'s module. Quickly re-read the one or two items you missed before tonight\'s 7:30 PM class — keep it fresh.' };
-    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Revisit the topics you missed on Teaching Methods & Basic Skills before tonight\'s 7:30 PM class.' };
-    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'Yesterday\'s module needs a quick revision pass before tonight\'s 7:30 PM class. Open the Teaching Methods & Basic Skills note once more — this material returns again and again.' };
-    return { emoji: '💪', head: 'Fresh start tonight.', tip: 'Re-read yesterday\'s Teaching Methods & Basic Skills note before the 7:30 PM class — the method families (traditional vs new) and the nine basic skills are the backbone of Unit 1.' };
+    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Revisit the topics you missed on Learner Characteristics & VARK before tonight\'s 7:30 PM class.' };
+    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'Yesterday\'s module needs a quick revision pass before tonight\'s 7:30 PM class. Open the Learner Characteristics & VARK note once more — this material returns again and again.' };
+    return { emoji: '💪', head: 'Fresh start tonight.', tip: 'Re-read yesterday\'s Learner Characteristics & VARK note before the 7:30 PM class — adolescent vs adult characteristics, the five types of individual differences, and the VARK / Kolb / Honey & Mumford models are the backbone of Unit 1 learner-side content.' };
   }
 
   function renderResult() {
