@@ -338,8 +338,8 @@
 <div class="wrap">
   <header>
     <p class="brand">NTET Daily Quiz</p>
-    <h1 class="unit">Unit 1.4+1.7 · Learner Characteristics & VARK</h1>
-    <p class="sub">Day 04 · 10 questions · 4 min</p>
+    <h1 class="unit">Unit 1.5 · Factors Affecting Teaching</h1>
+    <p class="sub">Day 05 · 10 questions · 4 min</p>
   </header>
 
   <div class="progress-wrap" id="progress-wrap">
@@ -358,94 +358,89 @@
 <script>
   const QUESTIONS = [
     {
-      q: "Which of the following is a key difference between the adolescent and adult learner on the dimension of MOTIVATION?",
+      q: "Which sub-element of the Teacher factor refers specifically to <i>depth, currency and mastery of the field</i>?",
+      options: ["Qualifications", "Subject knowledge", "Communication", "Attitude"],
+      correct: 1,
+      explanation: "Qualifications are degrees, training and licensure to teach the subject. <b>Subject knowledge</b> is depth, currency and mastery of the field. Communication is clarity of speech and listening. Attitude is openness, fairness and growth mindset toward learners."
+    },
+    {
+      q: "The <i>aptitude</i> of a learner refers to:",
       options: [
-        "Adolescents are driven internally by purpose; adults by external rewards",
-        "Adults are driven internally by growth and purpose; adolescents largely by external rewards such as grades and teacher approval",
-        "Both are driven primarily by peer approval",
-        "Both are driven primarily by family expectations"
+        "The reason to learn — grades, interest or career",
+        "Innate ability and speed of learning the subject",
+        "The foundation on which new learning is built",
+        "Family support and resources at home"
       ],
       correct: 1,
-      explanation: "Adolescent motivation is largely external (grades, teacher approval). Adult motivation is largely internal (growth, promotion, purpose). This is a core distinction in the Adolescent vs Adult summary."
+      explanation: "<b>Aptitude</b> is innate ability and speed of learning the subject. Motivation is the reason to learn; prior knowledge is the foundation on which new learning is built; socio-economic background covers family support and resources at home."
     },
     {
-      q: "Which of the following is NOT typically listed among the causes of individual differences?",
+      q: "Which of the following is NOT listed as a sub-element of the Learner factor?",
+      options: ["Prior knowledge", "Socio-economic background", "Curriculum design", "Individual differences"],
+      correct: 2,
+      explanation: "<b>Curriculum design</b> is an Institution-level sub-element. The seven Learner sub-elements are age, aptitude, motivation, prior knowledge, health, socio-economic background and individual differences."
+    },
+    {
+      q: "Which of the following is NOT one of the six factors affecting teaching?",
+      options: ["Learning environment", "Support material", "Faculty development", "Institution"],
+      correct: 2,
+      explanation: "<b>Faculty development</b> is a sub-element of the Institution factor, not a factor on its own. The six factors are Teacher, Learner, Support material, Instructional facilities, Learning environment and Institution."
+    },
+    {
+      q: "The three-group classification of the six factors affecting teaching is:",
       options: [
-        "Heredity — genes and neuro-anatomy",
-        "Home environment and parenting",
-        "School, teachers, curriculum and peers",
-        "Date and time of birth"
+        "Internal · External · Systemic",
+        "Human · Material · Contextual",
+        "Primary · Secondary · Tertiary",
+        "Controlled · Partial · Uncontrolled"
       ],
-      correct: 3,
-      explanation: "Causes of individual differences interact across heredity (nature) and environment (nurture) — genes, brain structure, home, school, culture, society. Birth date / time is not part of the classical framework."
+      correct: 1,
+      explanation: "The six factors classify into <b>Human</b> (Teacher + Learner), <b>Material</b> (Support material + Instructional facilities) and <b>Contextual</b> (Learning environment + Institution)."
     },
     {
-      q: "A teacher plans a mixed-ability group discussion so that stronger learners informally teach weaker ones, while separately scheduling same-ability drill groups for extended practice. This illustrates which teacher move for handling individual differences?",
-      options: ["Flexible grouping", "Normative grading", "Random seating", "Streamlined curriculum"],
+      q: "Which of the following lists ONLY Teacher-factor sub-elements (with no sub-elements of other factors mixed in)?",
+      options: [
+        "Qualifications · Subject knowledge · Personality · Motivation",
+        "Qualifications · Textbook curation · Health · Communication",
+        "Subject knowledge · Lab equipment · Attitude · Health",
+        "Communication · Personality · Classroom climate · Attitude"
+      ],
       correct: 0,
-      explanation: "Flexible grouping — rotating between mixed-ability groups (peer teaching) and same-ability groups (pace-matched practice) — is one of the six recommended teacher moves for handling individual differences."
+      explanation: "Teacher sub-elements are qualifications, subject knowledge, personality, communication, health, motivation and attitude. Option B smuggles in <i>Textbook curation</i> (Support material); C smuggles in <i>Lab equipment</i> (Instructional facilities); D smuggles in <i>Classroom climate</i> (Learning environment)."
     },
     {
-      q: "A 16-year-old student in a junior college class says, “You don't get it — no one has ever felt what I'm feeling right now.” Which classical adolescent cognitive feature is this an expression of?",
-      options: ["Imaginary audience", "Personal fable", "Metacognition", "Formal operations"],
-      correct: 1,
-      explanation: "‘Personal fable’ — the belief that one's experience is unique and incomparable — is one of Elkind's two constructs of adolescent egocentrism (the other being the ‘imaginary audience’)."
+      q: "A faculty member walks into a classroom where students at the back repeatedly ask her to repeat herself despite her speaking clearly. Which specific <i>physical</i> sub-element of the learning environment is most likely weak?",
+      options: ["Lighting", "Ventilation", "Acoustics", "Seating"],
+      correct: 2,
+      explanation: "<b>Acoustics and noise</b> determine whether the voice reaches the back rows. Lighting concerns reading; ventilation concerns comfort; seating concerns arrangement — the inability to hear points squarely to acoustics."
     },
     {
-      q: "Which of the following is NOT a typical characteristic of the adult learner?",
+      q: "A department has recently cut weekend workshops, journal subscriptions and teaching conferences from its budget. Which Institution-factor sub-element is being weakened?",
+      options: ["Administration", "Leadership", "Faculty development", "Policies"],
+      correct: 2,
+      explanation: "<b>Faculty development</b> covers ongoing training, workshops and research support — exactly what the budget cuts target. Administration handles scheduling and conduct; leadership sets tone; policies cover rules and evaluation."
+    },
+    {
+      q: "According to the notes, a well-qualified teacher who lacks motivation is:",
       options: [
-        "Draws heavily on lived experience to learn",
-        "Readily changes well-formed views once new information is presented",
-        "Values a psychologically safe classroom",
-        "Filters out material that seems irrelevant"
-      ],
-      correct: 1,
-      explanation: "Adults are SLOWER to change well-formed views, not quicker. The other three are classical adult-learner characteristics across the academic and emotional domains."
-    },
-    {
-      q: "The four VARK modalities — Visual, Aural, Reading/Writing, Kinesthetic — were developed by Fleming by extending which earlier framework?",
-      options: [
-        "Kolb's experiential learning cycle",
-        "Honey & Mumford's four styles",
-        "Barbe & Swassing's VAK model",
-        "Gardner's multiple intelligences"
+        "Equivalent to a less-qualified motivated teacher",
+        "Better than a less-qualified motivated teacher",
+        "Worse than a less-qualified teacher who cares",
+        "Able to compensate through institutional policies"
       ],
       correct: 2,
-      explanation: "Fleming's VARK (1987) grew out of Barbe & Swassing's VAK model (1979), with ‘Reading/Writing’ added as a distinct fourth preference."
+      explanation: "The notes state explicitly: a well-qualified teacher who lacks motivation is <b>worse than a less-qualified one who cares</b>. This captures the primacy of motivation and attitude within the Teacher factor."
     },
     {
-      q: "Kolb's experiential learning cycle, starting from Concrete Experience (CE), proceeds in which order?",
+      q: "Regarding controllability of the six factors, the notes state:",
       options: [
-        "CE → AC → RO → AE",
-        "CE → RO → AC → AE",
-        "CE → AE → AC → RO",
-        "CE → AC → AE → RO"
+        "All six factors are entirely within the teacher's control.",
+        "All six factors are external givens beyond the teacher's influence.",
+        "Some factors are within the teacher's control; others are given — the teacher optimises what they can and adapts to what they cannot.",
+        "Only the Teacher and Learner factors can be controlled; the other four cannot."
       ],
-      correct: 1,
-      explanation: "Kolb's cycle runs Concrete Experience → Reflective Observation → Abstract Conceptualisation → Active Experimentation, then back to CE."
-    },
-    {
-      q: "Which of the following is NOT one of Kolb's four learning styles?",
-      options: ["Diverger", "Assimilator", "Pragmatist", "Converger"],
       correct: 2,
-      explanation: "Kolb's four styles are Diverger, Assimilator, Converger and Accommodator. Pragmatist belongs to Honey & Mumford (and corresponds to Kolb's Active Experimentation stage)."
-    },
-    {
-      q: "In a workshop session, one participant waits quietly and takes notes while others jump into the role-play, prefers to think before contributing, and dislikes being rushed. In Honey & Mumford's framework, this participant best fits the style:",
-      options: ["Activist", "Reflector", "Theorist", "Pragmatist"],
-      correct: 1,
-      explanation: "The Reflector style (which corresponds to Kolb's Reflective Observation) watches from the back, thinks before speaking and dislikes rushed activity — exactly the described pattern."
-    },
-    {
-      q: "Pashler and colleagues (2008) concluded that the better predictor of learning gain is:",
-      options: [
-        "Matching the teaching method to the learner's VARK preference",
-        "Fit between the content and the teaching method (e.g. anatomy → images, procedures → practice)",
-        "Using only Kinesthetic methods for every learner",
-        "Avoiding visual aids for all auditory learners"
-      ],
-      correct: 1,
-      explanation: "Pashler and colleagues found no evidence for the ‘meshing hypothesis’. Preferences are real but do not translate into learning gains; content–method fit is a stronger predictor."
+      explanation: "Per the framing section — some factors are within the teacher's control (their own preparation, the environment they set up); others are given (institutional policy). The teacher <b>optimises what they can and adapts to what they cannot</b>."
     }
   ];
 
@@ -538,11 +533,11 @@
 
   function tipFor(score, total) {
     const pct = score / total;
-    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks on yesterday\'s Learner Characteristics & VARK. You\'re ready for tonight\'s 7:30 PM class — see you there.' };
-    if (pct >= 0.8) return { emoji: '🌟', head: 'Excellent.', tip: 'Strong grasp of yesterday\'s module. Quickly re-read the one or two items you missed before tonight\'s 7:30 PM class — keep it fresh.' };
-    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Revisit the topics you missed on Learner Characteristics & VARK before tonight\'s 7:30 PM class.' };
-    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'Yesterday\'s module needs a quick revision pass before tonight\'s 7:30 PM class. Open the Learner Characteristics & VARK note once more — this material returns again and again.' };
-    return { emoji: '💪', head: 'Fresh start tonight.', tip: 'Re-read yesterday\'s Learner Characteristics & VARK note before the 7:30 PM class — adolescent vs adult characteristics, the five types of individual differences, and the VARK / Kolb / Honey & Mumford models are the backbone of Unit 1 learner-side content.' };
+    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks on yesterday\'s Factors Affecting Teaching. The six-factor diagnostic lens is yours now — carry it into tonight\'s 7:30 PM class.' };
+    if (pct >= 0.8) return { emoji: '🌟', head: 'Excellent.', tip: 'Strong grasp of yesterday\'s module. A quick re-read of the Teacher and Institution sub-element lists will close the one or two gaps before tonight\'s 7:30 PM class.' };
+    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Lock down the Human · Material · Contextual mnemonic and the seven Learner sub-elements before tonight\'s 7:30 PM class — most slips are in these two zones.' };
+    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'Yesterday\'s module needs another pass before tonight\'s 7:30 PM class. Rebuild from the three-group classification outward — Human = Teacher + Learner, Material = Support material + Facilities, Contextual = Environment + Institution.' };
+    return { emoji: '💪', head: 'Fresh start tonight.', tip: 'Start fresh with the six-factor list — Teacher · Learner · Support material · Instructional facilities · Learning environment · Institution — and re-read the Factors Affecting Teaching note before the 7:30 PM class.' };
   }
 
   function renderResult() {
