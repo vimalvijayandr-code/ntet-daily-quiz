@@ -338,7 +338,7 @@
 <div class="wrap">
   <header>
     <p class="brand">NTET Daily Quiz</p>
-    <h1 class="unit">Unit 1.5 · Factors Affecting Teaching</h1>
+    <h1 class="unit">Units 1.5 + 8.1 · Teaching Factors + Pedagogy Concepts</h1>
     <p class="sub">Day 06 · 10 questions · 4 min</p>
   </header>
 
@@ -358,94 +358,84 @@
 <script>
   const QUESTIONS = [
     {
-      q: "The <i>Communication</i> sub-element of the Teacher factor is best described as:",
-      options: [
-        "The teacher's command of the subject's technical vocabulary",
-        "The teacher's willingness to use projection and LMS tools",
-        "Clarity of speech, active listening, and language fluency with learners",
-        "The teacher's willingness to engage with parents and colleagues"
-      ],
-      correct: 2,
-      explanation: "<b>Communication</b> covers clarity of speech, active listening, and fluency — the carrier skills that let subject knowledge reach the learner. It is distinct from Subject knowledge (depth of the field) and from Instructional facilities (the tools)."
+      q: "A teacher learns every student's name in the first two weeks and rewards participation (not only correctness). She is strengthening which dimension of the learning environment?",
+      options: ["Psychosocial dimension", "Physical dimension", "Institutional dimension", "Material dimension"],
+      correct: 0,
+      explanation: "The learning environment has two dimensions. The <b>Psychosocial dimension</b> covers classroom climate, discipline, teacher–learner rapport, peer relations, recognition and freedom to question — all addressed by name-learning and rewarding participation. The Physical dimension covers lighting, ventilation, seating, acoustics, space and cleanliness."
     },
     {
-      q: "The seven sub-elements of the Learner factor, as presented in the six-factor framework, are:",
+      q: "A teacher distinguishes <i>what the learner reads</i> from <i>aids the teacher uses</i>. Which pairing correctly matches the Support Material factor with the Instructional Facilities factor?",
       options: [
-        "Age · Aptitude · Motivation · Prior knowledge · Health · Socio-economic background · Individual differences",
-        "Age · Aptitude · Prior knowledge · Motivation · Rapport · Discipline · Individual differences",
-        "Age · Motivation · Curriculum · Health · Socio-economic background · Prior knowledge · Attitude",
-        "Age · Aptitude · Rapport · Prior knowledge · Health · Socio-economic background · Attitude"
+        "Support Material = blackboard and charts; Instructional Facilities = journals and workbooks",
+        "Support Material = textbooks and handouts; Instructional Facilities = projector and models",
+        "Support Material = lab equipment; Instructional Facilities = class notes",
+        "Support Material = models and charts; Instructional Facilities = reference books"
+      ],
+      correct: 1,
+      explanation: "<b>Support Material</b> is the printed and digital content the learner reads — textbooks, class notes, handouts, reference books, journals and workbooks. <b>Instructional Facilities</b> are the aids the teacher uses to deliver the content — blackboard, charts and posters, 3D models, audio-visual aids, projector/LMS and lab equipment."
+    },
+    {
+      q: "A student struggles to follow the class because the teacher's voice does not reach the back rows and sentences trail off. Which Teacher sub-element is weak here?",
+      options: ["Qualifications", "Subject knowledge", "Communication", "Health"],
+      correct: 2,
+      explanation: "<b>Communication</b> within the Teacher factor covers clarity of speech, listening and language fluency — the capability that fails when the voice does not reach the back rows. Qualifications and subject knowledge concern what the teacher has learned; health concerns physical stamina and well-being."
+    },
+    {
+      q: "Which combination lists ONLY institution-level sub-elements of the six-factor framework?",
+      options: [
+        "Administration · Leadership · Curriculum · Culture",
+        "Qualifications · Personality · Motivation · Attitude",
+        "Textbooks · Handouts · Journals · Workbooks",
+        "Lighting · Ventilation · Seating · Acoustics"
       ],
       correct: 0,
-      explanation: "The Learner factor has seven sub-elements: <b>age, aptitude, motivation, prior knowledge, health, socio-economic background and individual differences</b>. Rapport and Discipline belong to the Learning Environment; Curriculum belongs to the Institution factor."
+      explanation: "<b>Institution</b> sub-elements include administration, leadership, curriculum, policies, culture, resources and faculty development. Option B lists Teacher sub-elements; C lists Support Material items; D lists Physical sub-elements of the Learning Environment."
     },
     {
-      q: "Within the Institution factor, <i>Culture</i> is best understood as:",
-      options: [
-        "The institution's formal code of conduct document",
-        "The periodic external accreditation audit outcomes",
-        "The language of instruction and ceremonial traditions",
-        "The implicit \"how we do things here\" — academic tone versus bureaucratic tone"
-      ],
+      q: "A teacher notices that one of her best students has been showing fatigue, low mood and declining performance over two weeks. Which Learner-factor sub-element should she attend to first?",
+      options: ["Age", "Aptitude", "Socio-economic background", "Health"],
       correct: 3,
-      explanation: "<b>Culture</b> is the unwritten \"how we do things here\" of an institution — whether the prevailing tone is academic or bureaucratic. It shapes every other sub-element even when it is nowhere written down."
+      explanation: "<b>Health</b> within the Learner factor covers physical and mental well-being, nutrition and sleep — the direct drivers of fatigue, mood and declining performance. Age, aptitude and socio-economic background are each stable attributes; the recent two-week pattern points to a health signal first."
     },
     {
-      q: "<i>Attitude</i> as a sub-element of the Teacher factor refers primarily to:",
+      q: "Which scholar defined pedagogy as <i>\"knowledge of teaching about teaching and knowledge of learning about teaching, and how they influence one another\"</i>?",
       options: [
-        "The teacher's preferred pedagogical method",
-        "Openness, fairness, and a growth mindset toward learners",
-        "Enthusiasm for the specialty's research frontier",
-        "The teacher's willingness to engage with administration"
+        "Oxford English Dictionary (1571)",
+        "Robin Alexander (2004)",
+        "John Loughran (2008)",
+        "Lev Vygotsky"
       ],
-      correct: 1,
-      explanation: "Within the Teacher factor, <b>Attitude</b> captures openness, fairness, and a growth mindset toward learners. It is distinct from Motivation (reasons to teach), Personality (warmth, patience), and Communication (clarity, listening)."
-    },
-    {
-      q: "Which of the following is NOT a sub-element of the Institution factor?",
-      options: ["Administration", "Leadership", "Prior knowledge", "Faculty development"],
       correct: 2,
-      explanation: "Administration, Leadership and Faculty development are Institution-level sub-elements. <b>Prior knowledge</b> is a Learner-side sub-element — the single strongest learner-side predictor of new learning."
+      explanation: "<b>John Loughran (2008)</b> framed pedagogy as a reflective loop — teaching is itself a subject of study. The OED (1571) emphasised the system of relationships between teachers, students, environment and tasks; Alexander (2004) defined pedagogy as the act and discourse of teaching; Vygotsky is associated with the social-constructivist theory of learning, not a pedagogy definition."
     },
     {
-      q: "Which of the following is NOT a Physical dimension of the Learning Environment?",
-      options: ["Classroom climate", "Lighting", "Ventilation", "Seating arrangement"],
+      q: "A teacher uses a concept map showing how the parts of a theoretical framework connect, treating learning as an internal mental process of building understanding. This best fits which pedagogical approach?",
+      options: ["Behaviourist", "Collaborative", "Critical", "Cognitivist"],
+      correct: 3,
+      explanation: "<b>Cognitivist</b> pedagogy views learning as an internal mental process; the teacher plans around how students process information and build understanding — concept maps are a typical cognitivist tool. Behaviourist pedagogy works through reinforcement; collaborative pedagogy works through group problem-solving; critical pedagogy questions societal norms through critical thinking."
+    },
+    {
+      q: "Medical students maintain clinical journals in which they evaluate each patient interaction and their own progress. This practice is central to which pedagogical approach?",
+      options: ["Behaviourist", "Integrative", "Reflective", "Social"],
+      correct: 2,
+      explanation: "<b>Reflective</b> pedagogy asks learners to evaluate their own learning and progress through self-assessment — clinical journals are the canonical example. Integrative pedagogy connects concepts across disciplines; behaviourist pedagogy relies on reinforcement and feedback; social pedagogy focuses on social awareness and well-being."
+    },
+    {
+      q: "Which TYPE of pedagogy emphasises awareness of cultural differences and respect for the backgrounds that students bring into the classroom?",
+      options: [
+        "Culturally responsive pedagogy",
+        "Social pedagogy",
+        "Critical pedagogy",
+        "Socratic pedagogy"
+      ],
       correct: 0,
-      explanation: "The Learning Environment has two dimensions — <b>Physical</b> (lighting, ventilation, seating, acoustics, space, cleanliness) and <b>Psychosocial</b> (classroom climate, discipline, rapport, peer relations, recognition, freedom to question). Classroom climate is psychosocial."
+      explanation: "<b>Culturally responsive pedagogy</b> is built around multiculturalism, awareness of cultural differences and respect for students' backgrounds. Social pedagogy emphasises social awareness and well-being; critical pedagogy questions societal norms through critical thinking; Socratic pedagogy uses structured questioning as the primary teaching tool."
     },
     {
-      q: "A teacher plans a one-hour lecture using projected slides in a hall where the power supply is intermittent. The best application of the Instructional Facilities principle here is to:",
-      options: [
-        "Use the projector exclusively; blame the institution if power fails",
-        "Postpone the class until a reliable power source is arranged",
-        "Distribute printed handouts and cancel the live session",
-        "Prepare the slides but keep the blackboard and chalk ready as a low-tech backup"
-      ],
-      correct: 3,
-      explanation: "A core teacher move within Instructional Facilities is <b>always have a low-tech backup ready</b>. The right aid is the one that fits the concept and the learner — not the newest technology. A reliable fallback keeps the class running when infrastructure fails."
-    },
-    {
-      q: "During a one-month module, a faculty member observes blank stares, dropping attendance, rising phone use, and that students cannot recall the previous week's class when questioned. Together, these are warning signs most directly pointing to which factor needing attention?",
-      options: ["Instructional facilities factor", "Learner factor", "Teacher factor", "Institution factor"],
+      q: "A teacher uses regular short quizzes with immediate positive feedback for correct answers, shaping drug-identification skills through reinforcement. Which pedagogical approach does this best illustrate?",
+      options: ["Constructivist", "Behaviourist", "Collaborative", "Social constructivist"],
       correct: 1,
-      explanation: "Blank stares, attendance drops, phone use, and inability to recall the last class are listed warning signs of a weakening <b>Learner factor</b>. The teacher's remedy is baseline pre-tests, bridging from prior knowledge, and varying methods."
-    },
-    {
-      q: "A faculty member sets aside time each week for continuous professional development, reads one new research paper beyond the syllabus each week, and systematically asks peers and learners for structured feedback after each unit. These three moves most directly strengthen which factor?",
-      options: ["Institution", "Teacher", "Learner", "Instructional facilities"],
-      correct: 1,
-      explanation: "Continuous professional development, reading beyond the textbook, and seeking feedback are the three principal teacher-side moves for strengthening the <b>Teacher factor</b> — the single strongest predictor of learning gains."
-    },
-    {
-      q: "Within the Institution factor, <i>Faculty development</i> is best described as:",
-      options: [
-        "The institution's recruitment and onboarding of new faculty",
-        "The teacher's own private self-study time",
-        "Ongoing training, workshops, and research support offered by the institution to existing faculty",
-        "The periodic performance evaluation of faculty by administration"
-      ],
-      correct: 2,
-      explanation: "<b>Faculty development</b> sits as a sub-element of the Institution factor; its ongoing training, workshops, and research support multiply the impact of every other factor."
+      explanation: "<b>Behaviourist</b> pedagogy works through reinforcement — positive and negative feedback shape behaviour, and short quizzes with immediate feedback are the signature example. Constructivist pedagogy builds knowledge through experience; collaborative pedagogy works in groups; social-constructivist pedagogy (Vygotsky) is co-constructed through social interaction in a cultural setting."
     }
   ];
 
@@ -538,11 +528,11 @@
 
   function tipFor(score, total) {
     const pct = score / total;
-    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks on yesterday\'s Factors Affecting Teaching. The six-factor diagnostic lens is yours now — carry it into tonight\'s 7:30 PM class.' };
-    if (pct >= 0.8) return { emoji: '🌟', head: 'Excellent.', tip: 'Strong grasp of yesterday\'s module. A quick revision of the Teacher sub-elements (Communication, Attitude) and the Institution sub-elements (Culture, Faculty development) will close the one or two gaps before tonight\'s 7:30 PM class.' };
-    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Lock down the seven Learner sub-elements and the Physical vs Psychosocial split of the Learning Environment before tonight\'s 7:30 PM class.' };
-    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'Yesterday\'s module needs another pass before tonight\'s 7:30 PM class. Rebuild from the six factors outward — list the sub-elements of each, then check which factor each warning sign or teacher move belongs to.' };
-    return { emoji: '💪', head: 'Fresh start tonight.', tip: 'Start fresh with the six-factor list — Teacher · Learner · Support material · Instructional facilities · Learning environment · Institution — and re-read the Factors Affecting Teaching note before the 7:30 PM class.' };
+    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks across Factors Affecting Teaching and the Concepts of Pedagogy. The six-factor diagnostic lens and the three scholarly definitions of pedagogy are yours — carry them into tonight\'s 7:30 PM class.' };
+    if (pct >= 0.8) return { emoji: '🌟', head: 'Excellent.', tip: 'Strong grasp of both modules. A quick revisit of the eight pedagogical approaches (constructivist through social-constructivist) and the Institution sub-elements will close the one or two gaps before tonight\'s 7:30 PM class.' };
+    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Lock down the Human · Material · Contextual mnemonic for the six factors and the five core elements of pedagogy (methods · environment · assessment · interaction · curriculum) before tonight\'s 7:30 PM class.' };
+    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'Both modules need another pass before tonight\'s 7:30 PM class. Rebuild from the three-group classification of the six factors outward, and re-read the three scholarly definitions of pedagogy (OED · Alexander · Loughran).' };
+    return { emoji: '💪', head: 'Fresh start tonight.', tip: 'Start fresh with the six-factor list — Teacher · Learner · Support material · Instructional facilities · Learning environment · Institution — and the five core elements of pedagogy, before the 7:30 PM class.' };
   }
 
   function renderResult() {
