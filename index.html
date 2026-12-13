@@ -1,557 +1,1077 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NTET Daily Quiz</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#FDFBF7">
+<title>NTET Comprehensive Quiz · Unit 1 + Unit 8.1–8.5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FDFBF7;
-    --card: #FFFFFF;
-    --ink: #2A1B3A;
-    --ink-soft: #5B4A6A;
-    --muted: #8A7E95;
-    --accent: #D88E73;
-    --accent-soft: #FBE9E0;
-    --correct: #4A8A6A;
-    --correct-soft: #E4F2EA;
-    --wrong: #B5546A;
-    --wrong-soft: #F8E4E8;
-    --border: #EEE7E0;
-    --shadow: 0 2px 12px rgba(42, 27, 58, 0.06);
+    --cream: #FDFBF7;
+    --cream-dark: #F5EBD6;
+    --plum: #2A1B3A;
+    --plum-soft: #4A3A5A;
+    --coral: #D88E73;
+    --coral-soft: #E8B0A6;
+    --coral-tint: #FAEEE8;
+    --gold: #C9A24B;
+    --green: #4A7A4E;
+    --green-tint: #E8F0E8;
+    --red: #B04545;
+    --red-tint: #FAEAEA;
+    --shadow: 0 2px 8px rgba(42, 27, 58, 0.08);
+    --shadow-lg: 0 6px 24px rgba(42, 27, 58, 0.12);
+    --radius: 14px;
   }
-  :root:not([data-theme="light"]) {
-    @media (prefers-color-scheme: dark) {
-      /* keep light-mode look — quiz reads best on bright background */
-    }
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--plum);
+    line-height: 1.5;
     min-height: 100vh;
-    min-height: 100dvh;
-    padding: 16px 16px 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    padding: 0;
   }
-  .wrap { width: 100%; max-width: 560px; }
-
-  /* Header */
-  header { text-align: center; padding: 20px 8px 14px; }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  /* ─── Header ─── */
+  header {
+    text-align: center;
+    padding: 24px 0 20px;
+    border-bottom: 1px solid rgba(42, 27, 58, 0.1);
+    margin-bottom: 28px;
+  }
   .brand {
     font-family: 'Crimson Text', serif;
+    font-weight: 600;
     font-size: 15px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 4px;
+    color: var(--gold);
+    margin-bottom: 6px;
   }
-  .unit {
+  h1 {
     font-family: 'Crimson Text', serif;
-    font-size: 24px;
-    color: var(--ink);
-    margin: 0;
     font-weight: 600;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--plum);
+    margin-bottom: 8px;
   }
-  .sub {
-    font-size: 13px;
-    color: var(--muted);
-    margin: 4px 0 0;
+  .subtitle {
+    font-size: 14px;
+    color: var(--plum-soft);
+    font-weight: 400;
   }
-
-  /* Progress */
-  .progress-wrap {
-    margin: 10px 0 20px;
-    padding: 0 4px;
+  /* ─── Welcome screen ─── */
+  .welcome {
+    text-align: center;
+    padding: 20px 0;
   }
+  .welcome-intro {
+    font-family: 'Crimson Text', serif;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--plum);
+    margin-bottom: 24px;
+  }
+  .scope-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+  .scope-card {
+    background: #fff;
+    border: 1px solid rgba(42, 27, 58, 0.08);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+  }
+  .scope-card h3 {
+    font-family: 'Crimson Text', serif;
+    font-weight: 600;
+    color: var(--coral);
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .scope-card ul {
+    list-style: none;
+    font-size: 13.5px;
+    color: var(--plum-soft);
+    line-height: 1.7;
+  }
+  .scope-card li::before {
+    content: "·";
+    color: var(--coral);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .start-btn {
+    background: var(--plum);
+    color: var(--cream-dark);
+    font-family: 'Crimson Text', serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 999px;
+    padding: 16px 44px;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .start-btn:hover, .start-btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(42, 27, 58, 0.18);
+    outline: none;
+  }
+  .start-btn:active { transform: translateY(0); }
+  .credits {
+    margin-top: 24px;
+    font-size: 12.5px;
+    color: var(--plum-soft);
+    line-height: 1.6;
+  }
+  .credits a { color: var(--coral); text-decoration: none; }
+  /* ─── Quiz screen ─── */
+  .quiz-shell { display: none; }
+  .quiz-shell.active { display: block; }
   .progress-bar {
-    height: 6px;
-    background: var(--border);
-    border-radius: 3px;
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    padding: 12px 0 10px;
+    margin: -20px -16px 18px;
+    padding-left: 16px;
+    padding-right: 16px;
+    z-index: 10;
+    border-bottom: 1px solid rgba(42, 27, 58, 0.08);
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--plum-soft);
+    margin-bottom: 6px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+  }
+  .progress-track {
+    height: 4px;
+    background: rgba(42, 27, 58, 0.08);
+    border-radius: 2px;
     overflow: hidden;
   }
   .progress-fill {
     height: 100%;
-    background: var(--accent);
-    border-radius: 3px;
-    width: 20%;
-    transition: width 0.4s ease;
+    background: var(--coral);
+    width: 0%;
+    transition: width 0.3s ease;
   }
-  .progress-text {
-    text-align: center;
+  .section-tag {
+    display: inline-block;
+    font-family: 'Crimson Text', serif;
+    font-weight: 600;
     font-size: 12px;
-    color: var(--muted);
-    margin-top: 8px;
-    letter-spacing: 1px;
-  }
-
-  /* Card */
-  .card {
-    background: var(--card);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    padding: 24px 20px 20px;
-    border: 1px solid var(--border);
-  }
-  .q {
-    font-family: 'Crimson Text', serif;
-    font-size: 22px;
-    line-height: 1.4;
-    color: var(--ink);
-    margin: 0 0 20px;
-  }
-  @media (min-width: 420px) { .q { font-size: 24px; } }
-
-  .options { display: flex; flex-direction: column; gap: 10px; }
-  .opt {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    min-height: 58px;
-    padding: 14px 16px;
-    background: var(--card);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 16px;
-    text-align: left;
-    cursor: pointer;
-    transition: all 0.18s ease;
-    line-height: 1.35;
-  }
-  .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
-  .opt:disabled { cursor: default; }
-  .opt-label {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 1.5px solid var(--border);
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--ink-soft);
-  }
-  .opt-text { flex: 1; }
-  .opt-icon { flex-shrink: 0; width: 22px; height: 22px; opacity: 0; transition: opacity 0.2s; }
-
-  .opt.correct {
-    background: var(--correct-soft);
-    border-color: var(--correct);
-    color: var(--ink);
-  }
-  .opt.correct .opt-label {
-    background: var(--correct);
-    color: #FFF;
-    border-color: var(--correct);
-  }
-  .opt.correct .opt-icon { opacity: 1; color: var(--correct); }
-
-  .opt.wrong {
-    background: var(--wrong-soft);
-    border-color: var(--wrong);
-    color: var(--ink);
-  }
-  .opt.wrong .opt-label {
-    background: var(--wrong);
-    color: #FFF;
-    border-color: var(--wrong);
-  }
-  .opt.wrong .opt-icon { opacity: 1; color: var(--wrong); }
-
-  .opt.correct-reveal {
-    background: var(--correct-soft);
-    border-color: var(--correct);
-  }
-  .opt.correct-reveal .opt-label {
-    background: var(--correct);
-    color: #FFF;
-    border-color: var(--correct);
-  }
-
-  .feedback {
-    margin-top: 16px;
-    padding: 14px 16px;
-    border-radius: 12px;
-    font-size: 14px;
-    line-height: 1.5;
-    display: none;
-  }
-  .feedback.show { display: block; }
-  .feedback.correct { background: var(--correct-soft); color: #2F5A47; border-left: 3px solid var(--correct); }
-  .feedback.wrong { background: var(--wrong-soft); color: #7A2E42; border-left: 3px solid var(--wrong); }
-  .feedback-head {
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 4px;
-  }
-
-  /* Next button */
-  .next-wrap {
-    margin-top: 18px;
-    display: none;
-  }
-  .next-wrap.show { display: block; }
-  .next-btn {
-    width: 100%;
-    min-height: 54px;
-    background: var(--ink);
-    color: #FFF;
-    border: none;
-    border-radius: 12px;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.3px;
-    cursor: pointer;
-    transition: transform 0.1s ease, background 0.2s ease;
-  }
-  .next-btn:hover { background: #3E2B52; }
-  .next-btn:active { transform: scale(0.98); }
-
-  /* Result screen */
-  .result {
-    background: var(--card);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    padding: 36px 24px;
-    text-align: center;
-  }
-  .result-emoji { font-size: 48px; margin-bottom: 8px; }
-  .result-score {
-    font-family: 'Crimson Text', serif;
-    font-size: 64px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1;
-    margin: 4px 0 2px;
-  }
-  .result-score-total {
-    font-family: 'Crimson Text', serif;
-    font-size: 24px;
-    color: var(--muted);
-    font-weight: 400;
-  }
-  .result-label {
-    font-size: 13px;
-    color: var(--muted);
     letter-spacing: 2px;
     text-transform: uppercase;
-    margin: 10px 0 20px;
+    color: var(--gold);
+    margin-bottom: 10px;
   }
-  .result-headline {
+  .stem {
     font-family: 'Crimson Text', serif;
-    font-size: 22px;
-    color: var(--ink);
-    margin: 0 0 10px;
+    font-size: 21px;
+    line-height: 1.45;
+    color: var(--plum);
+    margin-bottom: 20px;
   }
-  .result-tip {
+  .options {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .option {
+    background: #fff;
+    border: 2px solid rgba(42, 27, 58, 0.1);
+    border-radius: var(--radius);
+    padding: 14px 16px;
     font-size: 15px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    margin: 0 auto;
-    max-width: 420px;
+    color: var(--plum);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.45;
+    font-family: inherit;
+    width: 100%;
   }
-  .result-actions {
-    margin-top: 24px;
+  .option:hover {
+    border-color: var(--coral);
+    background: var(--coral-tint);
+  }
+  .option:focus-visible {
+    outline: 2px solid var(--coral);
+    outline-offset: 2px;
+  }
+  .option-letter {
+    font-family: 'Crimson Text', serif;
+    font-weight: 600;
+    color: var(--coral);
+    font-size: 17px;
+    min-width: 20px;
+  }
+  .option.correct {
+    border-color: var(--green);
+    background: var(--green-tint);
+  }
+  .option.correct .option-letter { color: var(--green); }
+  .option.incorrect {
+    border-color: var(--red);
+    background: var(--red-tint);
+  }
+  .option.incorrect .option-letter { color: var(--red); }
+  .option.locked { cursor: default; }
+  .option.locked:hover {
+    background: inherit;
+    border-color: inherit;
+  }
+  .option.correct:hover, .option.incorrect:hover {
+    background: inherit !important;
+    border-color: inherit !important;
+  }
+  .feedback {
+    display: none;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    border-left: 4px solid var(--coral);
+    background: var(--coral-tint);
+  }
+  .feedback.active { display: block; }
+  .feedback-heading {
+    font-family: 'Crimson Text', serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: var(--coral);
+  }
+  .feedback.right {
+    background: var(--green-tint);
+    border-left-color: var(--green);
+  }
+  .feedback.right .feedback-heading { color: var(--green); }
+  .feedback.wrong {
+    background: var(--red-tint);
+    border-left-color: var(--red);
+  }
+  .feedback.wrong .feedback-heading { color: var(--red); }
+  .feedback-text {
+    font-size: 14px;
+    color: var(--plum);
+    line-height: 1.55;
+  }
+  .feedback-text em {
+    font-style: italic;
+    color: var(--coral);
+  }
+  .nav-btn {
+    display: none;
+    background: var(--plum);
+    color: var(--cream-dark);
+    font-family: 'Crimson Text', serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 36px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    margin: 0 auto;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .nav-btn.active { display: block; }
+  .nav-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn-row { text-align: center; }
+  /* ─── Results screen ─── */
+  .results-shell { display: none; text-align: center; }
+  .results-shell.active { display: block; }
+  .results-heading {
+    font-family: 'Crimson Text', serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: var(--plum);
+    margin-bottom: 8px;
+  }
+  .score-hero {
+    font-family: 'Crimson Text', serif;
+    font-size: 80px;
+    font-weight: 600;
+    color: var(--coral);
+    line-height: 1;
+    margin: 16px 0 4px;
+  }
+  .score-of {
+    font-size: 16px;
+    color: var(--plum-soft);
+    margin-bottom: 4px;
+  }
+  .score-percent {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--plum);
+    margin-bottom: 28px;
+  }
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .breakdown-card {
+    background: #fff;
+    border: 1px solid rgba(42, 27, 58, 0.08);
+    border-radius: var(--radius);
+    padding: 14px 10px;
+    box-shadow: var(--shadow);
+  }
+  .breakdown-card .label {
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--coral);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .breakdown-card .score {
+    font-family: 'Crimson Text', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--plum);
+    line-height: 1.1;
+    margin-bottom: 2px;
+  }
+  .breakdown-card .pct {
+    font-size: 12px;
+    color: var(--plum-soft);
+  }
+  .submodule-row {
+    background: #fff;
+    border: 1px solid rgba(42, 27, 58, 0.08);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    text-align: left;
+  }
+  .submodule-row .name {
+    color: var(--plum);
+    font-weight: 500;
+  }
+  .submodule-row .result {
+    font-family: 'Crimson Text', serif;
+    font-weight: 600;
+    color: var(--coral);
+    font-size: 15px;
+  }
+  .submodule-list {
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .submodule-heading {
+    font-family: 'Crimson Text', serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 18px 0 10px;
+    text-align: left;
+  }
+  .revision-tip {
+    background: #fff;
+    border-left: 4px solid var(--coral);
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14px;
+    color: var(--plum);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .revision-tip strong {
+    font-family: 'Crimson Text', serif;
+    color: var(--coral);
+    letter-spacing: 1px;
+  }
+  .btn-pair {
     display: flex;
     gap: 10px;
     justify-content: center;
     flex-wrap: wrap;
   }
-  .result-btn {
-    min-height: 48px;
-    padding: 0 22px;
-    background: var(--card);
-    color: var(--ink);
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
+  .nav-btn.secondary {
+    background: transparent;
+    color: var(--plum);
+    border: 2px solid var(--plum);
+    box-shadow: none;
   }
-  .result-btn.primary {
-    background: var(--ink);
-    color: #FFF;
-    border-color: var(--ink);
-  }
-
-  /* Review breakdown */
-  .review { margin-top: 22px; text-align: left; }
-  .review-head {
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
+  /* Review mode */
+  .review-shell { display: none; }
+  .review-shell.active { display: block; }
+  .review-heading {
+    font-family: 'Crimson Text', serif;
+    font-weight: 600;
+    font-size: 22px;
+    margin-bottom: 14px;
+    color: var(--plum);
+    text-align: center;
   }
   .review-item {
-    padding: 10px 12px;
-    border-left: 3px solid var(--border);
-    margin-bottom: 8px;
-    font-size: 14px;
-    background: var(--bg);
-    border-radius: 0 8px 8px 0;
+    background: #fff;
+    border: 1px solid rgba(42, 27, 58, 0.08);
+    border-left: 4px solid var(--coral);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    text-align: left;
   }
-  .review-item.r-correct { border-left-color: var(--correct); }
-  .review-item.r-wrong { border-left-color: var(--wrong); }
-  .review-item .r-q { color: var(--ink-soft); margin-bottom: 2px; }
-  .review-item .r-a { color: var(--ink); font-weight: 500; }
-
-  /* Footer */
-  footer {
-    margin-top: 30px;
-    text-align: center;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 1px;
-  }
-  footer .ntet {
-    font-family: 'Crimson Text', serif;
-    font-size: 13px;
-    color: var(--ink-soft);
-    letter-spacing: 2px;
+  .review-item.right { border-left-color: var(--green); }
+  .review-item.wrong { border-left-color: var(--red); }
+  .review-item.skipped { border-left-color: var(--coral); }
+  .review-meta {
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    display: block;
-    margin-bottom: 2px;
+    color: var(--coral);
+    font-weight: 600;
+    margin-bottom: 4px;
   }
-
-  .fade-in { animation: fadeIn 0.3s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .review-stem {
+    font-family: 'Crimson Text', serif;
+    font-size: 17px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    color: var(--plum);
+  }
+  .review-answer {
+    font-size: 13.5px;
+    color: var(--plum);
+    margin-bottom: 4px;
+    line-height: 1.55;
+  }
+  .review-answer strong { color: var(--green); }
+  .review-answer.wrong strong { color: var(--red); }
+  .review-expl {
+    font-size: 13px;
+    color: var(--plum-soft);
+    margin-top: 6px;
+    font-style: italic;
+    line-height: 1.55;
+  }
+  /* ─── Responsive ─── */
+  @media (min-width: 640px) {
+    h1 { font-size: 34px; }
+    .stem { font-size: 22px; }
+    .container { padding: 24px 20px 56px; }
+  }
+  @media (max-width: 420px) {
+    .scope-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
+    .score-hero { font-size: 68px; }
+    .breakdown-grid { grid-template-columns: 1fr 1fr; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="container">
+
+  <!-- Header -->
   <header>
-    <p class="brand">NTET Daily Quiz</p>
-    <h1 class="unit">Units 8.2 + 8.3 · Pedagogy Concepts + Pedagogical Analysis</h1>
-    <p class="sub">Day 07 · 10 questions · 4 min</p>
+    <div class="brand">NTET Online</div>
+    <h1>Comprehensive Quiz</h1>
+    <p class="subtitle">Unit 1 · Teaching &amp; Training &nbsp;·&nbsp; Unit 8.1–8.5 · Learning &amp; Pedagogy</p>
   </header>
 
-  <div class="progress-wrap" id="progress-wrap">
-    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-    <div class="progress-text" id="progress-text">QUESTION 1 OF 10</div>
+  <!-- Welcome -->
+  <div id="welcome" class="welcome">
+    <p class="welcome-intro">
+      50 NTET-style MCQs covering all of Unit 1 and the first five sub-topics of Unit 8.
+      Take it in one sitting, in parts, or revisit any time. Each question gives you instant feedback with a short explanation.
+    </p>
+    <div class="scope-grid">
+      <div class="scope-card">
+        <h3>Unit 1 · 25 Qs</h3>
+        <ul>
+          <li>1.1 Foundations</li>
+          <li>1.2 + 1.3 Methods &amp; Skills</li>
+          <li>1.4 + 1.7 Learner &amp; VARK</li>
+          <li>1.5 Factors Affecting</li>
+          <li>1.6 Clinical / Bedside</li>
+        </ul>
+      </div>
+      <div class="scope-card">
+        <h3>Unit 8 · 25 Qs</h3>
+        <ul>
+          <li>8.1 Concepts of Pedagogy</li>
+          <li>8.2 Meaning of Pedagogy</li>
+          <li>8.3 Steps of Pedag. Analysis</li>
+          <li>8.4 Critical Pedagogy</li>
+          <li>8.5 Development of Concept</li>
+        </ul>
+      </div>
+    </div>
+    <button class="start-btn" onclick="startQuiz()">Begin Quiz</button>
+    <p class="credits">
+      Dr. Vimal Vijayan · NTET Online Classes<br>
+      <a href="mailto:ntetonline@gmail.com">ntetonline@gmail.com</a> · +91 70128 98502
+    </p>
   </div>
 
-  <div id="quiz-container"></div>
+  <!-- Quiz screen -->
+  <div id="quizShell" class="quiz-shell">
+    <div class="progress-bar">
+      <div class="progress-meta">
+        <span id="qCounter">Question 1 of 50</span>
+        <span id="qScore">0 correct</span>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    </div>
+    <div id="sectionTag" class="section-tag"></div>
+    <div id="stem" class="stem"></div>
+    <ul id="options" class="options"></ul>
+    <div id="feedback" class="feedback">
+      <div id="feedbackHeading" class="feedback-heading"></div>
+      <div id="feedbackText" class="feedback-text"></div>
+    </div>
+    <div class="btn-row">
+      <button id="nextBtn" class="nav-btn" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
 
-  <footer>
-    <span class="ntet">NTET Online · Dr. Vimal Vijayan</span>
-    ntetonline@gmail.com · +91 70128 98502
-  </footer>
+  <!-- Results screen -->
+  <div id="resultsShell" class="results-shell">
+    <h2 class="results-heading">Quiz Complete</h2>
+    <div class="score-hero" id="scoreHero">0</div>
+    <div class="score-of">out of 50</div>
+    <div class="score-percent" id="scorePercent">0%</div>
+
+    <div class="breakdown-grid">
+      <div class="breakdown-card">
+        <div class="label">Unit 1</div>
+        <div class="score" id="u1Score">0/25</div>
+        <div class="pct" id="u1Pct">0%</div>
+      </div>
+      <div class="breakdown-card">
+        <div class="label">Unit 8</div>
+        <div class="score" id="u8Score">0/25</div>
+        <div class="pct" id="u8Pct">0%</div>
+      </div>
+    </div>
+
+    <div class="submodule-list">
+      <div class="submodule-heading">By submodule</div>
+      <div id="submoduleRows"></div>
+    </div>
+
+    <div class="revision-tip">
+      <strong>REVISION TIP ·</strong> Pair this quiz with the Daily Cards you receive on WhatsApp — the cards cover one named thinker or framework per day at exam-depth. Open the review below to see every question's answer and rationale.
+    </div>
+
+    <div class="btn-pair">
+      <button class="nav-btn active secondary" onclick="showReview()">Review answers</button>
+      <button class="nav-btn active" onclick="restartQuiz()">Retake quiz</button>
+    </div>
+  </div>
+
+  <!-- Review screen -->
+  <div id="reviewShell" class="review-shell">
+    <h2 class="review-heading">Review all 50 answers</h2>
+    <div id="reviewList"></div>
+    <div class="btn-pair" style="margin-top: 20px;">
+      <button class="nav-btn active secondary" onclick="showResults()">Back to score</button>
+      <button class="nav-btn active" onclick="restartQuiz()">Retake quiz</button>
+    </div>
+  </div>
+
 </div>
 
 <script>
-  const QUESTIONS = [
-    {
-      q: "A faculty member rearranges seating, opens the windows for ventilation, and establishes norms of respectful dialogue before beginning a new topic. Which of the six roles of a teacher in pedagogy is she primarily acting in?",
-      options: ["Planner", "Motivator", "Environment creator", "Evaluator"],
-      correct: 2,
-      explanation: "Setting the physical and psychological conditions under which learning can happen is the <b>environment-creator</b> role. The <b>planner</b> designs the lesson in advance; the <b>motivator</b> builds interest and confidence; the <b>evaluator</b> judges learning. All four roles, together with facilitator and resource manager, make up the six interlocking teacher roles."
-    },
-    {
-      q: "Students in a clinical posting gradually start arriving on time after noticing that their consultant has never once been late. This unintended learning is best described as:",
-      options: ["Formal curriculum", "Hidden curriculum", "Co-curriculum", "Null curriculum"],
-      correct: 1,
-      explanation: "The <b>hidden curriculum</b> refers to the social norms, values and attitudes learners pick up alongside — and sometimes outside — the formal content of the lesson. Punctuality learned by observing a mentor is a classic example. The formal curriculum is what is explicitly taught; the null curriculum is what is deliberately left out."
-    },
-    {
-      q: "A teacher describes 'constructivism' as the overall philosophical orientation guiding all her instructional choices. Within the pedagogical vocabulary, 'constructivism' is best classified as a teaching:",
-      options: ["Approach", "Technique", "Strategy", "Schedule"],
-      correct: 0,
-      explanation: "A teaching <b>approach</b> is the philosophical orientation that guides the choice of strategy and technique. 'Constructivism', like 'behaviourism' or 'learner-centred', names an approach. A <i>strategy</i> is the overall plan (e.g. inquiry-based learning); a <i>technique</i> is a specific activity (e.g. a case study)."
-    },
-    {
-      q: "A student consistently performs best when learning anatomical structures by handling three-dimensional models rather than by reading descriptions or looking at labelled diagrams. Her dominant learning style, in the VARK model, is:",
-      options: ["Visual", "Auditory", "Reading/writing", "Kinaesthetic"],
-      correct: 3,
-      explanation: "A <b>kinaesthetic</b> learner prefers hands-on activity, movement and practical experience. Visual dominants prefer diagrams and charts; auditory dominants prefer listening and discussion; reading/writing dominants prefer text. VARK stands for Visual · Auditory · Reading-writing · Kinaesthetic."
-    },
-    {
-      q: "A teacher sets clear objectives, selects suitable methods, conducts the planned activities, and administers an end-of-unit test — but she never uses the results to adjust how she teaches the next unit. Which step of the pedagogical alignment chain is weakest?",
-      options: ["Feedback", "Learning activities", "Teaching methods", "Assessment"],
-      correct: 0,
-      explanation: "The alignment chain runs objectives → methods → activities → assessment → <b>feedback</b>. Assessment without a feedback loop that closes back to the next cycle breaks the chain — the teacher never learns what to change. Each prior step in the scenario is intact; only feedback is missing."
-    },
-    {
-      q: "In Herbart's five-step framework, the step at which the teacher connects the newly presented content with ideas the student has already learned, so that meaningful relationships form, is:",
-      options: ["Preparation", "Presentation", "Association", "Generalisation"],
-      correct: 2,
-      explanation: "<b>Association</b> is the third step in Herbart's framework — where the newly introduced content is linked to prior knowledge, enabling meaningful relationships to form. <i>Preparation</i> (step 1) orients the mind; <i>presentation</i> (step 2) introduces the content; <i>generalisation</i> (step 4) then derives principles from this."
-    },
-    {
-      q: "After showing students several worked examples of the inflammatory response, a teacher asks the class to state the general principle that connects them. Within Herbart's framework, this activity falls under:",
-      options: ["Preparation", "Generalisation", "Association", "Application"],
-      correct: 1,
-      explanation: "<b>Generalisation</b> — Herbart's fourth step — is where general conclusions, principles or rules are drawn from the specific examples studied. <i>Application</i> (step 5) takes the derived principle to a new problem; <i>association</i> (step 3) links new content to prior knowledge before the principle is drawn."
-    },
-    {
-      q: "The objective 'The student will appreciate the importance of patient confidentiality' belongs to which domain of instructional objectives?",
-      options: ["Cognitive", "Psychomotor", "Social", "Affective"],
-      correct: 3,
-      explanation: "<b>Affective</b> objectives concern attitudes, values, emotions and motivation — including appreciation of professional and ethical principles. <i>Cognitive</i> objectives concern knowledge and intellectual skill; <i>psychomotor</i> objectives concern physical skills and coordination. Bloom's three-domain classification governs pedagogical analysis."
-    },
-    {
-      q: "An end-of-semester practical examination conducted to judge whether a student has achieved the overall objectives of the course is most accurately classified as:",
-      options: ["Formative assessment", "Summative assessment", "Diagnostic assessment", "Norm-referenced evaluation"],
-      correct: 1,
-      explanation: "<b>Summative assessment</b> is conducted at the end of a unit or course to judge overall achievement. <i>Formative assessment</i>, by contrast, happens during instruction to monitor progress and adjust teaching. A practical examination at semester close, judging whether objectives were met, is the textbook summative example."
-    },
-    {
-      q: "Which of the following is NOT one of Herbart's five steps of a lesson?",
-      options: ["Reflection", "Preparation", "Association", "Application"],
-      correct: 0,
-      explanation: "Herbart's five steps are <b>Preparation → Presentation → Association → Generalisation → Application</b>. 'Reflection' belongs to later pedagogical frameworks (including Loughran's definition of pedagogy as 'teaching about teaching') but is not part of Herbart's original 1806 sequence."
-    }
-  ];
+// ─── Quiz data: 50 MCQs ───
+const QUESTIONS = [
+  // ===== Unit 1 =====
+  // U1.1 Teaching Foundations (Q1–Q5)
+  { id: 1, unit: "U1", sub: "U1.1 Teaching Foundations",
+    stem: "Teaching, instruction and training differ primarily in:",
+    options: ["Qualification of the teacher", "Scope and goal", "Duration of the course", "Fees paid by the learner"],
+    correct: 1,
+    expl: "Teaching is broadest (all-round development) → instruction (mastery of a unit) → training (competence in one skill)." },
+  { id: 2, unit: "U1", sub: "U1.1 Teaching Foundations",
+    stem: "Dewey's dictum “no one has sold unless someone has bought; no one has taught unless someone has learnt” frames teaching as:",
+    options: ["A monologue", "A transaction validated by learning", "A one-way delivery", "A performance for an audience"],
+    correct: 1,
+    expl: "Teaching is only teaching if learning follows." },
+  { id: 3, unit: "U1", sub: "U1.1 Teaching Foundations",
+    stem: "Bloom's three domains are commonly summarised with the mnemonic:",
+    options: ["Head, Heart, Hand", "Mind, Memory, Motivation", "Thought, Talk, Tool", "Cognitive, Clinical, Creative"],
+    correct: 0,
+    expl: "Cognitive (head) · Affective (heart) · Psychomotor (hand) — the CAP order." },
+  { id: 4, unit: "U1", sub: "U1.1 Teaching Foundations",
+    stem: "Morrison's unit-teaching cycle insists that “mastery must be achieved before the next unit begins” — this makes Morrison the forerunner of:",
+    options: ["Flipped Classroom", "Mastery Learning (Bloom 1968)", "Problem-Based Learning", "Team-Based Learning"],
+    correct: 1,
+    expl: "Morrison 1926 → Bloom's Mastery Learning (1968)." },
+  { id: 5, unit: "U1", sub: "U1.1 Teaching Foundations",
+    stem: "Anderson &amp; Krathwohl's revised cognitive taxonomy places which level at the top?",
+    options: ["Evaluate", "Create", "Synthesis", "Analyse"],
+    correct: 1,
+    expl: "The 2001 revision swapped the top two and put Create at the apex." },
 
-  const ICONS = {
-    check: '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-    cross: '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
-  };
+  // U1.2+1.3 Teaching Methods & Basic Skills (Q6–Q10)
+  { id: 6, unit: "U1", sub: "U1.2+1.3 Teaching Methods &amp; Skills",
+    stem: "John Dewey's Problem-Solving method has how many phases?",
+    options: ["Three", "Four", "Five", "Six"],
+    correct: 2,
+    expl: "Define problem → hypotheses → data → reason out consequences → test." },
+  { id: 7, unit: "U1", sub: "U1.2+1.3 Teaching Methods &amp; Skills",
+    stem: "In Team-Based Learning (TBL), iRAT stands for:",
+    options: ["individual Readiness Assurance Test", "integrated Review and Assessment Tool", "interim Rapid Appraisal Tool", "individualised Response Analysis Technique"],
+    correct: 0,
+    expl: "iRAT precedes tRAT (team RAT), then application exercises." },
+  { id: 8, unit: "U1", sub: "U1.2+1.3 Teaching Methods &amp; Skills",
+    stem: "The basic teaching skill that opens a lesson by linking new content to the learner's prior knowledge and establishing a receptive mindset is:",
+    options: ["Closure", "Set Induction", "Blackboard work", "Stimulus Variation"],
+    correct: 1,
+    expl: "Allen &amp; Ryan's definition: Set Induction = initial move to link new lesson with the learner's prior knowledge." },
+  { id: 9, unit: "U1", sub: "U1.2+1.3 Teaching Methods &amp; Skills",
+    stem: "In Flanders' Interaction Analysis Model, the observer records the dominant category every:",
+    options: ["1 second", "3 seconds", "10 seconds", "1 minute"],
+    correct: 1,
+    expl: "The FIAC coding rhythm — every 3 seconds, 10 categories." },
+  { id: 10, unit: "U1", sub: "U1.2+1.3 Teaching Methods &amp; Skills",
+    stem: "Problem-Based Learning (PBL) originated at:",
+    options: ["Stanford University", "Harvard University", "McMaster University", "Oxford University"],
+    correct: 2,
+    expl: "Howard Barrows, McMaster (Canada), 1969." },
 
-  const state = { idx: 0, score: 0, answers: [] };
-  const container = document.getElementById('quiz-container');
-  const progressFill = document.getElementById('progress-fill');
-  const progressText = document.getElementById('progress-text');
-  const progressWrap = document.getElementById('progress-wrap');
+  // U1.4+1.7 Learner Characteristics and VARK (Q11–Q15)
+  { id: 11, unit: "U1", sub: "U1.4+1.7 Learner &amp; VARK",
+    stem: "Elkind's “personal fable” describes the adolescent belief that:",
+    options: ["Everyone is watching them", "Their own experiences and feelings are unique", "Rules do not apply to adults", "Parents always understand them"],
+    correct: 1,
+    expl: "“Imaginary audience” = being watched; “personal fable” = my story is unlike anyone else's." },
+  { id: 12, unit: "U1", sub: "U1.4+1.7 Learner &amp; VARK",
+    stem: "In Fleming's data, what approximate percentage of learners are UNIMODAL (one strong VARK preference)?",
+    options: ["10%", "40%", "60%", "90%"],
+    correct: 1,
+    expl: "~40% single-mode; ~60% are bimodal or higher." },
+  { id: 13, unit: "U1", sub: "U1.4+1.7 Learner &amp; VARK",
+    stem: "Which Kolb style combines Concrete Experience with Reflective Observation?",
+    options: ["Converger", "Accommodator", "Assimilator", "Diverger"],
+    correct: 3,
+    expl: "Diverger = CE + RO (feel + watch)." },
+  { id: 14, unit: "U1", sub: "U1.4+1.7 Learner &amp; VARK",
+    stem: "Honey &amp; Mumford's “Theorist” style corresponds to which Kolb stage?",
+    options: ["Concrete Experience", "Reflective Observation", "Abstract Conceptualisation", "Active Experimentation"],
+    correct: 2,
+    expl: "Theorist = AC — wants logic and models." },
+  { id: 15, unit: "U1", sub: "U1.4+1.7 Learner &amp; VARK",
+    stem: "The WHO age-range for adolescence is:",
+    options: ["12–18 years", "10–19 years", "13–19 years", "15–24 years"],
+    correct: 1,
+    expl: "WHO definition spans early, mid and late adolescence." },
 
-  function letter(i) { return String.fromCharCode(65 + i); }
+  // U1.5 Factors Affecting Teaching (Q16–Q20)
+  { id: 16, unit: "U1", sub: "U1.5 Factors Affecting Teaching",
+    stem: "The six factors affecting teaching classify into three groups: Human, Material, and:",
+    options: ["Technological", "Contextual", "Historical", "Clinical"],
+    correct: 1,
+    expl: "Contextual = Learning environment + Institution." },
+  { id: 17, unit: "U1", sub: "U1.5 Factors Affecting Teaching",
+    stem: "Which factor is described as “the single strongest predictor of learning gains” on the teaching side?",
+    options: ["Learning environment", "Teacher", "Instructional facilities", "Institution"],
+    correct: 1,
+    expl: "Teacher = strongest teaching-side predictor; prior knowledge = strongest learner-side predictor." },
+  { id: 18, unit: "U1", sub: "U1.5 Factors Affecting Teaching",
+    stem: "Lighting, ventilation, seating and acoustics belong to which dimension of the Learning Environment factor?",
+    options: ["Psychosocial", "Physical", "Managerial", "Pedagogical"],
+    correct: 1,
+    expl: "Physical dimension (vs Psychosocial: climate, rapport, discipline)." },
+  { id: 19, unit: "U1", sub: "U1.5 Factors Affecting Teaching",
+    stem: "Which is NOT a sub-element of the Institution factor?",
+    options: ["Administration", "Curriculum", "Prior knowledge", "Leadership"],
+    correct: 2,
+    expl: "Prior knowledge is a Learner sub-element, not Institution." },
+  { id: 20, unit: "U1", sub: "U1.5 Factors Affecting Teaching",
+    stem: "The single strongest learner-side predictor of new learning is:",
+    options: ["Age", "Prior knowledge", "Socio-economic status", "Aptitude"],
+    correct: 1,
+    expl: "The strongest learner-side predictor per §B.2." },
 
-  function renderQuestion() {
-    const q = QUESTIONS[state.idx];
-    progressFill.style.width = ((state.idx) / QUESTIONS.length * 100) + '%';
-    progressText.textContent = `QUESTION ${state.idx + 1} OF ${QUESTIONS.length}`;
+  // U1.6 Clinical and Bedside Teaching (Q21–Q25)
+  { id: 21, unit: "U1", sub: "U1.6 Clinical &amp; Bedside Teaching",
+    stem: "Miller's Pyramid of Competence has how many levels?",
+    options: ["Three", "Four", "Five", "Six"],
+    correct: 1,
+    expl: "Knows → Knows How → Shows How → Does." },
+  { id: 22, unit: "U1", sub: "U1.6 Clinical &amp; Bedside Teaching",
+    stem: "The One-Minute Preceptor framework consists of:",
+    options: ["5 microskills applied after the learner's case presentation", "6 learner-driven steps", "3 clinical rounds per week", "4 stages of patient assessment"],
+    correct: 0,
+    expl: "Get commitment → Probe evidence → Reinforce → Guide → Teach a general principle." },
+  { id: 23, unit: "U1", sub: "U1.6 Clinical &amp; Bedside Teaching",
+    stem: "DOAP in the NCISM CBDC skill hierarchy stands for:",
+    options: ["Diagnose, Observe, Act, Plan", "Demonstration, Observation, Assistance, Performance", "Doctor, Opinion, Advice, Prescription", "Document, Open, Analyse, Prepare"],
+    correct: 1,
+    expl: "The CBDC skill-acquisition ladder." },
+  { id: 24, unit: "U1", sub: "U1.6 Clinical &amp; Bedside Teaching",
+    stem: "Which clinical teaching framework is BEST suited to classical presentations in a high-volume OPD?",
+    options: ["Cox's cycle", "One-Minute Preceptor", "SNAPPS", "Aunt Minnie"],
+    correct: 3,
+    expl: "Aunt Minnie = pattern recognition for the trained eye." },
+  { id: 25, unit: "U1", sub: "U1.6 Clinical &amp; Bedside Teaching",
+    stem: "SNAPPS is best described as:",
+    options: ["A teacher-led case presentation format", "A learner-driven case presentation framework with 6 steps", "A pattern-recognition approach", "A method of grand rounds"],
+    correct: 1,
+    expl: "Wolpaw et al. 2003 — Summarize · Narrow · Analyse · Probe · Plan · Select." },
 
-    container.innerHTML = `
-      <div class="card fade-in">
-        <p class="q">${q.q}</p>
-        <div class="options" id="options">
-          ${q.options.map((opt, i) => `
-            <button class="opt" data-i="${i}">
-              <span class="opt-label">${letter(i)}</span>
-              <span class="opt-text">${opt}</span>
-              ${ICONS.check}
-            </button>
-          `).join('')}
-        </div>
-        <div class="feedback" id="feedback"></div>
-        <div class="next-wrap" id="next-wrap">
-          <button class="next-btn" id="next-btn">${state.idx === QUESTIONS.length - 1 ? 'See my score →' : 'Next question →'}</button>
-        </div>
-      </div>
-    `;
+  // ===== Unit 8 =====
+  // U8.1 Concepts of Pedagogy (Q26–Q30)
+  { id: 26, unit: "U8", sub: "U8.1 Concepts of Pedagogy",
+    stem: "John Loughran (2008) defined pedagogy as:",
+    options: ["The relationships between teachers, students, environment and tasks", "The act and discourse of teaching", "Knowledge of teaching about teaching and knowledge of learning about teaching", "The administrative structure of a school"],
+    correct: 2,
+    expl: "The reflective-loop framing — complements OED (1571) and Alexander (2004)." },
+  { id: 27, unit: "U8", sub: "U8.1 Concepts of Pedagogy",
+    stem: "Which approach to pedagogy holds that learning is shaped by reinforcement — positive and negative feedback alter behaviour?",
+    options: ["Constructivist", "Collaborative", "Behaviourist", "Reflective"],
+    correct: 2,
+    expl: "Behaviourist approach driven by reinforcement." },
+  { id: 28, unit: "U8", sub: "U8.1 Concepts of Pedagogy",
+    stem: "Culturally responsive pedagogy primarily emphasises:",
+    options: ["Rote memorisation", "Awareness of cultural differences and respect for students' backgrounds", "Standardising all learners to one culture", "Minimising teacher-student contact"],
+    correct: 1,
+    expl: "One of the four TYPES of pedagogy." },
+  { id: 29, unit: "U8", sub: "U8.1 Concepts of Pedagogy",
+    stem: "Reflective pedagogy, in medical education, is BEST illustrated by:",
+    options: ["Delivering a 1-hour lecture on anatomy", "Grading students by rank order", "Clinical journals in which students reflect on each patient interaction", "Pop quizzes with no feedback"],
+    correct: 2,
+    expl: "Clinical journals exemplify the reflective approach." },
+  { id: 30, unit: "U8", sub: "U8.1 Concepts of Pedagogy",
+    stem: "Social-constructivist pedagogy is MOST associated with:",
+    options: ["B. F. Skinner", "Jean Piaget alone", "Lev Vygotsky", "John Dewey only"],
+    correct: 2,
+    expl: "Vygotsky emphasised the social/cultural context of learning." },
 
-    const optButtons = container.querySelectorAll('.opt');
-    optButtons.forEach(btn => {
-      btn.addEventListener('click', () => handleAnswer(parseInt(btn.dataset.i, 10)));
-    });
-    document.getElementById('next-btn').addEventListener('click', advance);
-  }
+  // U8.2 Meaning of Pedagogy (Q31–Q35)
+  { id: 31, unit: "U8", sub: "U8.2 Meaning of Pedagogy",
+    stem: "A teaching STRATEGY is BEST described as:",
+    options: ["The overall plan or approach to a lesson", "A specific activity within the plan", "A philosophical orientation", "A physical movement in class"],
+    correct: 0,
+    expl: "Strategy (overall plan) vs technique (specific activity) vs approach (philosophical orientation)." },
+  { id: 32, unit: "U8", sub: "U8.2 Meaning of Pedagogy",
+    stem: "In the six roles of the teacher, “selecting and organising teaching materials and aids” is the role of:",
+    options: ["Planner", "Facilitator", "Resource Manager", "Motivator"],
+    correct: 2,
+    expl: "Resource Manager picks and organises teaching materials." },
+  { id: 33, unit: "U8", sub: "U8.2 Meaning of Pedagogy",
+    stem: "The five domains of student development that pedagogy addresses are cognitive, affective, psychomotor, social, and:",
+    options: ["Financial", "Legal", "Creative", "Procurement"],
+    correct: 2,
+    expl: "The fifth domain is Creative (imagination, innovation, original thinking)." },
+  { id: 34, unit: "U8", sub: "U8.2 Meaning of Pedagogy",
+    stem: "Which is NOT listed as a cultural influence on pedagogy?",
+    options: ["Communication patterns", "Learning preferences", "Teacher-student relationships", "Standardised test scores"],
+    correct: 3,
+    expl: "The four cultural influences are communication patterns, learning preferences, teacher-student relationships, content relevance." },
+  { id: 35, unit: "U8", sub: "U8.2 Meaning of Pedagogy",
+    stem: "The alignment chain for effective pedagogy, in correct order, is:",
+    options: ["Objectives → methods → activities → assessment → feedback", "Feedback → objectives → methods → activities → assessment", "Methods → objectives → feedback → activities → assessment", "Assessment → feedback → methods → objectives → activities"],
+    correct: 0,
+    expl: "The five-step alignment chain." },
 
-  function handleAnswer(chosen) {
-    const q = QUESTIONS[state.idx];
-    const isCorrect = chosen === q.correct;
-    if (isCorrect) state.score++;
-    state.answers.push({ q: q.q, chosen, correct: q.correct, isCorrect });
+  // U8.3 Steps of Pedagogical Analysis (Q36–Q40)
+  { id: 36, unit: "U8", sub: "U8.3 Pedagogical Analysis",
+    stem: "Which is the FIRST of the ten detailed steps of pedagogical analysis?",
+    options: ["Content breakdown (content analysis)", "Establishing learning objectives", "Understanding learners", "Choosing teaching methods"],
+    correct: 0,
+    expl: "Step 1 of the ten operational steps." },
+  { id: 37, unit: "U8", sub: "U8.3 Pedagogical Analysis",
+    stem: "The FOUR main components of pedagogical analysis are:",
+    options: ["Content analysis · instructional objectives · methodology of teaching · evaluation system", "Lecture · discussion · demonstration · assignment", "Cognitive · affective · psychomotor · social", "Preparation · presentation · association · application"],
+    correct: 0,
+    expl: "The four components the whole cycle moves through." },
+  { id: 38, unit: "U8", sub: "U8.3 Pedagogical Analysis",
+    stem: "Herbart's FOURTH formal step is:",
+    options: ["Preparation", "Presentation", "Association", "Generalisation"],
+    correct: 3,
+    expl: "Step 4: draw general conclusions, principles, rules from examples." },
+  { id: 39, unit: "U8", sub: "U8.3 Pedagogical Analysis",
+    stem: "An end-of-unit practical examination is an example of:",
+    options: ["Formative assessment", "Summative assessment", "Criterion-referenced only", "Norm-referenced only"],
+    correct: 1,
+    expl: "Summative assessment happens at the end of a unit or course." },
+  { id: 40, unit: "U8", sub: "U8.3 Pedagogical Analysis",
+    stem: "The CORRECT order of Herbartian steps is:",
+    options: ["Presentation → Preparation → Association → Application → Generalisation", "Preparation → Presentation → Association → Generalisation → Application", "Application → Preparation → Association → Generalisation → Presentation", "Generalisation → Application → Association → Preparation → Presentation"],
+    correct: 1,
+    expl: "PPAGA mnemonic." },
 
-    const optButtons = container.querySelectorAll('.opt');
-    optButtons.forEach((btn, i) => {
-      btn.disabled = true;
-      if (i === chosen) {
-        btn.classList.add(isCorrect ? 'correct' : 'wrong');
-        if (!isCorrect) {
-          btn.querySelector('.opt-icon').outerHTML = ICONS.cross.replace('class="opt-icon"', 'class="opt-icon" style="opacity:1"');
-        }
-      }
-      if (i === q.correct && !isCorrect) {
-        btn.classList.add('correct-reveal');
-      }
-    });
+  // U8.4 Concepts of Critical Pedagogy (Q41–Q45)
+  { id: 41, unit: "U8", sub: "U8.4 Critical Pedagogy",
+    stem: "In Freire's problem-posing education, which is NOT a characteristic?",
+    options: ["Dialogue and inquiry", "Teacher and students learn together", "Passive memorisation of facts", "Critical thinking is encouraged"],
+    correct: 2,
+    expl: "Passive memorisation belongs to the banking model, which problem-posing rejects." },
+  { id: 42, unit: "U8", sub: "U8.4 Critical Pedagogy",
+    stem: "Freire's goal of “fostering democratic participation” is intended to prepare students for:",
+    options: ["Only academic careers", "Active citizenship", "Military service", "Memorising traditions"],
+    correct: 1,
+    expl: "Goal 6 of the six goals of critical pedagogy." },
+  { id: 43, unit: "U8", sub: "U8.4 Critical Pedagogy",
+    stem: "Paulo Freire taught illiterate Brazilian peasants to read using everyday words like ‘land’, ‘work’, ‘water’ — so that:",
+    options: ["Literacy came first, awareness later", "Literacy and critical awareness grew together — reading the word becomes reading the world", "Literacy required formal classroom instruction", "Literacy was decoupled from social reality"],
+    correct: 1,
+    expl: "Freire's generative-word method: literacy and awareness grew in parallel." },
+  { id: 44, unit: "U8", sub: "U8.4 Critical Pedagogy",
+    stem: "Which is NOT one of the FOUR key concepts of critical pedagogy?",
+    options: ["Conscientization", "Praxis", "Hegemony", "Standardisation"],
+    correct: 3,
+    expl: "The four key concepts are Conscientization, Praxis, Hegemony, Dialogue." },
+  { id: 45, unit: "U8", sub: "U8.4 Critical Pedagogy",
+    stem: "Paulo Freire's foundational work on critical pedagogy is:",
+    options: ["The Republic (c. 380 BCE)", "Pedagogy of the Oppressed (1968)", "Democracy and Education (1916)", "Emile, or On Education (1762)"],
+    correct: 1,
+    expl: "Published 1968 as Pedagogia do Oprimido; translated 1970." },
 
-    const feedback = document.getElementById('feedback');
-    feedback.classList.add('show', isCorrect ? 'correct' : 'wrong');
-    feedback.innerHTML = `
-      <div class="feedback-head">${isCorrect ? '✓ Correct' : '✗ Not quite — correct answer: ' + letter(q.correct)}</div>
-      <div>${q.explanation}</div>
-    `;
+  // U8.5 Development of the Concept of Pedagogy (Q46–Q50)
+  { id: 46, unit: "U8", sub: "U8.5 Development of Pedagogy",
+    stem: "Plato's famous school in Athens was called:",
+    options: ["The Lyceum", "The Stoa", "The Academy", "The Gymnasium"],
+    correct: 2,
+    expl: "Plato founded The Academy; Aristotle founded The Lyceum." },
+  { id: 47, unit: "U8", sub: "U8.5 Development of Pedagogy",
+    stem: "The ancient universities of Nalanda, Takshashila and Vikramshila belong to which pedagogical tradition?",
+    options: ["The medieval Church tradition", "The gurukul / Vedic tradition", "The Renaissance humanist tradition", "The Montessori tradition"],
+    correct: 1,
+    expl: "Ancient Indian pedagogy; drew students from across Asia." },
+  { id: 48, unit: "U8", sub: "U8.5 Development of Pedagogy",
+    stem: "Rousseau believed that children are:",
+    options: ["Born with original sin", "Naturally good and corrupted by society", "Born as blank slates", "Born with predetermined traits"],
+    correct: 1,
+    expl: "Rousseau's central belief, underpinning Emile (1762)." },
+  { id: 49, unit: "U8", sub: "U8.5 Development of Pedagogy",
+    stem: "Piaget's Concrete Operational stage spans approximately:",
+    options: ["0–2 years", "2–7 years", "7–11 years", "11+ years"],
+    correct: 2,
+    expl: "Sensorimotor (0–2) · Preoperational (2–7) · Concrete operational (7–11) · Formal operational (11+)." },
+  { id: 50, unit: "U8", sub: "U8.5 Development of Pedagogy",
+    stem: "John Amos Comenius is known as the:",
+    options: ["Father of Behaviourism", "Father of Modern Education", "Father of Cognitive Psychology", "Father of Critical Pedagogy"],
+    correct: 1,
+    expl: "Wrote Didactica Magna and Orbis Pictus, the first illustrated children's textbook." }
+];
 
-    document.getElementById('next-wrap').classList.add('show');
+const SUBMODULES = [
+  "U1.1 Teaching Foundations",
+  "U1.2+1.3 Teaching Methods &amp; Skills",
+  "U1.4+1.7 Learner &amp; VARK",
+  "U1.5 Factors Affecting Teaching",
+  "U1.6 Clinical &amp; Bedside Teaching",
+  "U8.1 Concepts of Pedagogy",
+  "U8.2 Meaning of Pedagogy",
+  "U8.3 Pedagogical Analysis",
+  "U8.4 Critical Pedagogy",
+  "U8.5 Development of Pedagogy"
+];
 
-    // progress bar inches forward on answer so the student sees acknowledgement
-    progressFill.style.width = ((state.idx + 1) / QUESTIONS.length * 100) + '%';
-  }
+let currentIdx = 0;
+let answered = []; // index of selected option per question (-1 = unanswered)
+let correctCount = 0;
 
-  function advance() {
-    if (state.idx < QUESTIONS.length - 1) {
-      state.idx++;
-      renderQuestion();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      renderResult();
-    }
-  }
-
-  function tipFor(score, total) {
-    const pct = score / total;
-    if (pct === 1) return { emoji: '🎯', head: 'Perfect score!', tip: 'Full marks across Meaning of Pedagogy and the Steps of Pedagogical Analysis. The six teacher roles, the VARK learning styles, the five-step alignment chain and Herbart\'s five-step framework are yours — carry them into tonight\'s 7:30 PM class.' };
-    if (pct >= 0.8) return { emoji: '🌟', head: 'Excellent.', tip: 'Strong grasp of both modules. A quick revisit of the three domains of objectives (cognitive · affective · psychomotor) and the formative-vs-summative assessment distinction will close the one or two remaining gaps before tonight\'s 7:30 PM class.' };
-    if (pct >= 0.6) return { emoji: '👍', head: 'Good work.', tip: 'Solid base. Lock down the strategy-technique-approach distinction (approach is the philosophy; strategy is the plan; technique is the activity) and Herbart\'s sequence — Preparation → Presentation → Association → Generalisation → Application — before tonight\'s 7:30 PM class.' };
-    if (pct >= 0.4) return { emoji: '📚', head: 'Keep going.', tip: 'Revise the six teacher roles (planner · facilitator · motivator · evaluator · resource manager · environment creator) and the ten detailed steps of pedagogical analysis. Watch how objectives, methods, activities, assessment and feedback line up — that is tonight\'s 7:30 PM class territory.' };
-    return { emoji: '🔁', head: 'Review time.', tip: 'Start again from the definition of pedagogy (theory + practice of teaching) and Herbart\'s five steps. Today\'s Daily Cards — Herbart\'s 1776-1841 framework and the Six Teacher Roles — are the shortest path back; tonight\'s 7:30 PM class will consolidate everything.' };
-  }
-
-  function renderResult() {
-    progressFill.style.width = '100%';
-    progressWrap.style.display = 'none';
-    const t = tipFor(state.score, QUESTIONS.length);
-
-    const review = state.answers.map((a, i) => `
-      <div class="review-item r-${a.isCorrect ? 'correct' : 'wrong'}">
-        <div class="r-q">Q${i + 1}. ${a.isCorrect ? '✓' : '✗'}</div>
-        <div class="r-a">${a.isCorrect ? 'Correct' : 'You chose ' + letter(a.chosen) + ' · correct was ' + letter(a.correct)}</div>
-      </div>
-    `).join('');
-
-    container.innerHTML = `
-      <div class="result fade-in">
-        <div class="result-emoji">${t.emoji}</div>
-        <div><span class="result-score">${state.score}</span><span class="result-score-total">/${QUESTIONS.length}</span></div>
-        <p class="result-label">Your Score</p>
-        <h2 class="result-headline">${t.head}</h2>
-        <p class="result-tip">${t.tip}</p>
-        <div class="result-actions">
-          <button class="result-btn primary" id="retake">Retake quiz</button>
-        </div>
-        <div class="review">
-          <div class="review-head">Your answers</div>
-          ${review}
-        </div>
-      </div>
-    `;
-    document.getElementById('retake').addEventListener('click', () => {
-      state.idx = 0; state.score = 0; state.answers = [];
-      progressWrap.style.display = '';
-      renderQuestion();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
+function startQuiz() {
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quizShell').classList.add('active');
+  answered = new Array(QUESTIONS.length).fill(-1);
+  currentIdx = 0;
+  correctCount = 0;
   renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIdx];
+  document.getElementById('qCounter').textContent = `Question ${currentIdx + 1} of ${QUESTIONS.length}`;
+  document.getElementById('qScore').textContent = `${correctCount} correct`;
+  document.getElementById('progressFill').style.width = `${((currentIdx) / QUESTIONS.length) * 100}%`;
+  document.getElementById('sectionTag').innerHTML = q.sub;
+  document.getElementById('stem').textContent = q.stem;
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const optionsHtml = q.options.map((opt, i) => `
+    <li>
+      <button class="option" data-idx="${i}" onclick="selectOption(${i})">
+        <span class="option-letter">${letters[i]}</span>
+        <span>${opt}</span>
+      </button>
+    </li>
+  `).join('');
+  document.getElementById('options').innerHTML = optionsHtml;
+
+  const fb = document.getElementById('feedback');
+  fb.classList.remove('active', 'right', 'wrong');
+  document.getElementById('nextBtn').classList.remove('active');
+
+  const btn = document.getElementById('nextBtn');
+  btn.textContent = currentIdx === QUESTIONS.length - 1 ? 'See results →' : 'Next →';
+}
+
+function selectOption(idx) {
+  if (answered[currentIdx] !== -1) return;
+  answered[currentIdx] = idx;
+  const q = QUESTIONS[currentIdx];
+  const isCorrect = idx === q.correct;
+  if (isCorrect) correctCount++;
+
+  const buttons = document.querySelectorAll('#options .option');
+  buttons.forEach((btn, i) => {
+    btn.classList.add('locked');
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === idx) btn.classList.add('incorrect');
+  });
+
+  const fb = document.getElementById('feedback');
+  const fbHeading = document.getElementById('feedbackHeading');
+  const fbText = document.getElementById('feedbackText');
+  fb.classList.add('active', isCorrect ? 'right' : 'wrong');
+  fbHeading.textContent = isCorrect ? '✓ Correct' : '✗ Not quite';
+  const correctLetter = ['A', 'B', 'C', 'D'][q.correct];
+  fbText.innerHTML = isCorrect
+    ? `<em>${q.expl}</em>`
+    : `Correct answer: <strong>${correctLetter}. ${q.options[q.correct]}</strong><br><em>${q.expl}</em>`;
+
+  document.getElementById('qScore').textContent = `${correctCount} correct`;
+  document.getElementById('progressFill').style.width = `${((currentIdx + 1) / QUESTIONS.length) * 100}%`;
+  document.getElementById('nextBtn').classList.add('active');
+}
+
+function nextQuestion() {
+  if (currentIdx < QUESTIONS.length - 1) {
+    currentIdx++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById('quizShell').classList.remove('active');
+  document.getElementById('reviewShell').classList.remove('active');
+  document.getElementById('resultsShell').classList.add('active');
+
+  document.getElementById('scoreHero').textContent = correctCount;
+  const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+  document.getElementById('scorePercent').textContent = `${pct}%`;
+
+  // Unit breakdown
+  let u1 = 0, u8 = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (answered[i] === QUESTIONS[i].correct) {
+      if (QUESTIONS[i].unit === 'U1') u1++;
+      else u8++;
+    }
+  }
+  document.getElementById('u1Score').textContent = `${u1}/25`;
+  document.getElementById('u1Pct').textContent = `${Math.round(u1 / 25 * 100)}%`;
+  document.getElementById('u8Score').textContent = `${u8}/25`;
+  document.getElementById('u8Pct').textContent = `${Math.round(u8 / 25 * 100)}%`;
+
+  // Submodule breakdown
+  const subScores = {};
+  SUBMODULES.forEach(s => subScores[s] = { correct: 0, total: 0 });
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const s = QUESTIONS[i].sub;
+    if (subScores[s]) {
+      subScores[s].total++;
+      if (answered[i] === QUESTIONS[i].correct) subScores[s].correct++;
+    }
+  }
+  const rowsHtml = SUBMODULES.map(s => {
+    const r = subScores[s];
+    return `
+      <div class="submodule-row">
+        <span class="name">${s}</span>
+        <span class="result">${r.correct}/${r.total}</span>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('submoduleRows').innerHTML = rowsHtml;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showReview() {
+  document.getElementById('resultsShell').classList.remove('active');
+  document.getElementById('reviewShell').classList.add('active');
+  const letters = ['A', 'B', 'C', 'D'];
+  const html = QUESTIONS.map((q, i) => {
+    const picked = answered[i];
+    const correct = picked === q.correct;
+    const cls = picked === -1 ? 'skipped' : (correct ? 'right' : 'wrong');
+    let answerLine = '';
+    if (picked === -1) {
+      answerLine = `<div class="review-answer">Skipped. Correct: <strong style="color: var(--green)">${letters[q.correct]}. ${q.options[q.correct]}</strong></div>`;
+    } else if (correct) {
+      answerLine = `<div class="review-answer">Your answer: <strong>${letters[picked]}. ${q.options[picked]}</strong></div>`;
+    } else {
+      answerLine = `<div class="review-answer wrong">Your answer: <strong>${letters[picked]}. ${q.options[picked]}</strong></div>
+                   <div class="review-answer">Correct: <strong style="color: var(--green)">${letters[q.correct]}. ${q.options[q.correct]}</strong></div>`;
+    }
+    return `
+      <div class="review-item ${cls}">
+        <div class="review-meta">Q${q.id} · ${q.sub}</div>
+        <div class="review-stem">${q.stem}</div>
+        ${answerLine}
+        <div class="review-expl">${q.expl}</div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('reviewList').innerHTML = html;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartQuiz() {
+  document.getElementById('resultsShell').classList.remove('active');
+  document.getElementById('reviewShell').classList.remove('active');
+  document.getElementById('welcome').style.display = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 </script>
 </body>
 </html>
