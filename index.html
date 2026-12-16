@@ -521,8 +521,7 @@
   <!-- Welcome -->
   <div id="welcome" class="welcome">
     <p class="welcome-intro">
-      15 NTET-style MCQs on communication fundamentals and group &amp; intercultural communication &mdash; up to Hofstede's six dimensions.
-      Take it in one sitting; each question gives you instant feedback with a short explanation.
+      Today's revision &mdash; 15 MCQs on Unit 2.1 and Unit 2.2 up to Hofstede's six dimensions.
     </p>
     <div class="scope-grid">
       <div class="scope-card">
@@ -739,7 +738,7 @@ function renderQuestion() {
   document.getElementById('qScore').textContent = `${correctCount} correct`;
   document.getElementById('progressFill').style.width = `${((currentIdx) / QUESTIONS.length) * 100}%`;
   document.getElementById('sectionTag').innerHTML = q.sub;
-  document.getElementById('stem').textContent = q.stem;
+  document.getElementById('stem').innerHTML = q.stem;
 
   const letters = ['A', 'B', 'C', 'D'];
   const optionsHtml = q.options.map((opt, i) => `
