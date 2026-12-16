@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#FDFBF7">
-<title>NTET Comprehensive Quiz · Unit 1 + Unit 8.1–8.5</title>
+<title>NTET Daily Quiz · Day 11 · Unit 2.1 + 2.2 (through Hofstede)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -514,35 +514,35 @@
   <!-- Header -->
   <header>
     <div class="brand">NTET Online</div>
-    <h1>Comprehensive Quiz</h1>
-    <p class="subtitle">Unit 1 · Teaching &amp; Training &nbsp;·&nbsp; Unit 8.1–8.5 · Learning &amp; Pedagogy</p>
+    <h1>Day 11 Daily Quiz</h1>
+    <p class="subtitle">Unit 2.1 Communication Fundamentals &nbsp;·&nbsp; Unit 2.2 Group &amp; Intercultural Communication (through Hofstede)</p>
   </header>
 
   <!-- Welcome -->
   <div id="welcome" class="welcome">
     <p class="welcome-intro">
-      50 NTET-style MCQs covering all of Unit 1 and the first five sub-topics of Unit 8.
-      Take it in one sitting, in parts, or revisit any time. Each question gives you instant feedback with a short explanation.
+      15 NTET-style MCQs on communication fundamentals and group &amp; intercultural communication &mdash; up to Hofstede's six dimensions.
+      Take it in one sitting; each question gives you instant feedback with a short explanation.
     </p>
     <div class="scope-grid">
       <div class="scope-card">
-        <h3>Unit 1 · 25 Qs</h3>
+        <h3>Unit 2.1 · 7 Qs</h3>
         <ul>
-          <li>1.1 Foundations</li>
-          <li>1.2 + 1.3 Methods &amp; Skills</li>
-          <li>1.4 + 1.7 Learner &amp; VARK</li>
-          <li>1.5 Factors Affecting</li>
-          <li>1.6 Clinical / Bedside</li>
+          <li>Fundamentals &amp; Types</li>
+          <li>Berlo SMCR model</li>
+          <li>Shannon&ndash;Weaver model</li>
+          <li>Kinesics &amp; Chronemics</li>
+          <li>Mehrabian 7-38-55</li>
         </ul>
       </div>
       <div class="scope-card">
-        <h3>Unit 8 · 25 Qs</h3>
+        <h3>Unit 2.2 · 8 Qs</h3>
         <ul>
-          <li>8.1 Concepts of Pedagogy</li>
-          <li>8.2 Meaning of Pedagogy</li>
-          <li>8.3 Steps of Pedag. Analysis</li>
-          <li>8.4 Critical Pedagogy</li>
-          <li>8.5 Development of Concept</li>
+          <li>Group patterns (Wheel, &hellip;)</li>
+          <li>Tuckman's five stages</li>
+          <li>Benne &amp; Sheats roles</li>
+          <li>Groupthink &amp; Groupshift</li>
+          <li>Hall · Iceberg · Hofstede</li>
         </ul>
       </div>
     </div>
@@ -557,7 +557,7 @@
   <div id="quizShell" class="quiz-shell">
     <div class="progress-bar">
       <div class="progress-meta">
-        <span id="qCounter">Question 1 of 50</span>
+        <span id="qCounter">Question 1 of 15</span>
         <span id="qScore">0 correct</span>
       </div>
       <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
@@ -578,18 +578,18 @@
   <div id="resultsShell" class="results-shell">
     <h2 class="results-heading">Quiz Complete</h2>
     <div class="score-hero" id="scoreHero">0</div>
-    <div class="score-of">out of 50</div>
+    <div class="score-of">out of 15</div>
     <div class="score-percent" id="scorePercent">0%</div>
 
     <div class="breakdown-grid">
       <div class="breakdown-card">
-        <div class="label">Unit 1</div>
-        <div class="score" id="u1Score">0/25</div>
+        <div class="label">Unit 2.1</div>
+        <div class="score" id="u1Score">0/7</div>
         <div class="pct" id="u1Pct">0%</div>
       </div>
       <div class="breakdown-card">
-        <div class="label">Unit 8</div>
-        <div class="score" id="u8Score">0/25</div>
+        <div class="label">Unit 2.2</div>
+        <div class="score" id="u8Score">0/8</div>
         <div class="pct" id="u8Pct">0%</div>
       </div>
     </div>
@@ -611,7 +611,7 @@
 
   <!-- Review screen -->
   <div id="reviewShell" class="review-shell">
-    <h2 class="review-heading">Review all 50 answers</h2>
+    <h2 class="review-heading">Review all 15 answers</h2>
     <div id="reviewList"></div>
     <div class="btn-pair" style="margin-top: 20px;">
       <button class="nav-btn active secondary" onclick="showResults()">Back to score</button>
@@ -622,292 +622,101 @@
 </div>
 
 <script>
-// ─── Quiz data: 50 MCQs ───
+// ─── Quiz data: 15 MCQs ───
 const QUESTIONS = [
-  // ===== Unit 1 =====
-  // U1.1 Teaching Foundations (Q1–Q5)
-  { id: 1, unit: "U1", sub: "U1.1 Teaching Foundations",
-    stem: "Teaching, instruction and training differ primarily in:",
-    options: ["Qualification of the teacher", "Scope and goal", "Duration of the course", "Fees paid by the learner"],
-    correct: 1,
-    expl: "Teaching is broadest (all-round development) → instruction (mastery of a unit) → training (competence in one skill)." },
-  { id: 2, unit: "U1", sub: "U1.1 Teaching Foundations",
-    stem: "Dewey's dictum “no one has sold unless someone has bought; no one has taught unless someone has learnt” frames teaching as:",
-    options: ["A monologue", "A transaction validated by learning", "A one-way delivery", "A performance for an audience"],
-    correct: 1,
-    expl: "Teaching is only teaching if learning follows." },
-  { id: 3, unit: "U1", sub: "U1.1 Teaching Foundations",
-    stem: "Bloom's three domains are commonly summarised with the mnemonic:",
-    options: ["Head, Heart, Hand", "Mind, Memory, Motivation", "Thought, Talk, Tool", "Cognitive, Clinical, Creative"],
+  // ===== Unit 2.1 Communication Fundamentals (Q1–Q7) =====
+  { id: 1, unit: "U2.1", sub: "U2.1 Fundamentals &amp; Types",
+    stem: "When a sender converts her idea into words, gestures or other symbols that can be transmitted, the process is called:",
+    options: ["Encoding", "Decoding", "Transmission", "Feedback"],
     correct: 0,
-    expl: "Cognitive (head) · Affective (heart) · Psychomotor (hand) — the CAP order." },
-  { id: 4, unit: "U1", sub: "U1.1 Teaching Foundations",
-    stem: "Morrison's unit-teaching cycle insists that “mastery must be achieved before the next unit begins” — this makes Morrison the forerunner of:",
-    options: ["Flipped Classroom", "Mastery Learning (Bloom 1968)", "Problem-Based Learning", "Team-Based Learning"],
+    expl: "Encoding = the sender's conversion of an idea into symbols. Decoding is the receiver's reverse step; feedback closes the loop." },
+  { id: 2, unit: "U2.1", sub: "U2.1 Berlo SMCR model",
+    stem: "In David Berlo's SMCR model, the &ldquo;Channel&rdquo; refers to:",
+    options: ["The spoken or written words carrying the message", "The five human senses &mdash; seeing, hearing, touching, smelling, tasting", "The broadcast medium (TV, radio, print)", "The hierarchical pathway from sender to receiver"],
     correct: 1,
-    expl: "Morrison 1926 → Bloom's Mastery Learning (1968)." },
-  { id: 5, unit: "U1", sub: "U1.1 Teaching Foundations",
-    stem: "Anderson &amp; Krathwohl's revised cognitive taxonomy places which level at the top?",
-    options: ["Evaluate", "Create", "Synthesis", "Analyse"],
-    correct: 1,
-    expl: "The 2001 revision swapped the top two and put Create at the apex." },
-
-  // U1.2+1.3 Teaching Methods & Basic Skills (Q6–Q10)
-  { id: 6, unit: "U1", sub: "U1.2+1.3 Teaching Methods &amp; Skills",
-    stem: "John Dewey's Problem-Solving method has how many phases?",
-    options: ["Three", "Four", "Five", "Six"],
-    correct: 2,
-    expl: "Define problem → hypotheses → data → reason out consequences → test." },
-  { id: 7, unit: "U1", sub: "U1.2+1.3 Teaching Methods &amp; Skills",
-    stem: "In Team-Based Learning (TBL), iRAT stands for:",
-    options: ["individual Readiness Assurance Test", "integrated Review and Assessment Tool", "interim Rapid Appraisal Tool", "individualised Response Analysis Technique"],
+    expl: "Berlo's Channel = the five senses. Source and Receiver each carry 5 sub-elements: skills, attitudes, knowledge, social system, culture." },
+  { id: 3, unit: "U2.1", sub: "U2.1 Shannon&ndash;Weaver model",
+    stem: "In the Shannon&ndash;Weaver model, &ldquo;redundancy&rdquo; refers to:",
+    options: ["Extra predictable information that aids decoding", "Noise that distorts a message", "The maximum data a channel can carry per unit time", "Repetition of a message by the receiver"],
     correct: 0,
-    expl: "iRAT precedes tRAT (team RAT), then application exercises." },
-  { id: 8, unit: "U1", sub: "U1.2+1.3 Teaching Methods &amp; Skills",
-    stem: "The basic teaching skill that opens a lesson by linking new content to the learner's prior knowledge and establishing a receptive mindset is:",
-    options: ["Closure", "Set Induction", "Blackboard work", "Stimulus Variation"],
-    correct: 1,
-    expl: "Allen &amp; Ryan's definition: Set Induction = initial move to link new lesson with the learner's prior knowledge." },
-  { id: 9, unit: "U1", sub: "U1.2+1.3 Teaching Methods &amp; Skills",
-    stem: "In Flanders' Interaction Analysis Model, the observer records the dominant category every:",
-    options: ["1 second", "3 seconds", "10 seconds", "1 minute"],
-    correct: 1,
-    expl: "The FIAC coding rhythm — every 3 seconds, 10 categories." },
-  { id: 10, unit: "U1", sub: "U1.2+1.3 Teaching Methods &amp; Skills",
-    stem: "Problem-Based Learning (PBL) originated at:",
-    options: ["Stanford University", "Harvard University", "McMaster University", "Oxford University"],
+    expl: "Redundancy = helpful 'overflow' that makes a message easier to decode. Channel capacity is the max carrying rate; noise is the disruptor." },
+  { id: 4, unit: "U2.1", sub: "U2.1 Non-verbal Communication",
+    stem: "The non-verbal communication category that deals with facial expression, eye contact, posture and gesture is called:",
+    options: ["Chronemics", "Proxemics", "Kinesics", "Paralanguage"],
     correct: 2,
-    expl: "Howard Barrows, McMaster (Canada), 1969." },
-
-  // U1.4+1.7 Learner Characteristics and VARK (Q11–Q15)
-  { id: 11, unit: "U1", sub: "U1.4+1.7 Learner &amp; VARK",
-    stem: "Elkind's “personal fable” describes the adolescent belief that:",
-    options: ["Everyone is watching them", "Their own experiences and feelings are unique", "Rules do not apply to adults", "Parents always understand them"],
-    correct: 1,
-    expl: "“Imaginary audience” = being watched; “personal fable” = my story is unlike anyone else's." },
-  { id: 12, unit: "U1", sub: "U1.4+1.7 Learner &amp; VARK",
-    stem: "In Fleming's data, what approximate percentage of learners are UNIMODAL (one strong VARK preference)?",
-    options: ["10%", "40%", "60%", "90%"],
-    correct: 1,
-    expl: "~40% single-mode; ~60% are bimodal or higher." },
-  { id: 13, unit: "U1", sub: "U1.4+1.7 Learner &amp; VARK",
-    stem: "Which Kolb style combines Concrete Experience with Reflective Observation?",
-    options: ["Converger", "Accommodator", "Assimilator", "Diverger"],
+    expl: "Kinesics = the language of the body. Proxemics is space, paralanguage is voice-not-words, chronemics is time." },
+  { id: 5, unit: "U2.1", sub: "U2.1 Non-verbal Communication",
+    stem: "The non-verbal communication category that focuses on the use of TIME &mdash; punctuality, pauses, pacing &mdash; is called:",
+    options: ["Haptics", "Kinesics", "Paralanguage", "Chronemics"],
     correct: 3,
-    expl: "Diverger = CE + RO (feel + watch)." },
-  { id: 14, unit: "U1", sub: "U1.4+1.7 Learner &amp; VARK",
-    stem: "Honey &amp; Mumford's “Theorist” style corresponds to which Kolb stage?",
-    options: ["Concrete Experience", "Reflective Observation", "Abstract Conceptualisation", "Active Experimentation"],
+    expl: "Chronemics = how time is used. Being on time respects the audience; a pause after a question invites thinking." },
+  { id: 6, unit: "U2.1", sub: "U2.1 Mehrabian 7-38-55",
+    stem: "According to Albert Mehrabian's communication study, when words, tone and body language contradict each other in conveying feelings, the LARGEST share of the message (55%) is carried by:",
+    options: ["Words", "The tone of voice", "Body language", "The surrounding context"],
     correct: 2,
-    expl: "Theorist = AC — wants logic and models." },
-  { id: 15, unit: "U1", sub: "U1.4+1.7 Learner &amp; VARK",
-    stem: "The WHO age-range for adolescence is:",
-    options: ["12–18 years", "10–19 years", "13–19 years", "15–24 years"],
+    expl: "7% words + 38% tone + 55% body. Applies to feelings/attitudes; when the three disagree, the body wins." },
+  { id: 7, unit: "U2.1", sub: "U2.1 Fundamentals &amp; Types",
+    stem: "In an institution, communication flowing from a junior faculty member UP to the Head of Department is classified as:",
+    options: ["Horizontal", "Upward", "Downward", "Mass"],
     correct: 1,
-    expl: "WHO definition spans early, mid and late adolescence." },
+    expl: "Upward = junior to senior (feedback, reports). Downward = instruction/evaluation; horizontal = peer-to-peer; mass = one-to-many." },
 
-  // U1.5 Factors Affecting Teaching (Q16–Q20)
-  { id: 16, unit: "U1", sub: "U1.5 Factors Affecting Teaching",
-    stem: "The six factors affecting teaching classify into three groups: Human, Material, and:",
-    options: ["Technological", "Contextual", "Historical", "Clinical"],
+  // ===== Unit 2.2 Group + Intercultural Communication (Q8–Q15) =====
+  { id: 8, unit: "U2.2", sub: "U2.2 Group patterns",
+    stem: "The group communication pattern in which all messages must pass through a single central leader before reaching other members is called:",
+    options: ["Circle", "Wheel", "Chain", "All-channel"],
     correct: 1,
-    expl: "Contextual = Learning environment + Institution." },
-  { id: 17, unit: "U1", sub: "U1.5 Factors Affecting Teaching",
-    stem: "Which factor is described as “the single strongest predictor of learning gains” on the teaching side?",
-    options: ["Learning environment", "Teacher", "Instructional facilities", "Institution"],
-    correct: 1,
-    expl: "Teacher = strongest teaching-side predictor; prior knowledge = strongest learner-side predictor." },
-  { id: 18, unit: "U1", sub: "U1.5 Factors Affecting Teaching",
-    stem: "Lighting, ventilation, seating and acoustics belong to which dimension of the Learning Environment factor?",
-    options: ["Psychosocial", "Physical", "Managerial", "Pedagogical"],
-    correct: 1,
-    expl: "Physical dimension (vs Psychosocial: climate, rapport, discipline)." },
-  { id: 19, unit: "U1", sub: "U1.5 Factors Affecting Teaching",
-    stem: "Which is NOT a sub-element of the Institution factor?",
-    options: ["Administration", "Curriculum", "Prior knowledge", "Leadership"],
-    correct: 2,
-    expl: "Prior knowledge is a Learner sub-element, not Institution." },
-  { id: 20, unit: "U1", sub: "U1.5 Factors Affecting Teaching",
-    stem: "The single strongest learner-side predictor of new learning is:",
-    options: ["Age", "Prior knowledge", "Socio-economic status", "Aptitude"],
-    correct: 1,
-    expl: "The strongest learner-side predictor per §B.2." },
-
-  // U1.6 Clinical and Bedside Teaching (Q21–Q25)
-  { id: 21, unit: "U1", sub: "U1.6 Clinical &amp; Bedside Teaching",
-    stem: "Miller's Pyramid of Competence has how many levels?",
-    options: ["Three", "Four", "Five", "Six"],
-    correct: 1,
-    expl: "Knows → Knows How → Shows How → Does." },
-  { id: 22, unit: "U1", sub: "U1.6 Clinical &amp; Bedside Teaching",
-    stem: "The One-Minute Preceptor framework consists of:",
-    options: ["5 microskills applied after the learner's case presentation", "6 learner-driven steps", "3 clinical rounds per week", "4 stages of patient assessment"],
-    correct: 0,
-    expl: "Get commitment → Probe evidence → Reinforce → Guide → Teach a general principle." },
-  { id: 23, unit: "U1", sub: "U1.6 Clinical &amp; Bedside Teaching",
-    stem: "DOAP in the NCISM CBDC skill hierarchy stands for:",
-    options: ["Diagnose, Observe, Act, Plan", "Demonstration, Observation, Assistance, Performance", "Doctor, Opinion, Advice, Prescription", "Document, Open, Analyse, Prepare"],
-    correct: 1,
-    expl: "The CBDC skill-acquisition ladder." },
-  { id: 24, unit: "U1", sub: "U1.6 Clinical &amp; Bedside Teaching",
-    stem: "Which clinical teaching framework is BEST suited to classical presentations in a high-volume OPD?",
-    options: ["Cox's cycle", "One-Minute Preceptor", "SNAPPS", "Aunt Minnie"],
+    expl: "Wheel = centralised, fast decisions but kills bottom-up ideas. Chain is sequential; circle is peer-to-neighbour; all-channel is everyone-to-everyone." },
+  { id: 9, unit: "U2.2", sub: "U2.2 Tuckman's stages",
+    stem: "Bruce Tuckman's original 1965 group-development model had four stages. The fifth stage, Adjourning, was added by Tuckman and Jensen in:",
+    options: ["1965", "1970", "1980", "1977"],
     correct: 3,
-    expl: "Aunt Minnie = pattern recognition for the trained eye." },
-  { id: 25, unit: "U1", sub: "U1.6 Clinical &amp; Bedside Teaching",
-    stem: "SNAPPS is best described as:",
-    options: ["A teacher-led case presentation format", "A learner-driven case presentation framework with 6 steps", "A pattern-recognition approach", "A method of grand rounds"],
-    correct: 1,
-    expl: "Wolpaw et al. 2003 — Summarize · Narrow · Analyse · Probe · Plan · Select." },
-
-  // ===== Unit 8 =====
-  // U8.1 Concepts of Pedagogy (Q26–Q30)
-  { id: 26, unit: "U8", sub: "U8.1 Concepts of Pedagogy",
-    stem: "John Loughran (2008) defined pedagogy as:",
-    options: ["The relationships between teachers, students, environment and tasks", "The act and discourse of teaching", "Knowledge of teaching about teaching and knowledge of learning about teaching", "The administrative structure of a school"],
-    correct: 2,
-    expl: "The reflective-loop framing — complements OED (1571) and Alexander (2004)." },
-  { id: 27, unit: "U8", sub: "U8.1 Concepts of Pedagogy",
-    stem: "Which approach to pedagogy holds that learning is shaped by reinforcement — positive and negative feedback alter behaviour?",
-    options: ["Constructivist", "Collaborative", "Behaviourist", "Reflective"],
-    correct: 2,
-    expl: "Behaviourist approach driven by reinforcement." },
-  { id: 28, unit: "U8", sub: "U8.1 Concepts of Pedagogy",
-    stem: "Culturally responsive pedagogy primarily emphasises:",
-    options: ["Rote memorisation", "Awareness of cultural differences and respect for students' backgrounds", "Standardising all learners to one culture", "Minimising teacher-student contact"],
-    correct: 1,
-    expl: "One of the four TYPES of pedagogy." },
-  { id: 29, unit: "U8", sub: "U8.1 Concepts of Pedagogy",
-    stem: "Reflective pedagogy, in medical education, is BEST illustrated by:",
-    options: ["Delivering a 1-hour lecture on anatomy", "Grading students by rank order", "Clinical journals in which students reflect on each patient interaction", "Pop quizzes with no feedback"],
-    correct: 2,
-    expl: "Clinical journals exemplify the reflective approach." },
-  { id: 30, unit: "U8", sub: "U8.1 Concepts of Pedagogy",
-    stem: "Social-constructivist pedagogy is MOST associated with:",
-    options: ["B. F. Skinner", "Jean Piaget alone", "Lev Vygotsky", "John Dewey only"],
-    correct: 2,
-    expl: "Vygotsky emphasised the social/cultural context of learning." },
-
-  // U8.2 Meaning of Pedagogy (Q31–Q35)
-  { id: 31, unit: "U8", sub: "U8.2 Meaning of Pedagogy",
-    stem: "A teaching STRATEGY is BEST described as:",
-    options: ["The overall plan or approach to a lesson", "A specific activity within the plan", "A philosophical orientation", "A physical movement in class"],
+    expl: "The 1977 paper 'Stages of small group development revisited' added Adjourning &mdash; twelve years after the original." },
+  { id: 10, unit: "U2.2", sub: "U2.2 Benne &amp; Sheats roles",
+    stem: "In a small-group case discussion, a member who gently encourages a quiet participant to share her view and ensures everyone feels included is enacting which Benne &amp; Sheats role category?",
+    options: ["Maintenance roles", "Task roles", "Individual roles", "Leadership roles"],
     correct: 0,
-    expl: "Strategy (overall plan) vs technique (specific activity) vs approach (philosophical orientation)." },
-  { id: 32, unit: "U8", sub: "U8.2 Meaning of Pedagogy",
-    stem: "In the six roles of the teacher, “selecting and organising teaching materials and aids” is the role of:",
-    options: ["Planner", "Facilitator", "Resource Manager", "Motivator"],
+    expl: "Maintenance roles keep the group working well &mdash; encourager, harmoniser, gate-keeper. Task roles get the job done; individual roles serve the self." },
+  { id: 11, unit: "U2.2", sub: "U2.2 Groupthink &amp; Groupshift",
+    stem: "The term &ldquo;Groupthink&rdquo; &mdash; the suppression of critical thinking in favour of consensus &mdash; was coined by:",
+    options: ["Kurt Lewin", "Bruce Tuckman", "Irving Janis", "Elton Mayo"],
     correct: 2,
-    expl: "Resource Manager picks and organises teaching materials." },
-  { id: 33, unit: "U8", sub: "U8.2 Meaning of Pedagogy",
-    stem: "The five domains of student development that pedagogy addresses are cognitive, affective, psychomotor, social, and:",
-    options: ["Financial", "Legal", "Creative", "Procurement"],
-    correct: 2,
-    expl: "The fifth domain is Creative (imagination, innovation, original thinking)." },
-  { id: 34, unit: "U8", sub: "U8.2 Meaning of Pedagogy",
-    stem: "Which is NOT listed as a cultural influence on pedagogy?",
-    options: ["Communication patterns", "Learning preferences", "Teacher-student relationships", "Standardised test scores"],
+    expl: "Irving Janis, 1972, Victims of Groupthink. Classic fix: appoint a devil's advocate." },
+  { id: 12, unit: "U2.2", sub: "U2.2 Groupthink &amp; Groupshift",
+    stem: "The phenomenon where a group's final decision turns out MORE EXTREME than any individual member's starting position is known as:",
+    options: ["Groupthink", "Social loafing", "Conformity bias", "Groupshift"],
     correct: 3,
-    expl: "The four cultural influences are communication patterns, learning preferences, teacher-student relationships, content relevance." },
-  { id: 35, unit: "U8", sub: "U8.2 Meaning of Pedagogy",
-    stem: "The alignment chain for effective pedagogy, in correct order, is:",
-    options: ["Objectives → methods → activities → assessment → feedback", "Feedback → objectives → methods → activities → assessment", "Methods → objectives → feedback → activities → assessment", "Assessment → feedback → methods → objectives → activities"],
-    correct: 0,
-    expl: "The five-step alignment chain." },
-
-  // U8.3 Steps of Pedagogical Analysis (Q36–Q40)
-  { id: 36, unit: "U8", sub: "U8.3 Pedagogical Analysis",
-    stem: "Which is the FIRST of the ten detailed steps of pedagogical analysis?",
-    options: ["Content breakdown (content analysis)", "Establishing learning objectives", "Understanding learners", "Choosing teaching methods"],
-    correct: 0,
-    expl: "Step 1 of the ten operational steps." },
-  { id: 37, unit: "U8", sub: "U8.3 Pedagogical Analysis",
-    stem: "The FOUR main components of pedagogical analysis are:",
-    options: ["Content analysis · instructional objectives · methodology of teaching · evaluation system", "Lecture · discussion · demonstration · assignment", "Cognitive · affective · psychomotor · social", "Preparation · presentation · association · application"],
-    correct: 0,
-    expl: "The four components the whole cycle moves through." },
-  { id: 38, unit: "U8", sub: "U8.3 Pedagogical Analysis",
-    stem: "Herbart's FOURTH formal step is:",
-    options: ["Preparation", "Presentation", "Association", "Generalisation"],
-    correct: 3,
-    expl: "Step 4: draw general conclusions, principles, rules from examples." },
-  { id: 39, unit: "U8", sub: "U8.3 Pedagogical Analysis",
-    stem: "An end-of-unit practical examination is an example of:",
-    options: ["Formative assessment", "Summative assessment", "Criterion-referenced only", "Norm-referenced only"],
-    correct: 1,
-    expl: "Summative assessment happens at the end of a unit or course." },
-  { id: 40, unit: "U8", sub: "U8.3 Pedagogical Analysis",
-    stem: "The CORRECT order of Herbartian steps is:",
-    options: ["Presentation → Preparation → Association → Application → Generalisation", "Preparation → Presentation → Association → Generalisation → Application", "Application → Preparation → Association → Generalisation → Presentation", "Generalisation → Application → Association → Preparation → Presentation"],
-    correct: 1,
-    expl: "PPAGA mnemonic." },
-
-  // U8.4 Concepts of Critical Pedagogy (Q41–Q45)
-  { id: 41, unit: "U8", sub: "U8.4 Critical Pedagogy",
-    stem: "In Freire's problem-posing education, which is NOT a characteristic?",
-    options: ["Dialogue and inquiry", "Teacher and students learn together", "Passive memorisation of facts", "Critical thinking is encouraged"],
+    expl: "Groupshift. A cautious group becomes ultra-cautious; a bold group becomes reckless. Fix: outside voices, challenge extremes." },
+  { id: 13, unit: "U2.2", sub: "U2.2 Hall high/low context",
+    stem: "Which of the following is the BEST example of a LOW-context culture, according to Edward T. Hall?",
+    options: ["Japan", "India", "Germany", "China"],
     correct: 2,
-    expl: "Passive memorisation belongs to the banking model, which problem-posing rejects." },
-  { id: 42, unit: "U8", sub: "U8.4 Critical Pedagogy",
-    stem: "Freire's goal of “fostering democratic participation” is intended to prepare students for:",
-    options: ["Only academic careers", "Active citizenship", "Military service", "Memorising traditions"],
+    expl: "Low-context: USA, Germany, Scandinavia &mdash; meaning lives in the words; direct and explicit. High-context: India, Japan, China, Arab world." },
+  { id: 14, unit: "U2.2", sub: "U2.2 Cultural iceberg",
+    stem: "In the &ldquo;cultural iceberg&rdquo; metaphor, the visible 10% above the waterline consists of language, dress, food and festivals. The invisible 90% below consists primarily of:",
+    options: ["Economic systems and political structures", "Values, beliefs, assumptions and notions of time", "Climate and geography", "Government policies and legal systems"],
     correct: 1,
-    expl: "Goal 6 of the six goals of critical pedagogy." },
-  { id: 43, unit: "U8", sub: "U8.4 Critical Pedagogy",
-    stem: "Paulo Freire taught illiterate Brazilian peasants to read using everyday words like ‘land’, ‘work’, ‘water’ — so that:",
-    options: ["Literacy came first, awareness later", "Literacy and critical awareness grew together — reading the word becomes reading the world", "Literacy required formal classroom instruction", "Literacy was decoupled from social reality"],
-    correct: 1,
-    expl: "Freire's generative-word method: literacy and awareness grew in parallel." },
-  { id: 44, unit: "U8", sub: "U8.4 Critical Pedagogy",
-    stem: "Which is NOT one of the FOUR key concepts of critical pedagogy?",
-    options: ["Conscientization", "Praxis", "Hegemony", "Standardisation"],
-    correct: 3,
-    expl: "The four key concepts are Conscientization, Praxis, Hegemony, Dialogue." },
-  { id: 45, unit: "U8", sub: "U8.4 Critical Pedagogy",
-    stem: "Paulo Freire's foundational work on critical pedagogy is:",
-    options: ["The Republic (c. 380 BCE)", "Pedagogy of the Oppressed (1968)", "Democracy and Education (1916)", "Emile, or On Education (1762)"],
-    correct: 1,
-    expl: "Published 1968 as Pedagogia do Oprimido; translated 1970." },
-
-  // U8.5 Development of the Concept of Pedagogy (Q46–Q50)
-  { id: 46, unit: "U8", sub: "U8.5 Development of Pedagogy",
-    stem: "Plato's famous school in Athens was called:",
-    options: ["The Lyceum", "The Stoa", "The Academy", "The Gymnasium"],
-    correct: 2,
-    expl: "Plato founded The Academy; Aristotle founded The Lyceum." },
-  { id: 47, unit: "U8", sub: "U8.5 Development of Pedagogy",
-    stem: "The ancient universities of Nalanda, Takshashila and Vikramshila belong to which pedagogical tradition?",
-    options: ["The medieval Church tradition", "The gurukul / Vedic tradition", "The Renaissance humanist tradition", "The Montessori tradition"],
-    correct: 1,
-    expl: "Ancient Indian pedagogy; drew students from across Asia." },
-  { id: 48, unit: "U8", sub: "U8.5 Development of Pedagogy",
-    stem: "Rousseau believed that children are:",
-    options: ["Born with original sin", "Naturally good and corrupted by society", "Born as blank slates", "Born with predetermined traits"],
-    correct: 1,
-    expl: "Rousseau's central belief, underpinning Emile (1762)." },
-  { id: 49, unit: "U8", sub: "U8.5 Development of Pedagogy",
-    stem: "Piaget's Concrete Operational stage spans approximately:",
-    options: ["0–2 years", "2–7 years", "7–11 years", "11+ years"],
-    correct: 2,
-    expl: "Sensorimotor (0–2) · Preoperational (2–7) · Concrete operational (7–11) · Formal operational (11+)." },
-  { id: 50, unit: "U8", sub: "U8.5 Development of Pedagogy",
-    stem: "John Amos Comenius is known as the:",
-    options: ["Father of Behaviourism", "Father of Modern Education", "Father of Cognitive Psychology", "Father of Critical Pedagogy"],
-    correct: 1,
-    expl: "Wrote Didactica Magna and Orbis Pictus, the first illustrated children's textbook." }
+    expl: "90% below = values, beliefs, attitudes, assumptions, notions of time, concept of self, view of authority, gender norms." },
+  { id: 15, unit: "U2.2", sub: "U2.2 Hofstede's dimensions",
+    stem: "In Hofstede's six-dimension framework, the dimension measuring a society's tolerance for ambiguity and unstructured situations is called:",
+    options: ["Uncertainty Avoidance", "Power Distance", "Long-term Orientation", "Indulgence vs Restraint"],
+    correct: 0,
+    expl: "Uncertainty Avoidance = tolerance for ambiguity. India scores moderate. Other dimensions: Power Distance, Individualism/Collectivism, Masculinity/Femininity, Long-term Orientation, Indulgence/Restraint." }
 ];
 
 const SUBMODULES = [
-  "U1.1 Teaching Foundations",
-  "U1.2+1.3 Teaching Methods &amp; Skills",
-  "U1.4+1.7 Learner &amp; VARK",
-  "U1.5 Factors Affecting Teaching",
-  "U1.6 Clinical &amp; Bedside Teaching",
-  "U8.1 Concepts of Pedagogy",
-  "U8.2 Meaning of Pedagogy",
-  "U8.3 Pedagogical Analysis",
-  "U8.4 Critical Pedagogy",
-  "U8.5 Development of Pedagogy"
+  "U2.1 Fundamentals &amp; Types",
+  "U2.1 Berlo SMCR model",
+  "U2.1 Shannon&ndash;Weaver model",
+  "U2.1 Non-verbal Communication",
+  "U2.1 Mehrabian 7-38-55",
+  "U2.2 Group patterns",
+  "U2.2 Tuckman's stages",
+  "U2.2 Benne &amp; Sheats roles",
+  "U2.2 Groupthink &amp; Groupshift",
+  "U2.2 Hall high/low context",
+  "U2.2 Cultural iceberg",
+  "U2.2 Hofstede's dimensions"
 ];
 
 let currentIdx = 0;
@@ -1003,14 +812,14 @@ function showResults() {
   let u1 = 0, u8 = 0;
   for (let i = 0; i < QUESTIONS.length; i++) {
     if (answered[i] === QUESTIONS[i].correct) {
-      if (QUESTIONS[i].unit === 'U1') u1++;
+      if (QUESTIONS[i].unit === 'U2.1') u1++;
       else u8++;
     }
   }
-  document.getElementById('u1Score').textContent = `${u1}/25`;
-  document.getElementById('u1Pct').textContent = `${Math.round(u1 / 25 * 100)}%`;
-  document.getElementById('u8Score').textContent = `${u8}/25`;
-  document.getElementById('u8Pct').textContent = `${Math.round(u8 / 25 * 100)}%`;
+  document.getElementById('u1Score').textContent = `${u1}/7`;
+  document.getElementById('u1Pct').textContent = `${Math.round(u1 / 7 * 100)}%`;
+  document.getElementById('u8Score').textContent = `${u8}/8`;
+  document.getElementById('u8Pct').textContent = `${Math.round(u8 / 8 * 100)}%`;
 
   // Submodule breakdown
   const subScores = {};
