@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#FDFBF7">
-<title>NTET Daily Quiz · Day 11 · Unit 2.1 + 2.2 (through Hofstede)</title>
+<title>NTET Daily Quiz · Day 12 · Unit 2.3 + 2.5 + 2.6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -514,34 +514,33 @@
   <!-- Header -->
   <header>
     <div class="brand">NTET Online</div>
-    <h1>Day 11 Daily Quiz</h1>
-    <p class="subtitle">Unit 2.1 Communication Fundamentals &nbsp;·&nbsp; Unit 2.2 Group &amp; Intercultural Communication (through Hofstede)</p>
+    <h1>Day 12 Daily Quiz</h1>
+    <p class="subtitle">Unit 2.3 Barriers &nbsp;·&nbsp; Unit 2.5 Teacher-Learner Communication &nbsp;·&nbsp; Unit 2.6 Doctor-Patient Communication</p>
   </header>
 
   <!-- Welcome -->
   <div id="welcome" class="welcome">
     <p class="welcome-intro">
-      Today's revision &mdash; 15 MCQs on Unit 2.1 and Unit 2.2 up to Hofstede's six dimensions.
+      Today's revision &mdash; 15 MCQs on Unit 2.3 Barriers, Unit 2.5 Teacher-Learner Communication and Unit 2.6 Doctor-Patient Communication.
     </p>
     <div class="scope-grid">
       <div class="scope-card">
-        <h3>Unit 2.1 · 7 Qs</h3>
+        <h3>Unit 2.3 · 5 Qs</h3>
         <ul>
-          <li>Fundamentals &amp; Types</li>
-          <li>Berlo SMCR model</li>
-          <li>Shannon&ndash;Weaver model</li>
-          <li>Kinesics &amp; Chronemics</li>
-          <li>Mehrabian 7-38-55</li>
+          <li>4 barrier categories</li>
+          <li>Katz's noise (1957)</li>
+          <li>6 overcoming strategies</li>
+          <li>Barriers in BAMS settings</li>
         </ul>
       </div>
       <div class="scope-card">
-        <h3>Unit 2.2 · 8 Qs</h3>
+        <h3>U2.5 + U2.6 · 10 Qs</h3>
         <ul>
-          <li>Group patterns (Wheel, &hellip;)</li>
-          <li>Tuckman's five stages</li>
-          <li>Benne &amp; Sheats roles</li>
-          <li>Groupthink &amp; Groupshift</li>
-          <li>Hall · Iceberg · Hofstede</li>
+          <li>Carl Rogers' active listening</li>
+          <li>5 principles &amp; feedback rules</li>
+          <li>Wait-time 1 &amp; 2 questioning</li>
+          <li>Calgary-Cambridge 5-step</li>
+          <li>Doctor-patient = treatment</li>
         </ul>
       </div>
     </div>
@@ -582,13 +581,13 @@
 
     <div class="breakdown-grid">
       <div class="breakdown-card">
-        <div class="label">Unit 2.1</div>
-        <div class="score" id="u1Score">0/7</div>
+        <div class="label">Unit 2.3</div>
+        <div class="score" id="u1Score">0/5</div>
         <div class="pct" id="u1Pct">0%</div>
       </div>
       <div class="breakdown-card">
-        <div class="label">Unit 2.2</div>
-        <div class="score" id="u8Score">0/8</div>
+        <div class="label">U2.5 + U2.6</div>
+        <div class="score" id="u8Score">0/10</div>
         <div class="pct" id="u8Pct">0%</div>
       </div>
     </div>
@@ -623,99 +622,103 @@
 <script>
 // ─── Quiz data: 15 MCQs ───
 const QUESTIONS = [
-  // ===== Unit 2.1 Communication Fundamentals (Q1–Q7) =====
-  { id: 1, unit: "U2.1", sub: "U2.1 Fundamentals &amp; Types",
-    stem: "When a sender converts her idea into words, gestures or other symbols that can be transmitted, the process is called:",
-    options: ["Encoding", "Decoding", "Transmission", "Feedback"],
+  // ===== Unit 2.3 Barriers to Communication (Q1-Q5) =====
+  { id: 1, unit: "U2.3", sub: "U2.3 Four Barrier Categories",
+    stem: "Which of the following is PRIMARILY a PHYSICAL barrier to classroom communication?",
+    options: ["Ambient noise from traffic and corridor talk", "Use of medical jargon without translation", "A student's exam anxiety", "The teacher's fatigue after a six-hour day"],
     correct: 0,
-    expl: "Encoding = the sender's conversion of an idea into symbols. Decoding is the receiver's reverse step; feedback closes the loop." },
-  { id: 2, unit: "U2.1", sub: "U2.1 Berlo SMCR model",
-    stem: "In David Berlo's SMCR model, the &ldquo;Channel&rdquo; refers to:",
-    options: ["The spoken or written words carrying the message", "The five human senses &mdash; seeing, hearing, touching, smelling, tasting", "The broadcast medium (TV, radio, print)", "The hierarchical pathway from sender to receiver"],
-    correct: 1,
-    expl: "Berlo's Channel = the five senses. Source and Receiver each carry 5 sub-elements: skills, attitudes, knowledge, social system, culture." },
-  { id: 3, unit: "U2.1", sub: "U2.1 Shannon&ndash;Weaver model",
-    stem: "In the Shannon&ndash;Weaver model, &ldquo;redundancy&rdquo; refers to:",
-    options: ["Extra predictable information that aids decoding", "Noise that distorts a message", "The maximum data a channel can carry per unit time", "Repetition of a message by the receiver"],
-    correct: 0,
-    expl: "Redundancy = helpful 'overflow' that makes a message easier to decode. Channel capacity is the max carrying rate; noise is the disruptor." },
-  { id: 4, unit: "U2.1", sub: "U2.1 Non-verbal Communication",
-    stem: "The non-verbal communication category that deals with facial expression, eye contact, posture and gesture is called:",
-    options: ["Chronemics", "Proxemics", "Kinesics", "Paralanguage"],
+    expl: "Physical barriers = external environment (ambient noise, poor lighting, distance, defective mic). B is semantic, C is psychological, D is physiological." },
+  { id: 2, unit: "U2.3", sub: "U2.3 Overcoming Strategies",
+    stem: "Among the six strategies for overcoming communication barriers, which should ALWAYS be addressed FIRST before refining the message itself?",
+    options: ["Reducing cognitive load", "Matching the audience's vocabulary", "Fixing the physical room (seating, mic, lighting)", "Building psychological safety"],
     correct: 2,
-    expl: "Kinesics = the language of the body. Proxemics is space, paralanguage is voice-not-words, chronemics is time." },
-  { id: 5, unit: "U2.1", sub: "U2.1 Non-verbal Communication",
-    stem: "The non-verbal communication category that focuses on the use of TIME &mdash; punctuality, pauses, pacing &mdash; is called:",
-    options: ["Haptics", "Kinesics", "Paralanguage", "Chronemics"],
+    expl: "\"Fix the room first\" is strategy #1 &mdash; address physical barriers before touching the message. Everything else fails if the room itself blocks communication." },
+  { id: 3, unit: "U2.3", sub: "U2.3 Katz's Noise Categories",
+    stem: "In Robert Katz's 1957 classification of communication interference, which of the following is NOT one of the four types of noise?",
+    options: ["Physical noise", "Semantic noise", "Technological noise", "Psychological noise"],
+    correct: 2,
+    expl: "Katz (1957) named exactly four categories of noise: Physical, Physiological, Psychological, Semantic. Technological is NOT a Katz category." },
+  { id: 4, unit: "U2.3", sub: "U2.3 Four Barrier Categories",
+    stem: "A postgraduate scholar on post-night-duty cannot concentrate during the morning class. This is BEST categorised as:",
+    options: ["A physiological barrier", "A semantic barrier", "A physical barrier", "A psychological barrier"],
+    correct: 0,
+    expl: "Fatigue is a body-side/physiological barrier (per the notes: 'Fatigue &mdash; PG scholar post night duty')." },
+  { id: 5, unit: "U2.3", sub: "U2.3 Psychological Barriers",
+    stem: "\"Information overload &mdash; too much content delivered too fast, leading to cognitive shutdown\" falls under which category of communication barrier?",
+    options: ["Physical", "Physiological", "Semantic", "Psychological"],
     correct: 3,
-    expl: "Chronemics = how time is used. Being on time respects the audience; a pause after a question invites thinking." },
-  { id: 6, unit: "U2.1", sub: "U2.1 Mehrabian 7-38-55",
-    stem: "According to Albert Mehrabian's communication study, when words, tone and body language contradict each other in conveying feelings, the LARGEST share of the message (55%) is carried by:",
-    options: ["Words", "The tone of voice", "Body language", "The surrounding context"],
-    correct: 2,
-    expl: "7% words + 38% tone + 55% body. Applies to feelings/attitudes; when the three disagree, the body wins." },
-  { id: 7, unit: "U2.1", sub: "U2.1 Fundamentals &amp; Types",
-    stem: "In an institution, communication flowing from a junior faculty member UP to the Head of Department is classified as:",
-    options: ["Horizontal", "Upward", "Downward", "Mass"],
-    correct: 1,
-    expl: "Upward = junior to senior (feedback, reports). Downward = instruction/evaluation; horizontal = peer-to-peer; mass = one-to-many." },
+    expl: "Information overload lives in the psychological category &mdash; the strongest and often invisible category. It overloads working memory and triggers shutdown." },
 
-  // ===== Unit 2.2 Group + Intercultural Communication (Q8–Q15) =====
-  { id: 8, unit: "U2.2", sub: "U2.2 Group patterns",
-    stem: "The group communication pattern in which all messages must pass through a single central leader before reaching other members is called:",
-    options: ["Circle", "Wheel", "Chain", "All-channel"],
+  // ===== Unit 2.5 Teacher-Learner Communication (Q6-Q10) =====
+  { id: 6, unit: "U2.5", sub: "U2.5 Rogers' Active Listening",
+    stem: "Which of the following is NOT one of Carl Rogers' five techniques of active listening?",
+    options: ["Attend", "Refute", "Reflect", "Clarify"],
     correct: 1,
-    expl: "Wheel = centralised, fast decisions but kills bottom-up ideas. Chain is sequential; circle is peer-to-neighbour; all-channel is everyone-to-everyone." },
-  { id: 9, unit: "U2.2", sub: "U2.2 Tuckman's stages",
-    stem: "Bruce Tuckman's original 1965 group-development model had four stages. The fifth stage, Adjourning, was added by Tuckman and Jensen in:",
-    options: ["1965", "1970", "1980", "1977"],
-    correct: 3,
-    expl: "The 1977 paper 'Stages of small group development revisited' added Adjourning &mdash; twelve years after the original." },
-  { id: 10, unit: "U2.2", sub: "U2.2 Benne &amp; Sheats roles",
-    stem: "In a small-group case discussion, a member who gently encourages a quiet participant to share her view and ensures everyone feels included is enacting which Benne &amp; Sheats role category?",
-    options: ["Maintenance roles", "Task roles", "Individual roles", "Leadership roles"],
+    expl: "The five techniques are Attend, Reflect, Clarify, Summarise, Respond. Refute is NOT one &mdash; Rogers' whole point is listening to understand, not to argue." },
+  { id: 7, unit: "U2.5", sub: "U2.5 Carl Rogers (biography)",
+    stem: "Carl Rogers' approach to listening grew out of his foundational work in:",
+    options: ["Person-centred therapy", "Behaviourist therapy", "Rational-emotive therapy", "Psychoanalytic therapy"],
     correct: 0,
-    expl: "Maintenance roles keep the group working well &mdash; encourager, harmoniser, gate-keeper. Task roles get the job done; individual roles serve the self." },
-  { id: 11, unit: "U2.2", sub: "U2.2 Groupthink &amp; Groupshift",
-    stem: "The term &ldquo;Groupthink&rdquo; &mdash; the suppression of critical thinking in favour of consensus &mdash; was coined by:",
-    options: ["Kurt Lewin", "Bruce Tuckman", "Irving Janis", "Elton Mayo"],
-    correct: 2,
-    expl: "Irving Janis, 1972, Victims of Groupthink. Classic fix: appoint a devil's advocate." },
-  { id: 12, unit: "U2.2", sub: "U2.2 Groupthink &amp; Groupshift",
-    stem: "The phenomenon where a group's final decision turns out MORE EXTREME than any individual member's starting position is known as:",
-    options: ["Groupthink", "Social loafing", "Conformity bias", "Groupshift"],
+    expl: "Rogers (1902&ndash;1987) founded person-centred therapy. His three core conditions (Empathy, Unconditional Positive Regard, Congruence) transfer directly from therapy to teaching." },
+  { id: 8, unit: "U2.5", sub: "U2.5 Five Principles",
+    stem: "Which of the following is one of the FIVE PRINCIPLES of teacher-learner communication?",
+    options: ["Hierarchy", "Secrecy", "Monologue", "Empathy"],
     correct: 3,
-    expl: "Groupshift. A cautious group becomes ultra-cautious; a bold group becomes reckless. Fix: outside voices, challenge extremes." },
-  { id: 13, unit: "U2.2", sub: "U2.2 Hall high/low context",
-    stem: "Which of the following is the BEST example of a LOW-context culture, according to Edward T. Hall?",
-    options: ["Japan", "India", "Germany", "China"],
-    correct: 2,
-    expl: "Low-context: USA, Germany, Scandinavia &mdash; meaning lives in the words; direct and explicit. High-context: India, Japan, China, Arab world." },
-  { id: 14, unit: "U2.2", sub: "U2.2 Cultural iceberg",
-    stem: "In the &ldquo;cultural iceberg&rdquo; metaphor, the visible 10% above the waterline consists of language, dress, food and festivals. The invisible 90% below consists primarily of:",
-    options: ["Economic systems and political structures", "Values, beliefs, assumptions and notions of time", "Climate and geography", "Government policies and legal systems"],
+    expl: "The five principles: Clarity, Respect, Feedback, Empathy, Consistency. The distractors are the OPPOSITES of what effective teacher-learner communication requires." },
+  { id: 9, unit: "U2.5", sub: "U2.5 Questioning: Wait-time",
+    stem: "In classroom questioning best practice, \"Wait-time 1\" refers to the 3-second pause:",
+    options: ["After the teacher asks a question, before any student answers", "After the student answers, before the teacher responds", "Between two separate questions in a sequence", "Before the teacher ends the class period"],
+    correct: 0,
+    expl: "Wait-time 1 = after asking, so students can think. Wait-time 2 = after the answer, so students elaborate. Both are 3 seconds; both matter." },
+  { id: 10, unit: "U2.5", sub: "U2.5 Effective Feedback",
+    stem: "According to the six rules of effective feedback, \"Specific\" means:",
+    options: ["Delivering feedback only in writing", "Addressing one concrete behaviour rather than vague praise like \"good work\"", "Focusing only on what went wrong", "Repeating the same feedback three times for emphasis"],
     correct: 1,
-    expl: "90% below = values, beliefs, attitudes, assumptions, notions of time, concept of self, view of authority, gender norms." },
-  { id: 15, unit: "U2.2", sub: "U2.2 Hofstede's dimensions",
-    stem: "In Hofstede's six-dimension framework, the dimension measuring a society's tolerance for ambiguity and unstructured situations is called:",
-    options: ["Uncertainty Avoidance", "Power Distance", "Long-term Orientation", "Indulgence vs Restraint"],
-    correct: 0,
-    expl: "Uncertainty Avoidance = tolerance for ambiguity. India scores moderate. Other dimensions: Power Distance, Individualism/Collectivism, Masculinity/Femininity, Long-term Orientation, Indulgence/Restraint." }
+    expl: "Specific = name the exact behaviour (e.g., 'your differential diagnosis was clearly reasoned') rather than generic praise. The other five feedback rules: Timely, Balanced, Actionable, Private, Invited." },
+
+  // ===== Unit 2.6 Doctor-Patient Communication (Q11-Q15) =====
+  { id: 11, unit: "U2.6", sub: "U2.6 Calgary-Cambridge Sequence",
+    stem: "In the Calgary-Cambridge 5-step consultation, the step IMMEDIATELY after \"Initiate\" is:",
+    options: ["Close", "Examine", "Gather Information", "Explain and Plan"],
+    correct: 2,
+    expl: "Full sequence: Initiate &rarr; Gather Information &rarr; Examine &rarr; Explain &amp; Plan &rarr; Close. Gather comes second &mdash; open questions first, listen without interrupting, then structured history." },
+  { id: 12, unit: "U2.6", sub: "U2.6 Calgary-Cambridge Close",
+    stem: "In the Calgary-Cambridge 5-step consultation, which question BEST fits the CLOSE step?",
+    options: ["\"What has brought you here today?\"", "\"What will you do at home tonight?\"", "\"May I examine you?\"", "\"Where does it hurt most?\""],
+    correct: 1,
+    expl: "Close step = check understanding + book follow-up + warm goodbye. Asking \"What will you do at home tonight?\" is the understanding-check that exposes non-adherence before it happens." },
+  { id: 13, unit: "U2.6", sub: "U2.6 Why Communication Matters",
+    stem: "Studies of medical complaints show that MOST complaints originate from:",
+    options: ["Clinical / diagnostic errors", "High treatment cost", "Communication failures", "Long waiting times"],
+    correct: 2,
+    expl: "Legal-safety insight: most patient complaints come from communication failure, not clinical failure. A patient who feels heard rarely complains, even when outcomes disappoint." },
+  { id: 14, unit: "U2.6", sub: "U2.6 Two Continuous Tasks",
+    stem: "Throughout the Calgary-Cambridge consultation, two tasks run continuously from Initiate to Close. They are:",
+    options: ["Prescribe and Bill", "Diagnose and Treat", "Observe and Judge", "Build Relationship and Provide Structure"],
+    correct: 3,
+    expl: "Build Relationship + Provide Structure are the two continuous threads across all five steps. Everything else (greeting, history, examination, planning) sits inside these two." },
+  { id: 15, unit: "U2.6", sub: "U2.6 Calgary-Cambridge Examine",
+    stem: "In the Calgary-Cambridge 5-step consultation, the Examine step specifies that the clinician must:",
+    options: ["Diagnose silently without informing the patient", "Delegate the examination to a junior", "Record all findings before beginning", "Take consent and explain each step while respecting dignity"],
+    correct: 3,
+    expl: "Examine (step 3) = Consent, explain each step, respect dignity. In BAMS: nadi-pariksha, jihva-pariksha etc. &mdash; always with permission and continuous narration." }
 ];
 
 const SUBMODULES = [
-  "U2.1 Fundamentals &amp; Types",
-  "U2.1 Berlo SMCR model",
-  "U2.1 Shannon&ndash;Weaver model",
-  "U2.1 Non-verbal Communication",
-  "U2.1 Mehrabian 7-38-55",
-  "U2.2 Group patterns",
-  "U2.2 Tuckman's stages",
-  "U2.2 Benne &amp; Sheats roles",
-  "U2.2 Groupthink &amp; Groupshift",
-  "U2.2 Hall high/low context",
-  "U2.2 Cultural iceberg",
-  "U2.2 Hofstede's dimensions"
+  "U2.3 Four Barrier Categories",
+  "U2.3 Overcoming Strategies",
+  "U2.3 Katz's Noise Categories",
+  "U2.3 Psychological Barriers",
+  "U2.5 Rogers' Active Listening",
+  "U2.5 Carl Rogers (biography)",
+  "U2.5 Five Principles",
+  "U2.5 Questioning: Wait-time",
+  "U2.5 Effective Feedback",
+  "U2.6 Calgary-Cambridge Sequence",
+  "U2.6 Calgary-Cambridge Close",
+  "U2.6 Why Communication Matters",
+  "U2.6 Two Continuous Tasks",
+  "U2.6 Calgary-Cambridge Examine"
 ];
 
 let currentIdx = 0;
@@ -811,14 +814,14 @@ function showResults() {
   let u1 = 0, u8 = 0;
   for (let i = 0; i < QUESTIONS.length; i++) {
     if (answered[i] === QUESTIONS[i].correct) {
-      if (QUESTIONS[i].unit === 'U2.1') u1++;
+      if (QUESTIONS[i].unit === 'U2.3') u1++;
       else u8++;
     }
   }
-  document.getElementById('u1Score').textContent = `${u1}/7`;
-  document.getElementById('u1Pct').textContent = `${Math.round(u1 / 7 * 100)}%`;
-  document.getElementById('u8Score').textContent = `${u8}/8`;
-  document.getElementById('u8Pct').textContent = `${Math.round(u8 / 8 * 100)}%`;
+  document.getElementById('u1Score').textContent = `${u1}/5`;
+  document.getElementById('u1Pct').textContent = `${Math.round(u1 / 5 * 100)}%`;
+  document.getElementById('u8Score').textContent = `${u8}/10`;
+  document.getElementById('u8Pct').textContent = `${Math.round(u8 / 10 * 100)}%`;
 
   // Submodule breakdown
   const subScores = {};
