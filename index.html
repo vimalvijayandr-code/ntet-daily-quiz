@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#FDFBF7">
-<title>NTET Daily Quiz · Day 13 · Unit 2.4 + 5.1 + 5.2</title>
+<title>NTET Daily Quiz · Day 14 · Unit 5.3 + 5.4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -514,34 +514,34 @@
   <!-- Header -->
   <header>
     <div class="brand">NTET Online</div>
-    <h1>Day 13 Daily Quiz</h1>
-    <p class="subtitle">Unit 2.4 Mass Media &amp; Society &nbsp;·&nbsp; Unit 5.1 Advancement in Ed Tech &nbsp;·&nbsp; Unit 5.2 ICT Terminology</p>
+    <h1>Day 14 Daily Quiz</h1>
+    <p class="subtitle">Unit 5.3 Internet &middot; Email &middot; Conferencing &nbsp;·&nbsp; Unit 5.4 ICT in Teaching Methods</p>
   </header>
 
   <!-- Welcome -->
   <div id="welcome" class="welcome">
     <p class="welcome-intro">
-      Today's revision &mdash; 15 MCQs on Unit 2.4 Mass Media &amp; Society and Unit 5.1 + 5.2 ICT Terminology.
+      Today's revision &mdash; 15 MCQs on Unit 5.3 Internet + Email + Conferencing and Unit 5.4 ICT in Teaching Methods.
     </p>
     <div class="scope-grid">
       <div class="scope-card">
-        <h3>Unit 2.4 · 7 Qs</h3>
+        <h3>Unit 5.3 · 7 Qs</h3>
         <ul>
-          <li>4 traits of mass media</li>
-          <li>Lasswell's 5-W model</li>
-          <li>Wright's 5 functions</li>
-          <li>McLuhan: hot vs cool</li>
-          <li>4 media-effects theories</li>
+          <li>Email protocols &amp; fields</li>
+          <li>Internet vs intranet</li>
+          <li>Blended &amp; flipped classroom</li>
+          <li>Audio vs video conferencing</li>
+          <li>National platforms (e-PG Pathshala)</li>
         </ul>
       </div>
       <div class="scope-card">
-        <h3>U5.1 + 5.2 · 8 Qs</h3>
+        <h3>Unit 5.4 · 8 Qs</h3>
         <ul>
-          <li>5 phases of ed-tech</li>
-          <li>Benefits &amp; mobile learning</li>
-          <li>Data vs information</li>
-          <li>BIOS, LAN, email protocols</li>
-          <li>OER, MOOC, ICT basics</li>
+          <li>NEP 2020 &amp; ICT governance</li>
+          <li>Teacher-centred vs learner-centred</li>
+          <li>SWAYAM coordinators &amp; ARPIT</li>
+          <li>MOOCs, offline vs online</li>
+          <li>Traditional, modern &amp; ICT support</li>
         </ul>
       </div>
     </div>
@@ -582,12 +582,12 @@
 
     <div class="breakdown-grid">
       <div class="breakdown-card">
-        <div class="label">Unit 2.4</div>
+        <div class="label">Unit 5.3</div>
         <div class="score" id="u1Score">0/7</div>
         <div class="pct" id="u1Pct">0%</div>
       </div>
       <div class="breakdown-card">
-        <div class="label">U5.1 + 5.2</div>
+        <div class="label">Unit 5.4</div>
         <div class="score" id="u8Score">0/8</div>
         <div class="pct" id="u8Pct">0%</div>
       </div>
@@ -623,102 +623,102 @@
 <script>
 // ─── Quiz data: 15 MCQs ───
 const QUESTIONS = [
-  // ===== Unit 2.4 Mass Media & Society (Q1-Q7) =====
-  { id: 1, unit: "U2.4", sub: "U2.4 Four Defining Traits",
-    stem: "Which of the following is NOT one of the four defining traits of mass media?",
-    options: ["One-to-many communication", "Dispersed audience", "Institutional production", "Interactive peer-to-peer feedback"],
-    correct: 3,
-    expl: "The four defining traits are One-to-many, Dispersed, Impersonal and Institutional. Interactive peer-to-peer exchange belongs to face-to-face or social-messaging contexts, not classical mass media." },
-  { id: 2, unit: "U2.4", sub: "U2.4 Lasswell's 5-W Model",
-    stem: "In Lasswell's 5-W model of communication, the research branch that studies ownership of the channel, editorial decisions and funding sources is called:",
-    options: ["Content analysis", "Audience analysis", "Control analysis", "Effects analysis"],
-    correct: 2,
-    expl: "The \"Who\" element in Lasswell's model is studied as Control Analysis &mdash; who owns, who edits, who funds the channel." },
-  { id: 3, unit: "U2.4", sub: "U2.4 Wright's Five Functions",
-    stem: "A government launches a nationwide immunisation drive that uses television, radio and short films to move citizens to take up vaccination. This best illustrates which function of mass media?",
-    options: ["Surveillance", "Correlation", "Entertainment", "Mobilisation"],
-    correct: 3,
-    expl: "Mobilisation is the function that moves people to act &mdash; immunisation drives, cleanliness campaigns, electoral participation." },
-  { id: 4, unit: "U2.4", sub: "U2.4 McLuhan: Hot vs Cool",
-    stem: "According to Marshall McLuhan, HOT media are characterised by:",
-    options: ["Low definition and high audience participation", "High definition and low audience participation", "High definition and high audience participation", "Low definition and low audience participation"],
+  // ===== Unit 5.3 Internet + Intranet + Email + Audio & Video Conferencing (Q1-Q7) =====
+  { id: 1, unit: "U5.3", sub: "U5.3 Email Protocol: POP3",
+    stem: "Which email protocol is used to DOWNLOAD messages from the server to a single device so that they can be read even when offline?",
+    options: ["SMTP", "POP3", "IMAP", "HTTP"],
     correct: 1,
-    expl: "Hot media provide rich sensory detail (high definition) and demand little filling-in from the audience (low participation). Cool media are the opposite." },
-  { id: 5, unit: "U2.4", sub: "U2.4 Cultivation Theory",
-    stem: "The \"mean world syndrome\" &mdash; the tendency of heavy television viewers to overestimate the dangerousness of their surroundings &mdash; is a classic demonstration of:",
-    options: ["Cultivation theory", "Agenda-setting theory", "Uses and gratifications theory", "Two-step flow theory"],
+    expl: "POP3 (Post Office Protocol version 3) downloads mail from the server to a device for offline reading. SMTP is for sending; IMAP synchronises mail across multiple devices." },
+  { id: 2, unit: "U5.3", sub: "U5.3 Intranet in Institutions",
+    stem: "A medical college sets up a private, authenticated network accessible only to its enrolled staff and students, offering case libraries, duty rosters, SOPs and leave-application forms. This network is best described as:",
+    options: ["Intranet", "Internet", "SWAYAM portal", "MOOC"],
     correct: 0,
-    expl: "Cultivation theory argues that long-term, heavy media exposure shapes the viewer's perception of reality; the \"mean world syndrome\" is its most-cited finding." },
-  { id: 6, unit: "U2.4", sub: "U2.4 Uses &amp; Gratifications",
-    stem: "Three students open the same video-sharing application &mdash; one looks for news updates, one for comedy, one for a lecture on anatomy. The theory that best explains this active, needs-driven selection of media is:",
-    options: ["Agenda-setting", "Uses and gratifications", "Cultivation", "Two-step flow"],
-    correct: 1,
-    expl: "Uses and gratifications treats the audience as active &mdash; people select media to meet specific needs such as information, identity, integration and entertainment." },
-  { id: 7, unit: "U2.4", sub: "U2.4 Two-Step Flow",
-    stem: "A patient receives a sensational forwarded health claim on a messaging app and, before deciding what to do, asks a trusted senior clinician to interpret it. This pattern &mdash; where media messages reach opinion leaders first and are then passed to the wider public &mdash; is captured by:",
-    options: ["Agenda-setting theory", "Uses and gratifications theory", "Cultivation theory", "Two-step flow of communication"],
+    expl: "An intranet is a private, firewall-protected, authenticated network within an organisation, carrying internal services such as the LMS, SOPs, OSCE banks, duty rosters and leave forms." },
+  { id: 3, unit: "U5.3", sub: "U5.3 Email: CC Field",
+    stem: "In an e-mail, the \"CC\" (Carbon Copy) field is used to:",
+    options: ["Hide the recipients from every other recipient", "Set the main subject line of the mail", "Attach a file to the message", "Add additional recipients who are visible to every other recipient"],
     correct: 3,
-    expl: "The two-step flow holds that mass-media messages travel first to opinion leaders (trusted local figures) and then to their followers, whose interpretation is shaped more by the opinion leader than by the original message." },
+    expl: "CC &mdash; Carbon Copy &mdash; adds additional recipients who are visible to everyone on the mail. BCC hides recipients; Subject sets the heading; Attachment is a file." },
+  { id: 4, unit: "U5.3", sub: "U5.3 Flipped Classroom",
+    stem: "A teacher asks students to watch pre-recorded video lectures at home and uses classroom time for group case discussions. This approach is best described as:",
+    options: ["Flipped classroom (a form of blended learning)", "Teacher-centred lecture method", "Synchronous online learning only", "Audio conferencing"],
+    correct: 0,
+    expl: "The flipped classroom &mdash; content at home, activity in class &mdash; is a core example of blended learning that combines online self-study with face-to-face discussion." },
+  { id: 5, unit: "U5.3", sub: "U5.3 Audio Conferencing",
+    stem: "A faculty member wants to run a weekly tutorial for students in a remote district with unstable internet, where visual demonstrations are not essential. The MOST suitable tool is:",
+    options: ["Video conferencing", "Smart board", "Learning Management System", "Audio conferencing"],
+    correct: 3,
+    expl: "Audio conferencing is low-bandwidth and cost-effective, ideal for tele-tutorials to distant learners when connectivity is poor and visual cues are not required." },
+  { id: 6, unit: "U5.3", sub: "U5.3 Video Conferencing: Whiteboard",
+    stem: "During a live online class, a teacher wants to draw stepwise diagrams and annotate them in real time so that every student can follow the construction as it happens. The MOST suitable video-conferencing feature is:",
+    options: ["Breakout rooms", "Chat", "Whiteboard", "Session recording"],
+    correct: 2,
+    expl: "The whiteboard feature of video-conferencing platforms enables interactive drawing and annotation for visual explanations in real time." },
+  { id: 7, unit: "U5.3", sub: "U5.3 National Platforms: e-PG Pathshala",
+    stem: "Which national digital platform provides high-quality e-content specifically designed for post-graduate university courses?",
+    options: ["SWAYAM Prabha", "DIKSHA", "NDL India", "e-PG Pathshala"],
+    correct: 3,
+    expl: "e-PG Pathshala (e-Post Graduate Pathshala) is India's national repository of high-quality e-content for post-graduate university courses. DIKSHA serves school education; SWAYAM Prabha is 34 DTH channels; NDL is a broad digital library." },
 
-  // ===== Unit 5.1 + 5.2 Ed Tech Advancement & ICT Terminology (Q8-Q15) =====
-  { id: 8, unit: "U5", sub: "U5.1 Phases of Ed-Tech",
-    stem: "Film strips, slides, overhead projectors and educational television are the defining tools of which phase in the evolution of educational technology?",
-    options: ["Audio-Visual Era", "Traditional Era", "Computer-Assisted Era", "Digital Era"],
-    correct: 0,
-    expl: "Phase 2 of ed-tech evolution (1960s&ndash;1980s) was defined by audio-visual aids &mdash; film strips, slides, overhead projectors and educational television." },
-  { id: 9, unit: "U5", sub: "U5.2 Data vs Information",
-    stem: "Raw, unprocessed facts become ______ once they have been organised and processed into a meaningful, useful form:",
-    options: ["Algorithms", "Information", "Hardware", "Software"],
+  // ===== Unit 5.4 ICT Governance + Teaching Methods + SWAYAM + Support Systems (Q8-Q15) =====
+  { id: 8, unit: "U5.4", sub: "U5.4 NEP and Digital Learning",
+    stem: "The National Education Policy that strongly promotes digital learning, blended education and integration of online courses in Indian higher education was introduced in:",
+    options: ["2015", "2017", "2020", "2023"],
+    correct: 2,
+    expl: "NEP 2020 emphasises digital learning, blended education, integration of technology into the curriculum and expansion of online and distance learning." },
+  { id: 9, unit: "U5.4", sub: "U5.4 ICT Governance Principle",
+    stem: "Which principle of ICT governance ensures that technology is regularly assessed, learner and faculty feedback is integrated, and infrastructure is upgraded to keep pace with change?",
+    options: ["Alignment with institutional goals", "Continuous improvement", "Accountability and transparency", "Sustainability"],
     correct: 1,
-    expl: "Data are raw facts and figures; Information is data that has been processed and presented in a meaningful, useful form." },
-  { id: 10, unit: "U5", sub: "U5.2 Networking: LAN",
-    stem: "A college connects its classrooms, laboratories and library within a single campus so that staff and students can share resources locally. The resulting network is best classified as a:",
-    options: ["PAN", "MAN", "LAN", "WAN"],
+    expl: "Continuous improvement calls for regular assessment, feedback integration and upgrades. Alignment ties ICT to institutional goals; accountability makes decisions transparent; sustainability covers long-term viability." },
+  { id: 10, unit: "U5.4", sub: "U5.4 SWAYAM Coordinator: NPTEL",
+    stem: "Which SWAYAM National Coordinator is responsible for engineering and science courses delivered by the IITs and IISc?",
+    options: ["UGC", "NPTEL", "AICTE", "IGNOU"],
+    correct: 1,
+    expl: "NPTEL &mdash; National Programme on Technology Enhanced Learning &mdash; coordinates engineering and science courses from the IITs and IISc under SWAYAM." },
+  { id: 11, unit: "U5.4", sub: "U5.4 Learner-Centred Method",
+    stem: "A faculty member presents a patient with chronic abdominal pain, divides the class into small groups, and asks each group to propose differential diagnoses, investigations and a management plan. This teaching approach is BEST described as:",
+    options: ["Teacher-centred lecture", "Direct instruction", "Learner-centred (case-based / problem-based learning)", "Dictation and note-taking"],
     correct: 2,
-    expl: "A Local Area Network (LAN) connects devices within a limited geographical area such as a single building or campus." },
-  { id: 11, unit: "U5", sub: "U5.2 Firmware: BIOS",
-    stem: "Which abbreviation refers to the older firmware on a personal computer that carries out the start-up sequence before the operating system loads?",
-    options: ["GUI", "RAM", "BIOS", "CPU"],
+    expl: "Case-based and problem-based learning are learner-centred methods &mdash; students actively construct knowledge in small groups while the teacher facilitates." },
+  { id: 12, unit: "U5.4", sub: "U5.4 Teacher-Centred Limitation",
+    stem: "Which of the following is a recognised LIMITATION of teacher-centred teaching methods?",
+    options: ["Encourages memorisation and reduces critical thinking", "Inefficient for large class sizes", "Difficulty maintaining classroom discipline", "Highly individualised learner assessment"],
+    correct: 0,
+    expl: "Teacher-centred methods tend to promote passive learning, memorisation over understanding, and reduce critical thinking. Their strengths are efficiency with large groups and classroom discipline, not their limitations." },
+  { id: 13, unit: "U5.4", sub: "U5.4 SWAYAM: ARPIT",
+    stem: "ARPIT, a programme integrated with SWAYAM, is primarily used for:",
+    options: ["Student admission testing", "Research publication tracking", "Annual faculty refresher training", "Clinical skill examination"],
     correct: 2,
-    expl: "BIOS &mdash; Basic Input/Output System &mdash; is the older firmware that starts the computer. UEFI is its modern replacement." },
-  { id: 12, unit: "U5", sub: "U5.1 Benefits of Ed-Tech",
-    stem: "Which of the following is a recognised BENEFIT of integrating educational technology, rather than a challenge?",
-    options: ["Cybersecurity and privacy risks", "The digital divide", "Need for structured teacher training", "Personalisation of content and pace"],
+    expl: "ARPIT (Annual Refresher Programme in Teaching) runs through SWAYAM to deliver annual refresher training for faculty across higher-education institutions." },
+  { id: 14, unit: "U5.4", sub: "U5.4 ICT-Based Teaching Support",
+    stem: "A continuing professional development programme must reach practising clinicians across many states, at their own pace, after work hours. The MOST suitable teaching support system is:",
+    options: ["Traditional (chalk-and-talk only)", "Modern (projector-based classroom)", "Face-to-face workshops only", "ICT-based"],
     correct: 3,
-    expl: "The five recognised benefits are Accessibility, Flexibility, Engagement, Personalisation and Efficiency. The other three options are listed as challenges." },
-  { id: 13, unit: "U5", sub: "U5.2 Email Protocols",
-    stem: "The abbreviations SMTP, POP3 and IMAP belong to which domain of ICT?",
-    options: ["Email and mail communication", "Network security", "Cloud storage services", "Mobile wireless networks"],
-    correct: 0,
-    expl: "SMTP sends mail, POP3 downloads mail from a server, and IMAP synchronises mail across devices &mdash; all email-handling protocols." },
-  { id: 14, unit: "U5", sub: "U5.1 Mobile Learning",
-    stem: "A teacher uploads short, self-paced microlearning clips that students watch on their smartphones between clinical duties. This best illustrates which modern driver of educational technology?",
-    options: ["Mobile learning", "Virtual reality", "Big-data analytics", "Cloud deployment"],
-    correct: 0,
-    expl: "Mobile learning uses smartphones and tablets for microlearning, podcasts and e-books &mdash; learning that follows the learner." },
-  { id: 15, unit: "U5", sub: "U5.2 E-Learning: OER",
-    stem: "In e-learning terminology, the abbreviation OER stands for:",
-    options: ["Online Education Resource", "Optimised E-learning Repository", "Open Educational Resources", "Official Educational Record"],
-    correct: 2,
-    expl: "OER refers to freely accessible, openly licensed teaching and learning materials." }
+    expl: "ICT-based teaching support systems are best suited for distance learning, self-paced study and continuing professional development reaching clinicians across geography." },
+  { id: 15, unit: "U5.4", sub: "U5.4 Blended Support Systems",
+    stem: "In a blended anatomy lesson, which sequence BEST illustrates the integration of all three categories of teaching support systems (traditional, modern and ICT-based)?",
+    options: ["Printed chart &rarr; textbook &rarr; flashcards", "Blackboard sketch &rarr; 3-D animation on smart board &rarr; virtual-lab exercise after class", "Smart board &rarr; projector &rarr; overhead projector", "SWAYAM module &rarr; MOOC &rarr; video conference"],
+    correct: 1,
+    expl: "A blackboard sketch is traditional, a 3-D animation on a smart board is modern, and a virtual-lab exercise is ICT-based &mdash; the three categories integrated in one lesson. The other sequences stay within a single category." }
 ];
 
 const SUBMODULES = [
-  "U2.4 Four Defining Traits",
-  "U2.4 Lasswell's 5-W Model",
-  "U2.4 Wright's Five Functions",
-  "U2.4 McLuhan: Hot vs Cool",
-  "U2.4 Cultivation Theory",
-  "U2.4 Uses &amp; Gratifications",
-  "U2.4 Two-Step Flow",
-  "U5.1 Phases of Ed-Tech",
-  "U5.2 Data vs Information",
-  "U5.2 Networking: LAN",
-  "U5.2 Firmware: BIOS",
-  "U5.1 Benefits of Ed-Tech",
-  "U5.2 Email Protocols",
-  "U5.1 Mobile Learning",
-  "U5.2 E-Learning: OER"
+  "U5.3 Email Protocol: POP3",
+  "U5.3 Intranet in Institutions",
+  "U5.3 Email: CC Field",
+  "U5.3 Flipped Classroom",
+  "U5.3 Audio Conferencing",
+  "U5.3 Video Conferencing: Whiteboard",
+  "U5.3 National Platforms: e-PG Pathshala",
+  "U5.4 NEP and Digital Learning",
+  "U5.4 ICT Governance Principle",
+  "U5.4 SWAYAM Coordinator: NPTEL",
+  "U5.4 Learner-Centred Method",
+  "U5.4 Teacher-Centred Limitation",
+  "U5.4 SWAYAM: ARPIT",
+  "U5.4 ICT-Based Teaching Support",
+  "U5.4 Blended Support Systems"
 ];
 
 let currentIdx = 0;
@@ -814,7 +814,7 @@ function showResults() {
   let u1 = 0, u8 = 0;
   for (let i = 0; i < QUESTIONS.length; i++) {
     if (answered[i] === QUESTIONS[i].correct) {
-      if (QUESTIONS[i].unit === 'U2.4') u1++;
+      if (QUESTIONS[i].unit === 'U5.3') u1++;
       else u8++;
     }
   }
