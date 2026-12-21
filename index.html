@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#FDFBF7">
-<title>NTET Daily Quiz · Day 14 · Unit 5.3 + 5.4</title>
+<title>NTET Daily Quiz · Day 16 · Unit 3.1 + 3.2 + 3.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -84,8 +84,8 @@
   }
   .scope-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
     text-align: left;
     margin-bottom: 28px;
   }
@@ -93,7 +93,7 @@
     background: #fff;
     border: 1px solid rgba(42, 27, 58, 0.08);
     border-radius: var(--radius);
-    padding: 16px 14px;
+    padding: 14px 10px;
     box-shadow: var(--shadow);
   }
   .scope-card h3 {
@@ -344,8 +344,8 @@
   }
   .breakdown-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
     margin-bottom: 20px;
   }
   .breakdown-card {
@@ -514,34 +514,44 @@
   <!-- Header -->
   <header>
     <div class="brand">NTET Online</div>
-    <h1>Day 14 Daily Quiz</h1>
-    <p class="subtitle">Unit 5.3 Internet &middot; Email &middot; Conferencing &nbsp;·&nbsp; Unit 5.4 ICT in Teaching Methods</p>
+    <h1>Day 16 Daily Quiz</h1>
+    <p class="subtitle">Unit 3.1 Classroom Management &nbsp;·&nbsp; Unit 3.2 Psychology &nbsp;·&nbsp; Unit 3.3 Engagement &amp; Motivation</p>
   </header>
 
   <!-- Welcome -->
   <div id="welcome" class="welcome">
     <p class="welcome-intro">
-      Today's revision &mdash; 15 MCQs on Unit 5.3 Internet + Email + Conferencing and Unit 5.4 ICT in Teaching Methods.
+      Today's revision &mdash; 20 MCQs across Unit 3.1 Classroom Management, Unit 3.2 Psychology and Personal Approach, and Unit 3.3 Engagement, Motivation &amp; Technology.
     </p>
     <div class="scope-grid">
       <div class="scope-card">
-        <h3>Unit 5.3 · 7 Qs</h3>
+        <h3>Unit 3.1 · 7 Qs</h3>
         <ul>
-          <li>Email protocols &amp; fields</li>
-          <li>Internet vs intranet</li>
-          <li>Blended &amp; flipped classroom</li>
-          <li>Audio vs video conferencing</li>
-          <li>National platforms (e-PG Pathshala)</li>
+          <li>Kounin's five concepts</li>
+          <li>Four dimensions of CM</li>
+          <li>Rules, routines &amp; procedures</li>
+          <li>Transitions &amp; group focus</li>
+          <li>Preventive management</li>
         </ul>
       </div>
       <div class="scope-card">
-        <h3>Unit 5.4 · 8 Qs</h3>
+        <h3>Unit 3.2 · 7 Qs</h3>
         <ul>
-          <li>NEP 2020 &amp; ICT governance</li>
-          <li>Teacher-centred vs learner-centred</li>
-          <li>SWAYAM coordinators &amp; ARPIT</li>
-          <li>MOOCs, offline vs online</li>
-          <li>Traditional, modern &amp; ICT support</li>
+          <li>Five root causes (AEFPU)</li>
+          <li>Logical consequences vs punishment</li>
+          <li>Bandura, Skinner &amp; Lewin</li>
+          <li>Teacher leadership styles</li>
+          <li>Reflection loop</li>
+        </ul>
+      </div>
+      <div class="scope-card">
+        <h3>Unit 3.3 · 6 Qs</h3>
+        <ul>
+          <li>Maslow &amp; Keller ARCS</li>
+          <li>Three engagement dimensions</li>
+          <li>Five daily routines</li>
+          <li>SAMR technology integration</li>
+          <li>Three layers of ed-tech</li>
         </ul>
       </div>
     </div>
@@ -556,7 +566,7 @@
   <div id="quizShell" class="quiz-shell">
     <div class="progress-bar">
       <div class="progress-meta">
-        <span id="qCounter">Question 1 of 15</span>
+        <span id="qCounter">Question 1 of 20</span>
         <span id="qScore">0 correct</span>
       </div>
       <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
@@ -577,19 +587,24 @@
   <div id="resultsShell" class="results-shell">
     <h2 class="results-heading">Quiz Complete</h2>
     <div class="score-hero" id="scoreHero">0</div>
-    <div class="score-of">out of 15</div>
+    <div class="score-of">out of 20</div>
     <div class="score-percent" id="scorePercent">0%</div>
 
     <div class="breakdown-grid">
       <div class="breakdown-card">
-        <div class="label">Unit 5.3</div>
+        <div class="label">Unit 3.1</div>
         <div class="score" id="u1Score">0/7</div>
         <div class="pct" id="u1Pct">0%</div>
       </div>
       <div class="breakdown-card">
-        <div class="label">Unit 5.4</div>
-        <div class="score" id="u8Score">0/8</div>
+        <div class="label">Unit 3.2</div>
+        <div class="score" id="u8Score">0/7</div>
         <div class="pct" id="u8Pct">0%</div>
+      </div>
+      <div class="breakdown-card">
+        <div class="label">Unit 3.3</div>
+        <div class="score" id="u9Score">0/6</div>
+        <div class="pct" id="u9Pct">0%</div>
       </div>
     </div>
 
@@ -599,7 +614,7 @@
     </div>
 
     <div class="revision-tip">
-      <strong>REVISION TIP ·</strong> Pair this quiz with the Daily Cards you receive on WhatsApp — the cards cover one named thinker or framework per day at exam-depth. Open the review below to see every question's answer and rationale.
+      <strong>REVISION TIP ·</strong> Classroom management lives or dies in the first five minutes — a rock-solid entry routine beats any clever discipline strategy. Pair this quiz with the Daily Cards on WhatsApp for one named thinker or framework per day at exam depth. Open the review below for every question's answer and rationale.
     </div>
 
     <div class="btn-pair">
@@ -610,7 +625,7 @@
 
   <!-- Review screen -->
   <div id="reviewShell" class="review-shell">
-    <h2 class="review-heading">Review all 15 answers</h2>
+    <h2 class="review-heading">Review all 20 answers</h2>
     <div id="reviewList"></div>
     <div class="btn-pair" style="margin-top: 20px;">
       <button class="nav-btn active secondary" onclick="showResults()">Back to score</button>
@@ -621,104 +636,171 @@
 </div>
 
 <script>
-// ─── Quiz data: 15 MCQs ───
+// ─── Quiz data: 20 MCQs ───
 const QUESTIONS = [
-  // ===== Unit 5.3 Internet + Intranet + Email + Audio & Video Conferencing (Q1-Q7) =====
-  { id: 1, unit: "U5.3", sub: "U5.3 Email Protocol: POP3",
-    stem: "Which email protocol is used to DOWNLOAD messages from the server to a single device so that they can be read even when offline?",
-    options: ["SMTP", "POP3", "IMAP", "HTTP"],
+  {
+    id: 1, unit: 'U3.1', sub: 'U3.1 Kounin: Overlapping',
+    stem: 'Which of Jacob Kounin\'s five classroom-management concepts refers to a teacher\'s ability to handle two classroom events simultaneously &mdash; such as answering one student\'s doubt while also noticing another student losing focus?',
+    options: ['Withitness', 'Overlapping', 'Momentum', 'Smoothness'],
     correct: 1,
-    expl: "POP3 (Post Office Protocol version 3) downloads mail from the server to a device for offline reading. SMTP is for sending; IMAP synchronises mail across multiple devices." },
-  { id: 2, unit: "U5.3", sub: "U5.3 Intranet in Institutions",
-    stem: "A medical college sets up a private, authenticated network accessible only to its enrolled staff and students, offering case libraries, duty rosters, SOPs and leave-application forms. This network is best described as:",
-    options: ["Intranet", "Internet", "SWAYAM portal", "MOOC"],
+    expl: 'Overlapping is the ability to deal with two or more classroom events at once without dropping either. Withitness is awareness of what is happening everywhere; momentum is pace; smoothness is transition flow.'
+  },
+  {
+    id: 2, unit: 'U3.1', sub: 'U3.1 Four Dimensions of CM',
+    stem: 'The four recognised dimensions of classroom management are:',
+    options: ['Physical, Behavioural, Legal, Emotional', 'Physical, Financial, Instructional, Emotional', 'Behavioural, Instructional, Social, Emotional', 'Physical, Behavioural, Instructional, Emotional'],
+    correct: 3,
+    expl: 'Every classroom is managed simultaneously across four overlapping dimensions &mdash; Physical (room setup), Behavioural (rules and discipline), Instructional (pacing and engagement) and Emotional (tone and belonging).'
+  },
+  {
+    id: 3, unit: 'U3.1', sub: 'U3.1 Kounin: Group Focus',
+    stem: 'A medical college teacher notices the same three students always answer every question, while the rest sit silent. The BEST Kounin-aligned response is:',
+    options: ['Shout at the silent students to speak up', 'Ignore the imbalance and continue', 'Apply group focus &mdash; e.g. cold-calling after a pause so every student mentally prepares an answer', 'Cancel the class'],
+    correct: 2,
+    expl: 'Group focus techniques (cold-calling, pair-share, all-write) keep every student mentally engaged, not just the few who volunteer.'
+  },
+  {
+    id: 4, unit: 'U3.1', sub: 'U3.1 Rules vs Routines vs Procedures',
+    stem: 'A teacher posts &ldquo;Phones off during class&rdquo; at the front of the room. This is BEST classified as a:',
+    options: ['Rule', 'Routine', 'Procedure', 'Consequence'],
     correct: 0,
-    expl: "An intranet is a private, firewall-protected, authenticated network within an organisation, carrying internal services such as the LMS, SOPs, OSCE banks, duty rosters and leave forms." },
-  { id: 3, unit: "U5.3", sub: "U5.3 Email: CC Field",
-    stem: "In an e-mail, the \"CC\" (Carbon Copy) field is used to:",
-    options: ["Hide the recipients from every other recipient", "Set the main subject line of the mail", "Attach a file to the message", "Add additional recipients who are visible to every other recipient"],
-    correct: 3,
-    expl: "CC &mdash; Carbon Copy &mdash; adds additional recipients who are visible to everyone on the mail. BCC hides recipients; Subject sets the heading; Attachment is a file." },
-  { id: 4, unit: "U5.3", sub: "U5.3 Flipped Classroom",
-    stem: "A teacher asks students to watch pre-recorded video lectures at home and uses classroom time for group case discussions. This approach is best described as:",
-    options: ["Flipped classroom (a form of blended learning)", "Teacher-centred lecture method", "Synchronous online learning only", "Audio conferencing"],
+    expl: 'Rules say WHAT behaviour is expected (do\'s and don\'ts). Routines are habitual patterns for repeated activities. Procedures are step-by-step methods for specific tasks.'
+  },
+  {
+    id: 5, unit: 'U3.1', sub: 'U3.1 Managing Transitions',
+    stem: 'Which of the following BEST manages a classroom transition from lecture to small-group discussion?',
+    options: ['Ring a chime, say &ldquo;In 30 seconds, form groups of four with your neighbours&rdquo; and count down', 'Suddenly announce &ldquo;form groups now&rdquo;', 'Wait silently until students organise themselves', 'Dismiss the class and reconvene later'],
     correct: 0,
-    expl: "The flipped classroom &mdash; content at home, activity in class &mdash; is a core example of blended learning that combines online self-study with face-to-face discussion." },
-  { id: 5, unit: "U5.3", sub: "U5.3 Audio Conferencing",
-    stem: "A faculty member wants to run a weekly tutorial for students in a remote district with unstable internet, where visual demonstrations are not essential. The MOST suitable tool is:",
-    options: ["Video conferencing", "Smart board", "Learning Management System", "Audio conferencing"],
+    expl: 'Effective transitions follow a five-move sequence &mdash; signal first, plan the switch, give one clear instruction, count down, and move around. Silence or vague instructions lose momentum.'
+  },
+  {
+    id: 6, unit: 'U3.1', sub: 'U3.1 Kounin\'s Five Concepts: NOT',
+    stem: 'Which of the following is NOT one of Jacob Kounin\'s five classroom-management concepts?',
+    options: ['Withitness', 'Momentum', 'Reinforcement', 'Group focus'],
+    correct: 2,
+    expl: 'Kounin\'s five concepts are Withitness, Overlapping, Momentum, Smoothness and Group Focus. Reinforcement belongs to B.&nbsp;F. Skinner\'s operant conditioning, not Kounin\'s framework.'
+  },
+  {
+    id: 7, unit: 'U3.1', sub: 'U3.1 Kounin: Momentum',
+    stem: 'A teacher dwells for fifteen extra minutes on a point students had already understood, loses pacing, and sees several students begin to disengage. In Kounin\'s framework, this teacher has lost:',
+    options: ['Withitness', 'Overlapping', 'Momentum', 'Group focus'],
+    correct: 2,
+    expl: 'Momentum = keeping the lesson moving. No sudden stops, no long detours, no dragging over a point already understood. A lost-momentum class quickly loses attention.'
+  },
+  {
+    id: 8, unit: 'U3.2', sub: 'U3.2 Five Root Causes (AEFPU)',
+    stem: 'The five recognised root causes of student misbehaviour in the classroom (mnemonic A &middot; E &middot; F &middot; P &middot; U) are:',
+    options: ['Anger, Envy, Fear, Pride, Unhappiness', 'Attention, Energy, Focus, Patience, Understanding', 'Anxiety, Escape, Frustration, Pain, Uncertainty', 'Attention, Escape, Fatigue, Power, Unmet need'],
     correct: 3,
-    expl: "Audio conferencing is low-bandwidth and cost-effective, ideal for tele-tutorials to distant learners when connectivity is poor and visual cues are not required." },
-  { id: 6, unit: "U5.3", sub: "U5.3 Video Conferencing: Whiteboard",
-    stem: "During a live online class, a teacher wants to draw stepwise diagrams and annotate them in real time so that every student can follow the construction as it happens. The MOST suitable video-conferencing feature is:",
-    options: ["Breakout rooms", "Chat", "Whiteboard", "Session recording"],
-    correct: 2,
-    expl: "The whiteboard feature of video-conferencing platforms enables interactive drawing and annotation for visual explanations in real time." },
-  { id: 7, unit: "U5.3", sub: "U5.3 National Platforms: e-PG Pathshala",
-    stem: "Which national digital platform provides high-quality e-content specifically designed for post-graduate university courses?",
-    options: ["SWAYAM Prabha", "DIKSHA", "NDL India", "e-PG Pathshala"],
+    expl: 'The five root causes &mdash; Attention, Escape, Fatigue, Power, Unmet need (&ldquo;A Few People Understand&rdquo;) &mdash; identify the underlying need a disruptive behaviour is trying to meet.'
+  },
+  {
+    id: 9, unit: 'U3.2', sub: 'U3.2 Logical Consequence vs Punishment',
+    stem: 'A postgraduate student submits a required case sheet two days late. Which teacher response is a LOGICAL CONSEQUENCE rather than a punishment?',
+    options: ['Publicly scold the student for being irresponsible', 'Ask the student to present the case orally in the next session', 'Ban the student from submitting further assignments', 'Deduct marks from an unrelated subject'],
+    correct: 1,
+    expl: 'A logical consequence is calm, pre-decided, private where possible, and LOGICALLY RELATED to the behaviour. Oral presentation relates directly to the missed written case; the alternatives are either disproportionate, unrelated or publicly shaming.'
+  },
+  {
+    id: 10, unit: 'U3.2', sub: 'U3.2 Bandura: Four Stages',
+    stem: 'The four stages of Albert Bandura\'s Social Learning Theory are:',
+    options: ['Observation, Imitation, Reinforcement, Repetition', 'Attention, Retention, Reproduction, Motivation', 'Preparation, Presentation, Association, Application', 'Stimulus, Response, Reinforcement, Repetition'],
+    correct: 1,
+    expl: 'Bandura (1977) &mdash; people learn new behaviours by observing high-status others. The four stages are Attention (notice the model), Retention (remember), Reproduction (imitate the action), Motivation (reinforcement sustains it).'
+  },
+  {
+    id: 11, unit: 'U3.2', sub: 'U3.2 Lewin\'s Leadership Styles: NOT',
+    stem: 'Which of the following is NOT one of Kurt Lewin\'s four teacher leadership styles?',
+    options: ['Authoritative', 'Authoritarian', 'Permissive', 'Constructivist'],
     correct: 3,
-    expl: "e-PG Pathshala (e-Post Graduate Pathshala) is India's national repository of high-quality e-content for post-graduate university courses. DIKSHA serves school education; SWAYAM Prabha is 34 DTH channels; NDL is a broad digital library." },
-
-  // ===== Unit 5.4 ICT Governance + Teaching Methods + SWAYAM + Support Systems (Q8-Q15) =====
-  { id: 8, unit: "U5.4", sub: "U5.4 NEP and Digital Learning",
-    stem: "The National Education Policy that strongly promotes digital learning, blended education and integration of online courses in Indian higher education was introduced in:",
-    options: ["2015", "2017", "2020", "2023"],
-    correct: 2,
-    expl: "NEP 2020 emphasises digital learning, blended education, integration of technology into the curriculum and expansion of online and distance learning." },
-  { id: 9, unit: "U5.4", sub: "U5.4 ICT Governance Principle",
-    stem: "Which principle of ICT governance ensures that technology is regularly assessed, learner and faculty feedback is integrated, and infrastructure is upgraded to keep pace with change?",
-    options: ["Alignment with institutional goals", "Continuous improvement", "Accountability and transparency", "Sustainability"],
-    correct: 1,
-    expl: "Continuous improvement calls for regular assessment, feedback integration and upgrades. Alignment ties ICT to institutional goals; accountability makes decisions transparent; sustainability covers long-term viability." },
-  { id: 10, unit: "U5.4", sub: "U5.4 SWAYAM Coordinator: NPTEL",
-    stem: "Which SWAYAM National Coordinator is responsible for engineering and science courses delivered by the IITs and IISc?",
-    options: ["UGC", "NPTEL", "AICTE", "IGNOU"],
-    correct: 1,
-    expl: "NPTEL &mdash; National Programme on Technology Enhanced Learning &mdash; coordinates engineering and science courses from the IITs and IISc under SWAYAM." },
-  { id: 11, unit: "U5.4", sub: "U5.4 Learner-Centred Method",
-    stem: "A faculty member presents a patient with chronic abdominal pain, divides the class into small groups, and asks each group to propose differential diagnoses, investigations and a management plan. This teaching approach is BEST described as:",
-    options: ["Teacher-centred lecture", "Direct instruction", "Learner-centred (case-based / problem-based learning)", "Dictation and note-taking"],
-    correct: 2,
-    expl: "Case-based and problem-based learning are learner-centred methods &mdash; students actively construct knowledge in small groups while the teacher facilitates." },
-  { id: 12, unit: "U5.4", sub: "U5.4 Teacher-Centred Limitation",
-    stem: "Which of the following is a recognised LIMITATION of teacher-centred teaching methods?",
-    options: ["Encourages memorisation and reduces critical thinking", "Inefficient for large class sizes", "Difficulty maintaining classroom discipline", "Highly individualised learner assessment"],
+    expl: 'Lewin\'s four styles (1939, with Lippitt and White) are Authoritative, Authoritarian, Permissive and Laissez-faire. Constructivism is a learning-theory approach, not a leadership style.'
+  },
+  {
+    id: 12, unit: 'U3.2', sub: 'U3.2 Diagnosing Unmet Need',
+    stem: 'A student who was quiet and attentive all semester suddenly becomes angry and defiant after one weekend. The teacher\'s FIRST step should be:',
+    options: ['Diagnose the likely root cause &mdash; often an UNMET NEED at home or with health &mdash; through a private post-class conversation', 'Issue a formal written warning', 'Send the student out of the classroom', 'Involve the parents immediately'],
     correct: 0,
-    expl: "Teacher-centred methods tend to promote passive learning, memorisation over understanding, and reduce critical thinking. Their strengths are efficiency with large groups and classroom discipline, not their limitations." },
-  { id: 13, unit: "U5.4", sub: "U5.4 SWAYAM: ARPIT",
-    stem: "ARPIT, a programme integrated with SWAYAM, is primarily used for:",
-    options: ["Student admission testing", "Research publication tracking", "Annual faculty refresher training", "Clinical skill examination"],
+    expl: 'Sudden behaviour change usually signals an unmet need (home stress, illness, anxiety, financial worry). Diagnose with empathy before correcting; punishment without diagnosis addresses the wrong target.'
+  },
+  {
+    id: 13, unit: 'U3.2', sub: 'U3.2 Skinner\'s Radical Behaviourism',
+    stem: 'B.&nbsp;F. Skinner\'s central argument in &ldquo;radical behaviourism&rdquo; was that:',
+    options: ['Behaviour is primarily shaped by inner feelings and thoughts', 'Observation of others is the main mechanism of learning', 'Behaviour is shaped by its consequences, not by inner feelings or thoughts', 'Classroom management is mostly corrective in nature'],
     correct: 2,
-    expl: "ARPIT (Annual Refresher Programme in Teaching) runs through SWAYAM to deliver annual refresher training for faculty across higher-education institutions." },
-  { id: 14, unit: "U5.4", sub: "U5.4 ICT-Based Teaching Support",
-    stem: "A continuing professional development programme must reach practising clinicians across many states, at their own pace, after work hours. The MOST suitable teaching support system is:",
-    options: ["Traditional (chalk-and-talk only)", "Modern (projector-based classroom)", "Face-to-face workshops only", "ICT-based"],
-    correct: 3,
-    expl: "ICT-based teaching support systems are best suited for distance learning, self-paced study and continuing professional development reaching clinicians across geography." },
-  { id: 15, unit: "U5.4", sub: "U5.4 Blended Support Systems",
-    stem: "In a blended anatomy lesson, which sequence BEST illustrates the integration of all three categories of teaching support systems (traditional, modern and ICT-based)?",
-    options: ["Printed chart &rarr; textbook &rarr; flashcards", "Blackboard sketch &rarr; 3-D animation on smart board &rarr; virtual-lab exercise after class", "Smart board &rarr; projector &rarr; overhead projector", "SWAYAM module &rarr; MOOC &rarr; video conference"],
+    expl: 'Skinner\'s radical behaviourism held that all behaviour &mdash; human or animal &mdash; is shaped by the consequences that follow it. Change the consequence, change the behaviour.'
+  },
+  {
+    id: 14, unit: 'U3.2', sub: 'U3.2 Reflection Loop',
+    stem: 'The four-step reflection loop a teacher runs after each class to BUILD a personal style over time is:',
+    options: ['Do &rarr; Notice &rarr; Interpret &rarr; Adjust', 'Plan &rarr; Teach &rarr; Test &rarr; Score', 'Prepare &rarr; Present &rarr; Review &rarr; Correct', 'Observe &rarr; Imitate &rarr; Modify &rarr; Apply'],
+    correct: 0,
+    expl: 'The reflection loop &mdash; Do (teach), Notice (what happened), Interpret (why), Adjust (what to change) &mdash; is how experience turns into expertise. Without reflection, 20 years of teaching becomes one year repeated 20 times.'
+  },
+  {
+    id: 15, unit: 'U3.3', sub: 'U3.3 Keller\'s ARCS Model',
+    stem: 'The &ldquo;R&rdquo; in John Keller\'s ARCS motivation model stands for:',
+    options: ['Reinforcement', 'Relevance', 'Repetition', 'Reflection'],
     correct: 1,
-    expl: "A blackboard sketch is traditional, a 3-D animation on a smart board is modern, and a virtual-lab exercise is ICT-based &mdash; the three categories integrated in one lesson. The other sequences stay within a single category." }
+    expl: 'ARCS = Attention, RELEVANCE, Confidence, Satisfaction. Relevance connects the content to what students care about &mdash; a real patient, a viva, tomorrow\'s clinic &mdash; doubling attention when made explicit.'
+  },
+  {
+    id: 16, unit: 'U3.3', sub: 'U3.3 Maslow\'s Hierarchy',
+    stem: 'A 2&nbsp;PM class after most students have skipped lunch has very poor engagement. Which level of Maslow\'s hierarchy of needs is UNMET?',
+    options: ['Esteem', 'Self-actualisation', 'Love and belonging', 'Physiological'],
+    correct: 3,
+    expl: 'Hunger (physiological) sits at the base of Maslow\'s pyramid &mdash; no higher need (safety, belonging, esteem, growth) can be addressed until physiological needs are met.'
+  },
+  {
+    id: 17, unit: 'U3.3', sub: 'U3.3 Three Dimensions of Engagement',
+    stem: 'A student attends every class, takes neat notes, and nods at the right moments &mdash; but when asked a probing question, has no insight to offer. Her engagement is BEST described as:',
+    options: ['Strong in all three dimensions', 'Strong behaviourally but weak cognitively and emotionally', 'Strong emotionally only', 'Entirely absent'],
+    correct: 1,
+    expl: 'Engagement has three dimensions &mdash; behavioural (do), cognitive (think), emotional (care). This student is doing but not thinking or caring. The deepest layer (emotional) is missing; when it drops, the others eventually follow.'
+  },
+  {
+    id: 18, unit: 'U3.3', sub: 'U3.3 SAMR: Transformation Levels',
+    stem: 'In Puentedura\'s SAMR model of technology integration in teaching, which TWO levels represent genuine TRANSFORMATION of learning (as opposed to mere enhancement)?',
+    options: ['Substitution and Augmentation', 'Substitution and Modification', 'Modification and Redefinition', 'Augmentation and Modification'],
+    correct: 2,
+    expl: 'SAMR = Substitution &middot; Augmentation &middot; Modification &middot; Redefinition. S + A = ENHANCEMENT (direct replacement or improvement of a task); M + R = TRANSFORMATION (significant redesign or creation of new tasks previously inconceivable). Aim upward in SAMR.'
+  },
+  {
+    id: 19, unit: 'U3.3', sub: 'U3.3 Five Daily Routines: NOT',
+    stem: 'Which of the following is NOT one of the five daily classroom routines a teacher should build?',
+    options: ['Entry routine', 'Attention routine', 'Doubts routine', 'Punishment routine'],
+    correct: 3,
+    expl: 'The five daily routines are Entry, Attention, Doubts, Transitions and Exit. Punishment is a corrective action, not a daily routine &mdash; and preventive management (not punishment) is the goal.'
+  },
+  {
+    id: 20, unit: 'U3.3', sub: 'U3.3 Three Layers of Ed-Tech',
+    stem: 'A teacher uses a chalkboard for an anatomy diagram, a projector for a slide presentation, and a Moodle quiz for homework in the same week. Her teaching is drawing from:',
+    options: ['Only traditional educational technology', 'Only modern educational technology', 'Only ICT-based educational technology', 'All three layers &mdash; traditional, modern and ICT-based'],
+    correct: 3,
+    expl: 'Educational technology has three overlapping layers &mdash; Traditional (chalkboard, charts, models), Modern (projector, PowerPoint, smart TV), ICT-based (LMS, Moodle, MOOCs, virtual labs). A good teacher uses all three, matched to the learning goal.'
+  }
 ];
 
 const SUBMODULES = [
-  "U5.3 Email Protocol: POP3",
-  "U5.3 Intranet in Institutions",
-  "U5.3 Email: CC Field",
-  "U5.3 Flipped Classroom",
-  "U5.3 Audio Conferencing",
-  "U5.3 Video Conferencing: Whiteboard",
-  "U5.3 National Platforms: e-PG Pathshala",
-  "U5.4 NEP and Digital Learning",
-  "U5.4 ICT Governance Principle",
-  "U5.4 SWAYAM Coordinator: NPTEL",
-  "U5.4 Learner-Centred Method",
-  "U5.4 Teacher-Centred Limitation",
-  "U5.4 SWAYAM: ARPIT",
-  "U5.4 ICT-Based Teaching Support",
-  "U5.4 Blended Support Systems"
+  'U3.1 Kounin: Overlapping',
+  'U3.1 Four Dimensions of CM',
+  'U3.1 Kounin: Group Focus',
+  'U3.1 Rules vs Routines vs Procedures',
+  'U3.1 Managing Transitions',
+  'U3.1 Kounin\'s Five Concepts: NOT',
+  'U3.1 Kounin: Momentum',
+  'U3.2 Five Root Causes (AEFPU)',
+  'U3.2 Logical Consequence vs Punishment',
+  'U3.2 Bandura: Four Stages',
+  'U3.2 Lewin\'s Leadership Styles: NOT',
+  'U3.2 Diagnosing Unmet Need',
+  'U3.2 Skinner\'s Radical Behaviourism',
+  'U3.2 Reflection Loop',
+  'U3.3 Keller\'s ARCS Model',
+  'U3.3 Maslow\'s Hierarchy',
+  'U3.3 Three Dimensions of Engagement',
+  'U3.3 SAMR: Transformation Levels',
+  'U3.3 Five Daily Routines: NOT',
+  'U3.3 Three Layers of Ed-Tech'
 ];
 
 let currentIdx = 0;
@@ -811,17 +893,20 @@ function showResults() {
   document.getElementById('scorePercent').textContent = `${pct}%`;
 
   // Unit breakdown
-  let u1 = 0, u8 = 0;
+  let u1 = 0, u8 = 0, u9 = 0;
   for (let i = 0; i < QUESTIONS.length; i++) {
     if (answered[i] === QUESTIONS[i].correct) {
-      if (QUESTIONS[i].unit === 'U5.3') u1++;
-      else u8++;
+      if (QUESTIONS[i].unit === 'U3.1') u1++;
+      else if (QUESTIONS[i].unit === 'U3.2') u8++;
+      else u9++;
     }
   }
   document.getElementById('u1Score').textContent = `${u1}/7`;
   document.getElementById('u1Pct').textContent = `${Math.round(u1 / 7 * 100)}%`;
-  document.getElementById('u8Score').textContent = `${u8}/8`;
-  document.getElementById('u8Pct').textContent = `${Math.round(u8 / 8 * 100)}%`;
+  document.getElementById('u8Score').textContent = `${u8}/7`;
+  document.getElementById('u8Pct').textContent = `${Math.round(u8 / 7 * 100)}%`;
+  document.getElementById('u9Score').textContent = `${u9}/6`;
+  document.getElementById('u9Pct').textContent = `${Math.round(u9 / 6 * 100)}%`;
 
   // Submodule breakdown
   const subScores = {};
