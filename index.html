@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#FDFBF7">
-<title>NTET Daily Quiz · Day 17 · Unit 3.5 + 4.1 + 4.2</title>
+<title>NTET Daily Quiz · Day 18 · Unit 4.5 + 4.6 + 4.7 + 4.8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -84,7 +84,7 @@
   }
   .scope-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
     text-align: left;
     margin-bottom: 28px;
@@ -344,7 +344,7 @@
   }
   .breakdown-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-bottom: 20px;
   }
@@ -514,39 +514,46 @@
   <!-- Header -->
   <header>
     <div class="brand">NTET Online</div>
-    <h1>Day 17 Daily Quiz</h1>
-    <p class="subtitle">Unit 3.5 Diverse Classrooms &nbsp;·&nbsp; Unit 4.1 Assessment Concepts &nbsp;·&nbsp; Unit 4.2 CBCS Evaluation</p>
+    <h1>Day 18 Daily Quiz</h1>
+    <p class="subtitle">Unit 4 Assessment Methods &nbsp;·&nbsp; 4.5 to 4.8</p>
   </header>
 
   <!-- Welcome -->
   <div id="welcome" class="welcome">
     <p class="welcome-intro">
-      Today's revision &mdash; 10 MCQs across Unit 3.5 Diverse Classrooms &amp; Clinical Environments, Unit 4.1 Concepts &amp; Principles of Learning Assessment, and Unit 4.2 Evaluation in CBCS.
+      Today's revision &mdash; 20 MCQs on Units 4.5, 4.6, 4.7 and 4.8.
     </p>
     <div class="scope-grid">
       <div class="scope-card">
-        <h3>Unit 3.5 · 4 Qs</h3>
+        <h3>Unit 4.5 · 5 Qs</h3>
         <ul>
-          <li>Three arguments for inclusion</li>
-          <li>Tomlinson &amp; UDL (David Rose)</li>
-          <li>OPD teaching strategy</li>
-          <li>Five learning environments</li>
+          <li>Competence vs performance</li>
+          <li>Assessment tools</li>
+          <li>CanMEDS roles</li>
         </ul>
       </div>
       <div class="scope-card">
-        <h3>Unit 4.1 · 3 Qs</h3>
+        <h3>Unit 4.6 · 5 Qs</h3>
         <ul>
-          <li>Miller's Pyramid of Competence</li>
-          <li>Assessment FOR / OF / AS Learning</li>
-          <li>Stake's formative-summative analogy</li>
+          <li>Observer errors</li>
+          <li>Types of observation</li>
+          <li>Pendleton&rsquo;s Rules</li>
         </ul>
       </div>
       <div class="scope-card">
-        <h3>Unit 4.2 · 3 Qs</h3>
+        <h3>Unit 4.7 · 5 Qs</h3>
         <ul>
-          <li>Measurement &sub; Assessment &sub; Evaluation</li>
-          <li>Six CBCS course categories</li>
-          <li>Content vs impact validity</li>
+          <li>Long case and short case</li>
+          <li>Structured Oral Examination</li>
+          <li>OSCE stations and scoring</li>
+        </ul>
+      </div>
+      <div class="scope-card">
+        <h3>Unit 4.8 · 5 Qs</h3>
+        <ul>
+          <li>Placement and diagnostic</li>
+          <li>Formative and summative</li>
+          <li>Choosing by purpose</li>
         </ul>
       </div>
     </div>
@@ -561,7 +568,7 @@
   <div id="quizShell" class="quiz-shell">
     <div class="progress-bar">
       <div class="progress-meta">
-        <span id="qCounter">Question 1 of 10</span>
+        <span id="qCounter">Question 1 of 20</span>
         <span id="qScore">0 correct</span>
       </div>
       <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
@@ -582,24 +589,29 @@
   <div id="resultsShell" class="results-shell">
     <h2 class="results-heading">Quiz Complete</h2>
     <div class="score-hero" id="scoreHero">0</div>
-    <div class="score-of">out of 10</div>
+    <div class="score-of">out of 20</div>
     <div class="score-percent" id="scorePercent">0%</div>
 
     <div class="breakdown-grid">
       <div class="breakdown-card">
-        <div class="label">Unit 3.5</div>
-        <div class="score" id="u1Score">0/4</div>
-        <div class="pct" id="u1Pct">0%</div>
+        <div class="label">Unit 4.5</div>
+        <div class="score" id="unitScore0">0/5</div>
+        <div class="pct" id="unitPct0">0%</div>
       </div>
       <div class="breakdown-card">
-        <div class="label">Unit 4.1</div>
-        <div class="score" id="u8Score">0/3</div>
-        <div class="pct" id="u8Pct">0%</div>
+        <div class="label">Unit 4.6</div>
+        <div class="score" id="unitScore1">0/5</div>
+        <div class="pct" id="unitPct1">0%</div>
       </div>
       <div class="breakdown-card">
-        <div class="label">Unit 4.2</div>
-        <div class="score" id="u9Score">0/3</div>
-        <div class="pct" id="u9Pct">0%</div>
+        <div class="label">Unit 4.7</div>
+        <div class="score" id="unitScore2">0/5</div>
+        <div class="pct" id="unitPct2">0%</div>
+      </div>
+      <div class="breakdown-card">
+        <div class="label">Unit 4.8</div>
+        <div class="score" id="unitScore3">0/5</div>
+        <div class="pct" id="unitPct3">0%</div>
       </div>
     </div>
 
@@ -609,7 +621,7 @@
     </div>
 
     <div class="revision-tip">
-      <strong>REVISION TIP ·</strong> Inclusion is a design choice, not an afterthought — pull the Tomlinson lever that fits the student in front of you. For assessment, remember the chain: measurement is a number, assessment adds meaning, evaluation adds judgement. Open the review below for every question's answer and rationale.
+      <strong>REVISION TIP ·</strong> Match the tool to the purpose: long case for integration, OSCE for standardised skills, workplace observation for real practice. Formative assessment guides learning; summative assessment certifies it. Open the review below for every answer and explanation.
     </div>
 
     <div class="btn-pair">
@@ -620,7 +632,7 @@
 
   <!-- Review screen -->
   <div id="reviewShell" class="review-shell">
-    <h2 class="review-heading">Review all 10 answers</h2>
+    <h2 class="review-heading">Review all 20 answers</h2>
     <div id="reviewList"></div>
     <div class="btn-pair" style="margin-top: 20px;">
       <button class="nav-btn active secondary" onclick="showResults()">Back to score</button>
@@ -631,91 +643,171 @@
 </div>
 
 <script>
-// ─── Quiz data: 10 MCQs ───
+// ─── Quiz data: 20 MCQs ───
 const QUESTIONS = [
   {
-    id: 1, unit: 'U3.5', sub: 'U3.5 Three Arguments for Inclusion',
-    stem: 'The three central arguments that justify designing a classroom for inclusion rather than for the imagined &ldquo;average&rdquo; student are:',
-    options: ['Legal, Financial, Administrative', 'Historical, Political, Social', 'Ethical, Pedagogical, Professional', 'Cultural, Religious, Regional'],
-    correct: 2,
-    expl: 'Ethical &mdash; every student has an equal right to be taught. Pedagogical &mdash; diverse groups outperform homogeneous ones on complex problem-solving. Professional &mdash; tomorrow\'s clinician treats patients of every background.'
-  },
-  {
-    id: 2, unit: 'U3.5', sub: 'U3.5 UDL: Representation',
-    stem: 'A faculty member planning a session on the cardiac cycle offers students three routes to the same content: reading a text, watching an animation, or listening to a peer\'s heart sound through a stethoscope. The UDL principle being applied is:',
-    options: ['Multiple means of Engagement', 'Multiple means of Representation', 'Multiple means of Action &amp; Expression', 'Multiple means of Assessment'],
+    id: 1, unit: "U4.5", sub: "U4.5 Definition of Clinical Competence",
+    stem: "Clinical competence is described as the &ldquo;habitual and judicious&rdquo; use of knowledge, skills and reflection. The word &ldquo;judicious&rdquo; emphasises that a clinician:",
+    options: ["Performs in the same way at every encounter", "Knows when to use a particular skill", "Completes each task in the shortest time", "Follows the decisions of a senior colleague"],
     correct: 1,
-    expl: 'Representation = different ways to PERCEIVE the content. Text, animation and stethoscope-listening are three perception channels to the same physiological event. Engagement addresses WHY; Action &amp; Expression addresses HOW learners show what they know.'
+    expl: "Judicious = using the right skill at the right time. Habitual = performing consistently."
   },
   {
-    id: 3, unit: 'U3.5', sub: 'U3.5 OPD Teaching Strategy',
-    stem: 'In an OPD teaching session where 15 students are rotating with a single consultant, the MOST effective teaching move is to:',
-    options: ['Rotate 1&ndash;2 students per case and set a single learning focus for the session', 'Have all 15 students observe every consultation', 'Pause each consultation for a full teaching discussion in front of the patient', 'Cancel the OPD and run a didactic lecture instead'],
-    correct: 0,
-    expl: 'Efficient OPD teaching sets one learning focus (e.g., pulse examination) and rotates 1&ndash;2 students per case so every student gets hands-on exposure without disrupting patient flow or confidentiality.'
-  },
-  {
-    id: 4, unit: 'U3.5', sub: 'U3.5 Five Learning Environments: NOT',
-    stem: 'Which of the following is NOT one of the five recognised learning environments a clinical teacher is expected to manage?',
-    options: ['Classroom', 'Bedside', 'OPD', 'Faculty meeting room'],
+    id: 2, unit: "U4.5", sub: "U4.5 Competence in Practice",
+    stem: "An intern examines flawlessly in the skills lab but regularly skips steps in a busy outpatient clinic. This is BEST described as:",
+    options: ["Good performance but poor competence", "Poor competence and poor performance", "Good competence and good performance", "Adequate competence but poor performance"],
     correct: 3,
-    expl: 'The five learning environments are Classroom, Bedside, OPD, Practical/Skill lab and Community outreach. A faculty meeting room is an administrative setting, not a learning environment.'
+    expl: "Competence is what one can do in ideal conditions. Performance is what one actually does in real practice."
   },
   {
-    id: 5, unit: 'U4.1', sub: 'U4.1 Miller\'s Pyramid: Bottom to Top',
-    stem: 'The four tiers of Miller\'s Pyramid of Clinical Competence, arranged from BOTTOM to TOP, are:',
-    options: ['Knows &rarr; Knows how &rarr; Shows &rarr; Does', 'Does &rarr; Shows &rarr; Knows how &rarr; Knows', 'Knows &rarr; Shows &rarr; Knows how &rarr; Does', 'Knows &rarr; Does &rarr; Shows &rarr; Knows how'],
+    id: 3, unit: "U4.5", sub: "U4.5 Choosing an Assessment Tool",
+    stem: "An institution wants to assess the empathy, teamwork and professionalism of its interns in daily ward work. The MOST suitable tool is:",
+    options: ["360&deg; multi-source assessment", "Multiple-choice question paper", "Structured essay paper", "Image-based spotting test"],
     correct: 0,
-    expl: 'Miller\'s Pyramid (1990) builds from the cognitive base (Knows, Knows how) to the performance apex (Shows, Does). MCQs sit at Knows; OSCE at Shows; real-practice workplace observation at Does.'
+    expl: "Attitudes belong to the affective domain and are best judged by several people who work with the learner."
   },
   {
-    id: 6, unit: 'U4.1', sub: 'U4.1 Assessment AS Learning',
-    stem: 'After an internal class test, a student reviews her own answer sheet against the posted marking scheme, identifies her weak topics, and draws up a study plan for the coming week. This practice BEST represents:',
-    options: ['Assessment FOR learning', 'Assessment OF learning', 'Diagnostic assessment', 'Assessment AS learning'],
-    correct: 3,
-    expl: 'Assessment AS learning = the learner reflects on her own performance against a standard, and the reflection itself becomes a learning experience that shapes future learning. FOR is teacher-driven formative; OF is summative.'
-  },
-  {
-    id: 7, unit: 'U4.1', sub: 'U4.1 Stake\'s Soup Analogy',
-    stem: 'Robert Stake\'s classical analogy &mdash; &ldquo;When the cook tastes the soup, that\'s ___; when the guests taste the soup, that\'s ___&rdquo; &mdash; distinguishes between:',
-    options: ['Validity and reliability', 'Formative and summative assessment', 'Norm-referenced and criterion-referenced assessment', 'Direct and indirect grading'],
-    correct: 1,
-    expl: 'Formative assessment tastes the soup while cooking (to improve the dish); summative assessment tastes the finished soup (to judge the result).'
-  },
-  {
-    id: 8, unit: 'U4.2', sub: 'U4.2 Measurement &sub; Assessment &sub; Evaluation',
-    stem: 'In educational terminology, the correct logical sequence that builds from the NARROWEST to the BROADEST concept is:',
-    options: ['Assessment &rarr; Measurement &rarr; Evaluation', 'Evaluation &rarr; Assessment &rarr; Measurement', 'Measurement &rarr; Assessment &rarr; Evaluation', 'Measurement &rarr; Evaluation &rarr; Assessment'],
+    id: 4, unit: "U4.5", sub: "U4.5 CanMEDS Framework",
+    stem: "Which of the following is NOT one of the seven physician roles in the CanMEDS framework?",
+    options: ["Collaborator", "Health Advocate", "Administrator", "Scholar"],
     correct: 2,
-    expl: 'Measurement (number) is a subset of Assessment (interpretation), which is a subset of Evaluation (value-judgement plus decision).'
+    expl: "The seven roles are Medical Expert, Communicator, Collaborator, Leader, Health Advocate, Scholar and Professional."
   },
   {
-    id: 9, unit: 'U4.2', sub: 'U4.2 CBCS Course Categories: NOT',
-    stem: 'Which of the following is NOT a recognised course category under the Choice-Based Credit System (CBCS)?',
-    options: ['Core Course', 'Discipline-Specific Elective (DSE)', 'Generic Elective (GE)', 'Interdisciplinary Mandatory Course (IMC)'],
+    id: 5, unit: "U4.5", sub: "U4.5 Fair Clinical Examinations",
+    stem: "In a practical examination with one patient per candidate, two equally able students score very differently because one received a much easier case. The BEST remedy is to:",
+    options: ["Increase the time given for each patient", "Assess each candidate on several cases", "Appoint a more senior examiner", "Raise the minimum pass mark"],
+    correct: 1,
+    expl: "This is case specificity. Sampling more cases reduces the effect of a lucky or unlucky allotment."
+  },
+  {
+    id: 6, unit: "U4.6", sub: "U4.6 Observer Errors",
+    stem: "A candidate makes one mistake during history-taking, and the examiner then marks every other skill low. This error is known as:",
+    options: ["Dove effect", "Recency effect", "Horn effect", "Central tendency"],
+    correct: 2,
+    expl: "In the horn effect, one weakness pulls down all other ratings. It is the opposite of the halo effect."
+  },
+  {
+    id: 7, unit: "U4.6", sub: "U4.6 Reliability of Observation",
+    stem: "Which of the following will NOT help to reduce observer error in a clinical examination?",
+    options: ["Training the examiners beforehand", "Using structured checklists", "Using multiple independent observers", "Informing examiners of candidates&rsquo; previous marks"],
     correct: 3,
-    expl: 'The six recognised CBCS categories are Core, DSE, GE, AECC (Ability Enhancement Compulsory Course), SEC (Skill Enhancement Course) and Dissertation. &ldquo;Interdisciplinary Mandatory Course&rdquo; is not a UGC CBCS category.'
+    expl: "Knowing earlier marks creates bias. Blinding, training, structured tools and multiple observers reduce it."
   },
   {
-    id: 10, unit: 'U4.2', sub: 'U4.2 Content Validity vs Impact Validity',
-    stem: 'A teacher designs a theory paper that samples every chapter of the syllabus in correct proportion, but it has no measurable effect on how students actually study for the course. The paper most likely has:',
-    options: ['High content validity but low impact validity', 'High reliability but low validity', 'High face validity but low practicality', 'High fairness but low content validity'],
+    id: 8, unit: "U4.6", sub: "U4.6 Pendleton&rsquo;s Rules",
+    stem: "In a feedback session using Pendleton&rsquo;s Rules, the learner has just described what went well. The NEXT step is that the:",
+    options: ["Teacher adds what went well", "Learner states what could be improved", "Teacher lists the errors observed", "Teacher and learner agree on an action plan"],
     correct: 0,
-    expl: 'Content validity = how well the paper samples the syllabus; impact validity = whether the assessment drives the right learning behaviour. A technically well-sampled paper can still fail on impact if it changes nothing in student study patterns.'
+    expl: "Order: learner&rsquo;s positives &rarr; teacher&rsquo;s positives &rarr; learner&rsquo;s improvements &rarr; teacher&rsquo;s improvements &rarr; action plan."
+  },
+  {
+    id: 9, unit: "U4.6", sub: "U4.6 Types of Observation",
+    stem: "A supervisor judges a trainee&rsquo;s clinical work by reviewing completed case sheets and prescriptions. This type of observation is:",
+    options: ["Direct structured", "Indirect", "Peer", "Self"],
+    correct: 1,
+    expl: "Indirect observation judges the outputs of the work, not the live encounter."
+  },
+  {
+    id: 10, unit: "U4.6", sub: "U4.6 Quality of Feedback",
+    stem: "Which of the following is the BEST example of constructive feedback?",
+    options: ["&ldquo;You are careless and need to become a more serious student.&rdquo;", "&ldquo;Your work was weak today, so try to do better next time.&rdquo;", "&ldquo;You are among the better students here, so keep it up.&rdquo;", "&ldquo;You skipped hand hygiene; next time, wash before touching the patient.&rdquo;"],
+    correct: 3,
+    expl: "It names one observable behaviour and gives a clear next step."
+  },
+  {
+    id: 11, unit: "U4.7", sub: "U4.7 OSCE Stations",
+    stem: "At one OSCE station, candidates interpret an ECG and write answers to short questions. This is a:",
+    options: ["Procedure station", "Patient station", "Question / Data station", "Rest station"],
+    correct: 2,
+    expl: "Question / Data stations use images, ECGs or reports with written answers."
+  },
+  {
+    id: 12, unit: "U4.7", sub: "U4.7 Standardised Patients",
+    stem: "A &ldquo;standardised patient&rdquo; in an OSCE is:",
+    options: ["A trained person who portrays a case consistently for all candidates", "A ward patient selected on the morning of the examination", "A programmable mannequin that displays clinical signs", "An examiner who asks questions in the role of a relative"],
+    correct: 0,
+    expl: "Standardised patients give every candidate the same clinical encounter."
+  },
+  {
+    id: 13, unit: "U4.7", sub: "U4.7 Structured Oral Examination",
+    stem: "Which of the following is a recognised LIMITATION of the Structured Oral Examination?",
+    options: ["It cannot probe clinical reasoning", "Only a small number of candidates can be examined in a day", "Each candidate is asked a different set of questions", "It requires costly simulators"],
+    correct: 1,
+    expl: "It is slow and needs two experienced examiners, although it tests reasoning well."
+  },
+  {
+    id: 14, unit: "U4.7", sub: "U4.7 Comparing Exam Formats",
+    stem: "Which examination format BEST tests a candidate&rsquo;s ability to integrate history, examination, reasoning and management in a single patient?",
+    options: ["Short case", "OSPE", "OSCE", "Long case"],
+    correct: 3,
+    expl: "Integration is the main strength of the long case. Short cases and OSCE stations test separate components."
+  },
+  {
+    id: 15, unit: "U4.7", sub: "U4.7 Scoring Tools",
+    stem: "Examiners need to score a technical procedure in which each step must be marked as done or not done. The MOST suitable tool is:",
+    options: ["Global rating scale", "Anecdotal record", "Checklist", "Reflective journal"],
+    correct: 2,
+    expl: "Checklists suit stepwise procedures. Global rating scales suit complex overall judgement."
+  },
+  {
+    id: 16, unit: "U4.8", sub: "U4.8 Identifying Assessment Types",
+    stem: "A group of students repeatedly fails the same topic even after re-teaching. The teacher gives detailed sub-tests to locate the exact cause. This is:",
+    options: ["Diagnostic assessment", "Placement assessment", "Summative assessment", "Periodic assessment"],
+    correct: 0,
+    expl: "Diagnostic assessment finds the cause of a learning difficulty and leads to remediation, not a grade."
+  },
+  {
+    id: 17, unit: "U4.8", sub: "U4.8 Summative Assessment",
+    stem: "Which of the following is NOT a characteristic of summative assessment?",
+    options: ["It is conducted at the end of a course", "It carries high stakes", "It leads to a grade or certificate", "It provides immediate, detailed feedback for improvement"],
+    correct: 3,
+    expl: "Immediate, detailed feedback is a feature of formative assessment."
+  },
+  {
+    id: 18, unit: "U4.8", sub: "U4.8 Low-Stakes Quizzes",
+    stem: "Frequent low-stakes quizzes improve long-term retention mainly because:",
+    options: ["Recalling information strengthens memory", "The marks are added to the final degree", "They reduce the syllabus to be studied", "They remove the need for revision"],
+    correct: 0,
+    expl: "Each act of retrieval consolidates what has been learned."
+  },
+  {
+    id: 19, unit: "U4.8", sub: "U4.8 Phases of Assessment",
+    stem: "A course uses (i) an entry test, (ii) weekly quizzes, (iii) sub-tests to find the cause of persistent difficulty, and (iv) a final university examination. The correct sequence of assessment types is:",
+    options: ["Diagnostic &rarr; Placement &rarr; Formative &rarr; Summative", "Formative &rarr; Placement &rarr; Diagnostic &rarr; Summative", "Placement &rarr; Formative &rarr; Diagnostic &rarr; Summative", "Placement &rarr; Summative &rarr; Formative &rarr; Diagnostic"],
+    correct: 2,
+    expl: "Placement comes before teaching, formative and diagnostic during it, and summative after it."
+  },
+  {
+    id: 20, unit: "U4.8", sub: "U4.8 Formative and Summative Use",
+    stem: "A department conducts an OSCE in mid-term only to give feedback, and the same OSCE at the end of the year to award marks. This shows that an assessment is classified as formative or summative mainly by its:",
+    options: ["Tool", "Purpose", "Number of examiners", "Duration"],
+    correct: 1,
+    expl: "The same tool can be formative or summative, depending on how the result is used."
   }
 ];
 
 const SUBMODULES = [
-  'U3.5 Three Arguments for Inclusion',
-  'U3.5 UDL: Representation',
-  'U3.5 OPD Teaching Strategy',
-  'U3.5 Five Learning Environments: NOT',
-  'U4.1 Miller\'s Pyramid: Bottom to Top',
-  'U4.1 Assessment AS Learning',
-  'U4.1 Stake\'s Soup Analogy',
-  'U4.2 Measurement &sub; Assessment &sub; Evaluation',
-  'U4.2 CBCS Course Categories: NOT',
-  'U4.2 Content Validity vs Impact Validity'
+  "U4.5 Definition of Clinical Competence",
+  "U4.5 Competence in Practice",
+  "U4.5 Choosing an Assessment Tool",
+  "U4.5 CanMEDS Framework",
+  "U4.5 Fair Clinical Examinations",
+  "U4.6 Observer Errors",
+  "U4.6 Reliability of Observation",
+  "U4.6 Pendleton&rsquo;s Rules",
+  "U4.6 Types of Observation",
+  "U4.6 Quality of Feedback",
+  "U4.7 OSCE Stations",
+  "U4.7 Standardised Patients",
+  "U4.7 Structured Oral Examination",
+  "U4.7 Comparing Exam Formats",
+  "U4.7 Scoring Tools",
+  "U4.8 Identifying Assessment Types",
+  "U4.8 Summative Assessment",
+  "U4.8 Low-Stakes Quizzes",
+  "U4.8 Phases of Assessment",
+  "U4.8 Formative and Summative Use"
 ];
 
 let currentIdx = 0;
@@ -808,20 +900,17 @@ function showResults() {
   document.getElementById('scorePercent').textContent = `${pct}%`;
 
   // Unit breakdown
-  let u1 = 0, u8 = 0, u9 = 0;
-  for (let i = 0; i < QUESTIONS.length; i++) {
-    if (answered[i] === QUESTIONS[i].correct) {
-      if (QUESTIONS[i].unit === 'U3.5') u1++;
-      else if (QUESTIONS[i].unit === 'U4.1') u8++;
-      else u9++;
-    }
-  }
-  document.getElementById('u1Score').textContent = `${u1}/4`;
-  document.getElementById('u1Pct').textContent = `${Math.round(u1 / 4 * 100)}%`;
-  document.getElementById('u8Score').textContent = `${u8}/3`;
-  document.getElementById('u8Pct').textContent = `${Math.round(u8 / 3 * 100)}%`;
-  document.getElementById('u9Score').textContent = `${u9}/3`;
-  document.getElementById('u9Pct').textContent = `${Math.round(u9 / 3 * 100)}%`;
+  ['U4.5', 'U4.6', 'U4.7', 'U4.8'].forEach((unit, k) => {
+    let right = 0, total = 0;
+    QUESTIONS.forEach((q, i) => {
+      if (q.unit !== unit) return;
+      total++;
+      if (answered[i] === q.correct) right++;
+    });
+    document.getElementById(`unitScore${k}`).textContent = `${right}/${total}`;
+    document.getElementById(`unitPct${k}`).textContent = `${Math.round(right / total * 100)}%`;
+  });
+
 
   // Submodule breakdown
   const subScores = {};
