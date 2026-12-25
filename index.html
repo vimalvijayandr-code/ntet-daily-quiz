@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#FDFBF7">
-<title>NTET Daily Quiz · Day 19 · Unit 6.1 + 6.2 + 6.3</title>
+<title>NTET Daily Quiz · Day 20 · Unit 6.4 + 6.5 + 6.6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -514,38 +514,38 @@
   <!-- Header -->
   <header>
     <div class="brand">NTET Online</div>
-    <h1>Day 19 Daily Quiz</h1>
-    <p class="subtitle">Unit 6 Educational Psychology &nbsp;·&nbsp; 6.1 to 6.3</p>
+    <h1>Day 20 Daily Quiz</h1>
+    <p class="subtitle">Unit 6 Educational Psychology &nbsp;·&nbsp; 6.4 to 6.6</p>
   </header>
 
   <!-- Welcome -->
   <div id="welcome" class="welcome">
     <p class="welcome-intro">
-      Today's revision &mdash; 10 MCQs on Units 6.1, 6.2 and 6.3.
+      Today's revision &mdash; 15 MCQs on Units 6.4, 6.5 and 6.6.
     </p>
     <div class="scope-grid">
       <div class="scope-card">
-        <h3>Unit 6.1 · 3 Qs</h3>
+        <h3>Unit 6.4 · 5 Qs</h3>
         <ul>
-          <li>Meaning and definitions</li>
-          <li>Scope</li>
-          <li>Education and Psychology</li>
+          <li>Schema and adaptation</li>
+          <li>Four stages</li>
+          <li>Features of each stage</li>
         </ul>
       </div>
       <div class="scope-card">
-        <h3>Unit 6.2 · 3 Qs</h3>
+        <h3>Unit 6.5 · 5 Qs</h3>
         <ul>
-          <li>Learning theories</li>
-          <li>Motivation</li>
-          <li>Hierarchy of needs</li>
+          <li>Zone of proximal development</li>
+          <li>Scaffolding and speech</li>
+          <li>Representation and curriculum</li>
         </ul>
       </div>
       <div class="scope-card" style="grid-column: 1 / -1;">
-        <h3>Unit 6.3 · 4 Qs</h3>
+        <h3>Unit 6.6 · 5 Qs</h3>
         <ul>
-          <li>Lobes and functional areas</li>
-          <li>Limbic system</li>
-          <li>Neuroplasticity</li>
+          <li>Ecological systems</li>
+          <li>Self-development</li>
+          <li>Moral development</li>
         </ul>
       </div>
     </div>
@@ -560,7 +560,7 @@
   <div id="quizShell" class="quiz-shell">
     <div class="progress-bar">
       <div class="progress-meta">
-        <span id="qCounter">Question 1 of 10</span>
+        <span id="qCounter">Question 1 of 15</span>
         <span id="qScore">0 correct</span>
       </div>
       <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
@@ -581,23 +581,23 @@
   <div id="resultsShell" class="results-shell">
     <h2 class="results-heading">Quiz Complete</h2>
     <div class="score-hero" id="scoreHero">0</div>
-    <div class="score-of">out of 10</div>
+    <div class="score-of">out of 15</div>
     <div class="score-percent" id="scorePercent">0%</div>
 
     <div class="breakdown-grid">
       <div class="breakdown-card">
-        <div class="label">Unit 6.1</div>
-        <div class="score" id="unitScore0">0/3</div>
+        <div class="label">Unit 6.4</div>
+        <div class="score" id="unitScore0">0/5</div>
         <div class="pct" id="unitPct0">0%</div>
       </div>
       <div class="breakdown-card">
-        <div class="label">Unit 6.2</div>
-        <div class="score" id="unitScore1">0/3</div>
+        <div class="label">Unit 6.5</div>
+        <div class="score" id="unitScore1">0/5</div>
         <div class="pct" id="unitPct1">0%</div>
       </div>
       <div class="breakdown-card" style="grid-column: 1 / -1;">
-        <div class="label">Unit 6.3</div>
-        <div class="score" id="unitScore2">0/4</div>
+        <div class="label">Unit 6.6</div>
+        <div class="score" id="unitScore2">0/5</div>
         <div class="pct" id="unitPct2">0%</div>
       </div>
     </div>
@@ -608,7 +608,7 @@
     </div>
 
     <div class="revision-tip">
-      <strong>REVISION TIP ·</strong> Link each brain region to one function, and each classroom technique to its learning theory. Open the review below for every answer and explanation.
+      <strong>REVISION TIP ·</strong> Link each stage to one key feature, and each ecological system to one everyday example. Open the review below for every answer and explanation.
     </div>
 
     <div class="btn-pair">
@@ -619,7 +619,7 @@
 
   <!-- Review screen -->
   <div id="reviewShell" class="review-shell">
-    <h2 class="review-heading">Review all 10 answers</h2>
+    <h2 class="review-heading">Review all 15 answers</h2>
     <div id="reviewList"></div>
     <div class="btn-pair" style="margin-top: 20px;">
       <button class="nav-btn active secondary" onclick="showResults()">Back to score</button>
@@ -630,91 +630,131 @@
 </div>
 
 <script>
-// ─── Quiz data: 10 MCQs ───
+// ─── Quiz data: 15 MCQs ───
 const QUESTIONS = [
   {
-    id: 1, unit: "U6.1", sub: "U6.1 Scope of the Discipline",
-    stem: "An institution studies how classroom climate, discipline and group dynamics affect learning. Which area of the scope of Educational Psychology is this?",
-    options: ["The learner", "The learning process", "The learning situation", "The teacher"],
-    correct: 2,
-    expl: "Climate, discipline and group dynamics belong to the setting in which learning occurs."
-  },
-  {
-    id: 2, unit: "U6.1", sub: "U6.1 Definitions",
-    stem: "Who defined Educational Psychology as the systematic study of the educational growth and development of a child?",
-    options: ["J. M. Stephens", "E. A. Peel", "W. B. Kolesnik", "Crow and Crow"],
-    correct: 0,
-    expl: "Growth and development of the child is the focus of Stephens&rsquo; definition."
-  },
-  {
-    id: 3, unit: "U6.1", sub: "U6.1 Education and Psychology",
-    stem: "In the relationship between Education and Psychology, Education mainly contributes:",
-    options: ["Laboratory methods for studying behaviour", "Theories of emotion and cognition", "The practical setting in which psychological insights are applied", "Statistical norms of intelligence"],
-    correct: 2,
-    expl: "Psychology supplies insights into behaviour. Education supplies the classrooms, curricula and assessment where they are used."
-  },
-  {
-    id: 4, unit: "U6.2", sub: "U6.2 Motivation",
-    stem: "A student studies regularly only to avoid losing a scholarship. This is:",
-    options: ["Intrinsic motivation", "Self-actualisation", "Mastery orientation", "Extrinsic motivation"],
-    correct: 3,
-    expl: "The drive is an external consequence, not interest in the subject."
-  },
-  {
-    id: 5, unit: "U6.2", sub: "U6.2 Learning Theories",
-    stem: "Advance organisers, concept maps and worked examples are drawn mainly from which family of learning theories?",
-    options: ["Behaviourist", "Cognitive", "Humanistic", "Psychoanalytic"],
+    id: 1, unit: "U6.4", sub: "U6.4 Adaptation",
+    stem: "A student revises an existing schema because new information does not fit it. This is:",
+    options: ["Assimilation", "Accommodation", "Centration", "Habituation"],
     correct: 1,
-    expl: "They support the organisation and processing of information."
+    expl: "Assimilation fits new information into an existing schema. Accommodation changes the schema."
   },
   {
-    id: 6, unit: "U6.2", sub: "U6.2 Hierarchy of Needs",
-    stem: "A teacher acknowledges a student&rsquo;s achievement so that the student feels competent and respected. Which level of Maslow&rsquo;s hierarchy does this address?",
-    options: ["Esteem", "Safety", "Love and belonging", "Self-actualisation"],
-    correct: 0,
-    expl: "Achievement, competence and recognition are esteem needs."
-  },
-  {
-    id: 7, unit: "U6.3", sub: "U6.3 Language Areas",
-    stem: "A patient speaks fluently, but the speech is meaningless and comprehension is poor. The likely site of damage is:",
-    options: ["Wernicke&rsquo;s area", "Broca&rsquo;s area", "Exner&rsquo;s area", "Primary visual cortex"],
-    correct: 0,
-    expl: "Fluent speech with poor comprehension is receptive aphasia."
-  },
-  {
-    id: 8, unit: "U6.3", sub: "U6.3 Emotion and the Brain",
-    stem: "A learner becomes fearful whenever a strict examiner enters. Which structure is most directly involved in this emotional response?",
-    options: ["Cerebellum", "Corpus callosum", "Occipital lobe", "Amygdala"],
-    correct: 3,
-    expl: "The amygdala processes emotions such as fear."
-  },
-  {
-    id: 9, unit: "U6.3", sub: "U6.3 Lobes of the Cerebrum",
-    stem: "Teaching with charts, diagrams and videos primarily engages which lobe?",
-    options: ["Frontal", "Occipital", "Parietal", "Temporal"],
-    correct: 1,
-    expl: "The occipital lobe processes visual information."
-  },
-  {
-    id: 10, unit: "U6.3", sub: "U6.3 Neuroplasticity",
-    stem: "With repeated practice, a learner recalls a procedure more easily because the neural pathways involved are reinforced. This process is:",
-    options: ["Synaptic pruning", "Habituation", "Synaptic strengthening", "Lateralisation"],
+    id: 2, unit: "U6.4", sub: "U6.4 Sensorimotor Stage",
+    stem: "An infant searches for a toy that has been hidden under a blanket. This shows the development of:",
+    options: ["Conservation", "Seriation", "Object permanence", "Reversibility"],
     correct: 2,
-    expl: "Connections that are used repeatedly become stronger, which is a basis of neuroplasticity."
+    expl: "The infant understands that an object continues to exist when it is out of sight."
+  },
+  {
+    id: 3, unit: "U6.4", sub: "U6.4 Preoperational Stage",
+    stem: "Which of the following is NOT characteristic of preoperational thinking?",
+    options: ["Egocentrism", "Animism", "Centration", "Reversibility"],
+    correct: 3,
+    expl: "Reversibility emerges in the concrete operational stage."
+  },
+  {
+    id: 4, unit: "U6.4", sub: "U6.4 Order of Stages",
+    stem: "Which stage of cognitive development immediately follows the preoperational stage?",
+    options: ["Concrete operational", "Formal operational", "Sensorimotor", "Post-formal"],
+    correct: 0,
+    expl: "Logical thinking about concrete objects and events develops next."
+  },
+  {
+    id: 5, unit: "U6.4", sub: "U6.4 Formal Operational Stage",
+    stem: "A resident lists several possible causes of a symptom and systematically tests each one. This hypothetico-deductive reasoning is characteristic of which stage?",
+    options: ["Formal operational", "Concrete operational", "Preoperational", "Sensorimotor"],
+    correct: 0,
+    expl: "Reasoning from hypotheses and abstract possibilities marks the formal operational stage."
+  },
+  {
+    id: 6, unit: "U6.5", sub: "U6.5 Zone of Proximal Development",
+    stem: "A trainee can suture with a senior&rsquo;s prompts but not yet alone. The task lies within the trainee&rsquo;s:",
+    options: ["Actual developmental level", "Sensorimotor stage", "Zone of proximal development", "Exosystem"],
+    correct: 2,
+    expl: "It is the gap between independent performance and guided performance."
+  },
+  {
+    id: 7, unit: "U6.5", sub: "U6.5 Scaffolding",
+    stem: "A supervisor gradually withdraws prompts as a trainee gains competence. This withdrawal of support is called:",
+    options: ["Fading", "Modelling", "Shaping", "Extinction"],
+    correct: 0,
+    expl: "Scaffolding is temporary. Support fades as the learner becomes independent."
+  },
+  {
+    id: 8, unit: "U6.5", sub: "U6.5 Language and Thought",
+    stem: "A child talks aloud to herself while solving a puzzle, using the words to guide her own actions. This is:",
+    options: ["Social speech", "Private speech", "Inner speech", "Telegraphic speech"],
+    correct: 1,
+    expl: "Private speech is audible and self-directed. It later becomes silent inner speech."
+  },
+  {
+    id: 9, unit: "U6.5", sub: "U6.5 Modes of Representation",
+    stem: "The correct order of Bruner&rsquo;s modes of representation is:",
+    options: ["Iconic &rarr; Enactive &rarr; Symbolic", "Symbolic &rarr; Iconic &rarr; Enactive", "Enactive &rarr; Symbolic &rarr; Iconic", "Enactive &rarr; Iconic &rarr; Symbolic"],
+    correct: 3,
+    expl: "Representation moves from action to image to symbol."
+  },
+  {
+    id: 10, unit: "U6.5", sub: "U6.5 Curriculum",
+    stem: "A topic is revisited each year at increasing depth and complexity. This is a:",
+    options: ["Core curriculum", "Hidden curriculum", "Spiral curriculum", "Integrated curriculum"],
+    correct: 2,
+    expl: "Each return to the topic builds on earlier learning."
+  },
+  {
+    id: 11, unit: "U6.6", sub: "U6.6 Exosystem",
+    stem: "A mother&rsquo;s new night-shift schedule reduces her time with her child. For the child, the mother&rsquo;s workplace belongs to the:",
+    options: ["Exosystem", "Microsystem", "Mesosystem", "Chronosystem"],
+    correct: 0,
+    expl: "The child is affected by this setting without taking part in it."
+  },
+  {
+    id: 12, unit: "U6.6", sub: "U6.6 Mesosystem",
+    stem: "Regular communication between a child&rsquo;s parents and teachers is an example of the:",
+    options: ["Macrosystem", "Exosystem", "Mesosystem", "Chronosystem"],
+    correct: 2,
+    expl: "The mesosystem consists of links between microsystems, such as home and school."
+  },
+  {
+    id: 13, unit: "U6.6", sub: "U6.6 Microsystem",
+    stem: "Which of the following is NOT part of a child&rsquo;s microsystem?",
+    options: ["Family", "Classroom", "Peer group", "Cultural values"],
+    correct: 3,
+    expl: "Cultural values belong to the macrosystem."
+  },
+  {
+    id: 14, unit: "U6.6", sub: "U6.6 Self-Development",
+    stem: "A learner&rsquo;s overall evaluation of personal worth is called:",
+    options: ["Self-concept", "Self-esteem", "Self-awareness", "Self-regulation"],
+    correct: 1,
+    expl: "Self-concept describes the self. Self-esteem evaluates it."
+  },
+  {
+    id: 15, unit: "U6.6", sub: "U6.6 Moral Development",
+    stem: "A resident follows hospital rules because they maintain order in the institution. In Kohlberg&rsquo;s theory, this reasoning is:",
+    options: ["Preconventional", "Conventional", "Postconventional", "Premoral"],
+    correct: 1,
+    expl: "Maintaining law and social order belongs to the conventional level."
   }
 ];
 
 const SUBMODULES = [
-  "U6.1 Scope of the Discipline",
-  "U6.1 Definitions",
-  "U6.1 Education and Psychology",
-  "U6.2 Motivation",
-  "U6.2 Learning Theories",
-  "U6.2 Hierarchy of Needs",
-  "U6.3 Language Areas",
-  "U6.3 Emotion and the Brain",
-  "U6.3 Lobes of the Cerebrum",
-  "U6.3 Neuroplasticity"
+  "U6.4 Adaptation",
+  "U6.4 Sensorimotor Stage",
+  "U6.4 Preoperational Stage",
+  "U6.4 Order of Stages",
+  "U6.4 Formal Operational Stage",
+  "U6.5 Zone of Proximal Development",
+  "U6.5 Scaffolding",
+  "U6.5 Language and Thought",
+  "U6.5 Modes of Representation",
+  "U6.5 Curriculum",
+  "U6.6 Exosystem",
+  "U6.6 Mesosystem",
+  "U6.6 Microsystem",
+  "U6.6 Self-Development",
+  "U6.6 Moral Development"
 ];
 
 let currentIdx = 0;
@@ -807,7 +847,7 @@ function showResults() {
   document.getElementById('scorePercent').textContent = `${pct}%`;
 
   // Unit breakdown
-  ['U6.1', 'U6.2', 'U6.3'].forEach((unit, k) => {
+  ['U6.4', 'U6.5', 'U6.6'].forEach((unit, k) => {
     let right = 0, total = 0;
     QUESTIONS.forEach((q, i) => {
       if (q.unit !== unit) return;
