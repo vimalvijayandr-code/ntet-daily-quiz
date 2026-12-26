@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#FDFBF7">
-<title>NTET Daily Quiz · Day 20 · Unit 6.4 + 6.5 + 6.6</title>
+<title>NTET Grand Quiz · 100 MCQs · All 8 Units</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -494,6 +494,13 @@
     font-style: italic;
     line-height: 1.55;
   }
+  .scope-grid.grand .scope-card { font-size: 13.5px; color: var(--plum-soft); line-height: 1.4; }
+  .stem p, .review-stem p { margin-bottom: 10px; }
+  .ql { list-style: none; margin: 10px 0 0; }
+  .ql li { padding: 6px 0; border-top: 1px solid rgba(42, 27, 58, 0.08); }
+  .qt { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.86em; table-layout: fixed; background: #fff; }
+  .qt th, .qt td { border: 1px solid rgba(42, 27, 58, 0.15); padding: 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; line-height: 1.35; }
+  .qt th { background: var(--coral-tint); font-weight: 600; }
   /* ─── Responsive ─── */
   @media (min-width: 640px) {
     h1 { font-size: 34px; }
@@ -501,7 +508,7 @@
     .container { padding: 24px 20px 56px; }
   }
   @media (max-width: 420px) {
-    .scope-grid { grid-template-columns: 1fr; }
+    .scope-grid { grid-template-columns: 1fr 1fr; }
     h1 { font-size: 24px; }
     .score-hero { font-size: 68px; }
     .breakdown-grid { grid-template-columns: 1fr 1fr; }
@@ -514,41 +521,26 @@
   <!-- Header -->
   <header>
     <div class="brand">NTET Online</div>
-    <h1>Day 20 Daily Quiz</h1>
-    <p class="subtitle">Unit 6 Educational Psychology &nbsp;·&nbsp; 6.4 to 6.6</p>
+    <h1>Grand Quiz</h1>
+    <p class="subtitle">100 MCQs &nbsp;·&nbsp; All 8 Units</p>
   </header>
 
   <!-- Welcome -->
   <div id="welcome" class="welcome">
     <p class="welcome-intro">
-      Today's revision &mdash; 15 MCQs on Units 6.4, 6.5 and 6.6.
+      Final revision &mdash; 100 MCQs covering all eight units, including 50 previous-year questions.
     </p>
-    <div class="scope-grid">
-      <div class="scope-card">
-        <h3>Unit 6.4 · 5 Qs</h3>
-        <ul>
-          <li>Schema and adaptation</li>
-          <li>Four stages</li>
-          <li>Features of each stage</li>
-        </ul>
-      </div>
-      <div class="scope-card">
-        <h3>Unit 6.5 · 5 Qs</h3>
-        <ul>
-          <li>Zone of proximal development</li>
-          <li>Scaffolding and speech</li>
-          <li>Representation and curriculum</li>
-        </ul>
-      </div>
-      <div class="scope-card" style="grid-column: 1 / -1;">
-        <h3>Unit 6.6 · 5 Qs</h3>
-        <ul>
-          <li>Ecological systems</li>
-          <li>Self-development</li>
-          <li>Moral development</li>
-        </ul>
-      </div>
+    <div class="scope-grid grand">
+      <div class="scope-card"><h3>Unit 1 · 13 Qs</h3>Teaching &amp; Training</div>
+      <div class="scope-card"><h3>Unit 2 · 12 Qs</h3>Communication</div>
+      <div class="scope-card"><h3>Unit 3 · 12 Qs</h3>Classroom Management</div>
+      <div class="scope-card"><h3>Unit 4 · 13 Qs</h3>Assessment Methods</div>
+      <div class="scope-card"><h3>Unit 5 · 12 Qs</h3>Educational Technologies</div>
+      <div class="scope-card"><h3>Unit 6 · 13 Qs</h3>Educational Psychology</div>
+      <div class="scope-card"><h3>Unit 7 · 12 Qs</h3>Andragogy in Education</div>
+      <div class="scope-card"><h3>Unit 8 · 13 Qs</h3>Learning &amp; Pedagogy</div>
     </div>
+    <button id="resumeBtn" class="start-btn" style="display:none;margin-bottom:12px" onclick="resumeQuiz()">Resume</button>
     <button class="start-btn" onclick="startQuiz()">Begin Quiz</button>
     <p class="credits">
       Dr. Vimal Vijayan · NTET Online Classes<br>
@@ -560,7 +552,7 @@
   <div id="quizShell" class="quiz-shell">
     <div class="progress-bar">
       <div class="progress-meta">
-        <span id="qCounter">Question 1 of 15</span>
+        <span id="qCounter">Question 1 of 100</span>
         <span id="qScore">0 correct</span>
       </div>
       <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
@@ -581,35 +573,22 @@
   <div id="resultsShell" class="results-shell">
     <h2 class="results-heading">Quiz Complete</h2>
     <div class="score-hero" id="scoreHero">0</div>
-    <div class="score-of">out of 15</div>
+    <div class="score-of">out of 100</div>
     <div class="score-percent" id="scorePercent">0%</div>
 
     <div class="breakdown-grid">
-      <div class="breakdown-card">
-        <div class="label">Unit 6.4</div>
-        <div class="score" id="unitScore0">0/5</div>
-        <div class="pct" id="unitPct0">0%</div>
-      </div>
-      <div class="breakdown-card">
-        <div class="label">Unit 6.5</div>
-        <div class="score" id="unitScore1">0/5</div>
-        <div class="pct" id="unitPct1">0%</div>
-      </div>
-      <div class="breakdown-card" style="grid-column: 1 / -1;">
-        <div class="label">Unit 6.6</div>
-        <div class="score" id="unitScore2">0/5</div>
-        <div class="pct" id="unitPct2">0%</div>
-      </div>
-    </div>
-
-    <div class="submodule-list">
-      <div class="submodule-heading">By submodule</div>
-      <div id="submoduleRows"></div>
+      <div class="breakdown-card"><div class="label">Unit 1</div><div class="score" id="unitScore0">0/13</div><div class="pct" id="unitPct0">0%</div></div>
+      <div class="breakdown-card"><div class="label">Unit 2</div><div class="score" id="unitScore1">0/12</div><div class="pct" id="unitPct1">0%</div></div>
+      <div class="breakdown-card"><div class="label">Unit 3</div><div class="score" id="unitScore2">0/12</div><div class="pct" id="unitPct2">0%</div></div>
+      <div class="breakdown-card"><div class="label">Unit 4</div><div class="score" id="unitScore3">0/13</div><div class="pct" id="unitPct3">0%</div></div>
+      <div class="breakdown-card"><div class="label">Unit 5</div><div class="score" id="unitScore4">0/12</div><div class="pct" id="unitPct4">0%</div></div>
+      <div class="breakdown-card"><div class="label">Unit 6</div><div class="score" id="unitScore5">0/13</div><div class="pct" id="unitPct5">0%</div></div>
+      <div class="breakdown-card"><div class="label">Unit 7</div><div class="score" id="unitScore6">0/12</div><div class="pct" id="unitPct6">0%</div></div>
+      <div class="breakdown-card"><div class="label">Unit 8</div><div class="score" id="unitScore7">0/13</div><div class="pct" id="unitPct7">0%</div></div>
     </div>
 
     <div class="revision-tip">
-      <strong>REVISION TIP ·</strong> Link each stage to one key feature, and each ecological system to one everyday example. Open the review below for every answer and explanation.
-    </div>
+      <strong>REVISION TIP ·</strong> Revise the units with your lowest scores first. The review below shows every answer, its explanation and the year of each previous-year question.</div>
 
     <div class="btn-pair">
       <button class="nav-btn active secondary" onclick="showReview()">Review answers</button>
@@ -619,7 +598,7 @@
 
   <!-- Review screen -->
   <div id="reviewShell" class="review-shell">
-    <h2 class="review-heading">Review all 15 answers</h2>
+    <h2 class="review-heading">Review all 100 answers</h2>
     <div id="reviewList"></div>
     <div class="btn-pair" style="margin-top: 20px;">
       <button class="nav-btn active secondary" onclick="showResults()">Back to score</button>
@@ -630,136 +609,140 @@
 </div>
 
 <script>
-// ─── Quiz data: 15 MCQs ───
+// ─── Quiz data: 100 MCQs ───
 const QUESTIONS = [
-  {
-    id: 1, unit: "U6.4", sub: "U6.4 Adaptation",
-    stem: "A student revises an existing schema because new information does not fit it. This is:",
-    options: ["Assimilation", "Accommodation", "Centration", "Habituation"],
-    correct: 1,
-    expl: "Assimilation fits new information into an existing schema. Accommodation changes the schema."
-  },
-  {
-    id: 2, unit: "U6.4", sub: "U6.4 Sensorimotor Stage",
-    stem: "An infant searches for a toy that has been hidden under a blanket. This shows the development of:",
-    options: ["Conservation", "Seriation", "Object permanence", "Reversibility"],
-    correct: 2,
-    expl: "The infant understands that an object continues to exist when it is out of sight."
-  },
-  {
-    id: 3, unit: "U6.4", sub: "U6.4 Preoperational Stage",
-    stem: "Which of the following is NOT characteristic of preoperational thinking?",
-    options: ["Egocentrism", "Animism", "Centration", "Reversibility"],
-    correct: 3,
-    expl: "Reversibility emerges in the concrete operational stage."
-  },
-  {
-    id: 4, unit: "U6.4", sub: "U6.4 Order of Stages",
-    stem: "Which stage of cognitive development immediately follows the preoperational stage?",
-    options: ["Concrete operational", "Formal operational", "Sensorimotor", "Post-formal"],
-    correct: 0,
-    expl: "Logical thinking about concrete objects and events develops next."
-  },
-  {
-    id: 5, unit: "U6.4", sub: "U6.4 Formal Operational Stage",
-    stem: "A resident lists several possible causes of a symptom and systematically tests each one. This hypothetico-deductive reasoning is characteristic of which stage?",
-    options: ["Formal operational", "Concrete operational", "Preoperational", "Sensorimotor"],
-    correct: 0,
-    expl: "Reasoning from hypotheses and abstract possibilities marks the formal operational stage."
-  },
-  {
-    id: 6, unit: "U6.5", sub: "U6.5 Zone of Proximal Development",
-    stem: "A trainee can suture with a senior&rsquo;s prompts but not yet alone. The task lies within the trainee&rsquo;s:",
-    options: ["Actual developmental level", "Sensorimotor stage", "Zone of proximal development", "Exosystem"],
-    correct: 2,
-    expl: "It is the gap between independent performance and guided performance."
-  },
-  {
-    id: 7, unit: "U6.5", sub: "U6.5 Scaffolding",
-    stem: "A supervisor gradually withdraws prompts as a trainee gains competence. This withdrawal of support is called:",
-    options: ["Fading", "Modelling", "Shaping", "Extinction"],
-    correct: 0,
-    expl: "Scaffolding is temporary. Support fades as the learner becomes independent."
-  },
-  {
-    id: 8, unit: "U6.5", sub: "U6.5 Language and Thought",
-    stem: "A child talks aloud to herself while solving a puzzle, using the words to guide her own actions. This is:",
-    options: ["Social speech", "Private speech", "Inner speech", "Telegraphic speech"],
-    correct: 1,
-    expl: "Private speech is audible and self-directed. It later becomes silent inner speech."
-  },
-  {
-    id: 9, unit: "U6.5", sub: "U6.5 Modes of Representation",
-    stem: "The correct order of Bruner&rsquo;s modes of representation is:",
-    options: ["Iconic &rarr; Enactive &rarr; Symbolic", "Symbolic &rarr; Iconic &rarr; Enactive", "Enactive &rarr; Symbolic &rarr; Iconic", "Enactive &rarr; Iconic &rarr; Symbolic"],
-    correct: 3,
-    expl: "Representation moves from action to image to symbol."
-  },
-  {
-    id: 10, unit: "U6.5", sub: "U6.5 Curriculum",
-    stem: "A topic is revisited each year at increasing depth and complexity. This is a:",
-    options: ["Core curriculum", "Hidden curriculum", "Spiral curriculum", "Integrated curriculum"],
-    correct: 2,
-    expl: "Each return to the topic builds on earlier learning."
-  },
-  {
-    id: 11, unit: "U6.6", sub: "U6.6 Exosystem",
-    stem: "A mother&rsquo;s new night-shift schedule reduces her time with her child. For the child, the mother&rsquo;s workplace belongs to the:",
-    options: ["Exosystem", "Microsystem", "Mesosystem", "Chronosystem"],
-    correct: 0,
-    expl: "The child is affected by this setting without taking part in it."
-  },
-  {
-    id: 12, unit: "U6.6", sub: "U6.6 Mesosystem",
-    stem: "Regular communication between a child&rsquo;s parents and teachers is an example of the:",
-    options: ["Macrosystem", "Exosystem", "Mesosystem", "Chronosystem"],
-    correct: 2,
-    expl: "The mesosystem consists of links between microsystems, such as home and school."
-  },
-  {
-    id: 13, unit: "U6.6", sub: "U6.6 Microsystem",
-    stem: "Which of the following is NOT part of a child&rsquo;s microsystem?",
-    options: ["Family", "Classroom", "Peer group", "Cultural values"],
-    correct: 3,
-    expl: "Cultural values belong to the macrosystem."
-  },
-  {
-    id: 14, unit: "U6.6", sub: "U6.6 Self-Development",
-    stem: "A learner&rsquo;s overall evaluation of personal worth is called:",
-    options: ["Self-concept", "Self-esteem", "Self-awareness", "Self-regulation"],
-    correct: 1,
-    expl: "Self-concept describes the self. Self-esteem evaluates it."
-  },
-  {
-    id: 15, unit: "U6.6", sub: "U6.6 Moral Development",
-    stem: "A resident follows hospital rules because they maintain order in the institution. In Kohlberg&rsquo;s theory, this reasoning is:",
-    options: ["Preconventional", "Conventional", "Postconventional", "Premoral"],
-    correct: 1,
-    expl: "Maintaining law and social order belongs to the conventional level."
-  }
+{"id":1,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"NTET 2024","stem":"Select the option which explains the factors contributing to effectiveness of teaching:<ul class=\"ql\"><li><b>A.</b> Teacher's knowledge of the subject/topic</li><li><b>B.</b> Communication skills of the teacher</li><li><b>C.</b> Teacher's competence in managing and monitoring the class</li><li><b>D.</b> Teacher's personal contact with the students or on Facebook and other social media</li></ul>","options":["A, B and C","A and B","B, C and D","C and D"],"correct":0,"expl":"Subject knowledge, communication and class management make teaching effective. Contact on social media does not."},
+{"id":2,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"","stem":"Match List I with List II:<table class=\"qt\"><tr><th>Teaching skill</th><th>Description</th></tr><tr><td><b>A.</b> Set induction</td><td><b>I.</b> Praise or approval that strengthens a correct response</td></tr><tr><td><b>B.</b> Stimulus variation</td><td><b>II.</b> Consolidates the main points at the end of the lesson</td></tr><tr><td><b>C.</b> Reinforcement</td><td><b>III.</b> Links the new topic to what learners already know</td></tr><tr><td><b>D.</b> Closure</td><td><b>IV.</b> Changes in voice, gesture and movement to hold attention</td></tr></table>","options":["A-IV, B-III, C-II, D-I","A-I, B-II, C-III, D-IV","A-II, B-I, C-IV, D-III","A-III, B-IV, C-I, D-II"],"correct":3,"expl":"Set induction opens the lesson, stimulus variation holds attention, reinforcement strengthens responses, and closure consolidates learning."},
+{"id":3,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"NTET 2025","stem":"Pre-active stage of teaching is related to:","options":["Action and reaction","Testing","Fixing up goals","Feedback"],"correct":2,"expl":"The pre-active stage is planning before class, which begins with fixing goals."},
+{"id":4,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"","stem":"A student presents a case using the SNAPPS framework. Arrange the following steps in the correct sequence:<ul class=\"ql\"><li><b>A.</b> Analyse the differential diagnosis</li><li><b>B.</b> Summarise the history and findings</li><li><b>C.</b> Plan management</li><li><b>D.</b> Narrow the differential diagnosis</li><li><b>E.</b> Probe the preceptor about uncertainties</li></ul>","options":["B, D, A, E, C","D, B, A, E, C","B, A, D, C, E","B, D, E, A, C"],"correct":0,"expl":"SNAPPS: Summarise, Narrow, Analyse, Probe, Plan, and finally Select an issue for self-study."},
+{"id":5,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"NTET 2025","stem":"Choose the correct sequence of the 5-E approach:<ul class=\"ql\"><li><b>A.</b> Explore</li><li><b>B.</b> Evaluate</li><li><b>C.</b> Explain</li><li><b>D.</b> Engage</li><li><b>E.</b> Elaborate</li></ul>","options":["B, C, A, D, E","E, D, C, A, B","A, C, D, B, E","D, A, C, E, B"],"correct":3,"expl":"Engage, Explore, Explain, Elaborate, Evaluate."},
+{"id":6,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"","stem":"<p><b>Assertion (A):</b> A teacher should find out what learners already know before introducing a new topic.</p><p><b>Reason (R):</b> New learning is built by linking new information to existing knowledge.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":0,"expl":"Prior knowledge is checked precisely because new learning is attached to it."},
+{"id":7,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"NTET 2025","stem":"Match List I with List II:<table class=\"qt\"><tr><th>Learning styles</th><th>Learning</th></tr><tr><td><b>A.</b> Visual learners</td><td><b>I.</b> Best understand new content through listening and speaking in situations such as lectures and group discussions.</td></tr><tr><td><b>B.</b> Auditory learners</td><td><b>II.</b> Best understand information through tactile representation of information.</td></tr><tr><td><b>C.</b> Reading/writing preference</td><td><b>III.</b> Prefer the use of images, maps and graphic organizers to access and understand new information.</td></tr><tr><td><b>D.</b> Kinesthetic learners</td><td><b>IV.</b> Learn best through words.</td></tr></table>","options":["A-II, B-IV, C-I, D-III","A-III, B-I, C-IV, D-II","A-I, B-III, C-II, D-IV","A-IV, B-I, C-II, D-III"],"correct":1,"expl":"Visual: images. Auditory: listening. Reading/writing: words. Kinesthetic: touch and doing."},
+{"id":8,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"","stem":"<p><b>Statement I:</b> In Problem-Based Learning, the problem is presented before the relevant theory is taught.</p><p><b>Statement II:</b> In Problem-Based Learning, the tutor's main role is to deliver the content through lectures.</p>Choose the most appropriate answer:","options":["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],"correct":2,"expl":"The problem triggers learning in PBL. The tutor facilitates and does not lecture."},
+{"id":9,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"NTET 2026","stem":"Arrange the stages of Peyton (1998), known as the 'four stage approach', in the correct sequence:<ul class=\"ql\"><li><b>A.</b> Repetition of the skill with full explanation, encouraging the learner to ask questions.</li><li><b>B.</b> Demonstration of the skill at normal speed with little or no explanation.</li><li><b>C.</b> Repetition until the demonstrator is satisfied that the learner fully understands the skill.</li><li><b>D.</b> Completion of the achievement of the skill under the supervision of demonstrator.</li></ul>","options":["B, A, C, D","D, A, C, B","A, B, C, D","B, C, A, D"],"correct":0,"expl":"Demonstration, deconstruction (with explanation), comprehension, performance."},
+{"id":10,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"","stem":"Which of the following are typical characteristics of adolescent learners?<ul class=\"ql\"><li><b>A.</b> Developing capacity for abstract thinking</li><li><b>B.</b> Strong influence of the peer group</li><li><b>C.</b> Search for personal identity</li><li><b>D.</b> Extensive professional experience</li><li><b>E.</b> Established responsibility for dependants</li></ul>","options":["A and D only","A, B and C only","B, D and E only","C and E only"],"correct":1,"expl":"Abstract thinking, peer influence and identity search mark adolescence. Professional experience and family responsibility mark adulthood."},
+{"id":11,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"NTET 2026","stem":"Which of the following points need to be considered by a teacher when teaching in a patient-centred environment?<ul class=\"ql\"><li><b>A.</b> Introduction of students to the clinical environment</li><li><b>B.</b> Skills acquisition, practices, feedback and assessment</li><li><b>C.</b> Observation and practices of professional behaviour</li><li><b>D.</b> Herbart's stages for lesson planning</li><li><b>E.</b> Safety of patient, student and teacher</li></ul>","options":["D only","A, B, C and E only","A, B and C only","C and E only"],"correct":1,"expl":"Orientation, skills, professional behaviour and safety all matter at the bedside. Herbart's stages belong to classroom lesson planning."},
+{"id":12,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"","stem":"A clinical teacher wants to demonstrate an examination finding on a ward patient to six students. What should be done FIRST?","options":["Ask each student to examine the patient in turn","Discuss the differential diagnosis aloud at the bedside","Begin the demonstration and explain it to the patient later","Brief the students and obtain the patient's consent"],"correct":3,"expl":"Preparation and consent come before any bedside teaching."},
+{"id":13,"unit":1,"sub":"Unit 1 · Teaching &amp; Training","src":"","stem":"Which of the following is NOT a feature of teaching at the reflective level?","options":["Learning is centred on a problem","Learners think independently and critically","Learners repeat facts until they are memorised","The teacher encourages open discussion"],"correct":2,"expl":"Repetition and memorisation belong to the memory level."},
+{"id":14,"unit":2,"sub":"Unit 2 · Communication","src":"NTET 2024","stem":"Match List I with List II:<table class=\"qt\"><tr><th>List I</th><th>List II</th></tr><tr><td><b>A.</b> Sender</td><td><b>I.</b> Audience</td></tr><tr><td><b>B.</b> Receiver</td><td><b>II.</b> Source</td></tr><tr><td><b>C.</b> Message</td><td><b>III.</b> Medium</td></tr><tr><td><b>D.</b> Channels</td><td><b>IV.</b> Contents</td></tr></table>","options":["A-II, B-I, C-IV, D-III","A-I, B-II, C-III, D-IV","A-IV, B-II, C-I, D-III","A-III, B-IV, C-II, D-I"],"correct":0,"expl":"The sender is the source, the receiver is the audience, the message is the contents, and the channel is the medium."},
+{"id":15,"unit":2,"sub":"Unit 2 · Communication","src":"","stem":"Match List I with List II:<table class=\"qt\"><tr><th>Type of non-verbal communication</th><th>What it covers</th></tr><tr><td><b>A.</b> Kinesics</td><td><b>I.</b> Use of physical distance and space</td></tr><tr><td><b>B.</b> Proxemics</td><td><b>II.</b> Tone, pitch and volume of the voice</td></tr><tr><td><b>C.</b> Haptics</td><td><b>III.</b> Gestures, posture and facial expression</td></tr><tr><td><b>D.</b> Paralanguage</td><td><b>IV.</b> Communication through touch</td></tr></table>","options":["A-III, B-I, C-IV, D-II","A-I, B-III, C-II, D-IV","A-IV, B-II, C-III, D-I","A-II, B-IV, C-I, D-III"],"correct":0,"expl":"Kinesics is body movement, proxemics is space, haptics is touch, and paralanguage is how words are spoken."},
+{"id":16,"unit":2,"sub":"Unit 2 · Communication","src":"NTET 2024","stem":"<p><b>Assertion (A):</b> Over-reliance on written communication can lead to too much of paper work in the organisation.</p><p><b>Reason (R):</b> Non-verbal communication can take place with our actions or with our body gestures.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":1,"expl":"Both are true, but body gestures do not explain why written communication creates paperwork."},
+{"id":17,"unit":2,"sub":"Unit 2 · Communication","src":"","stem":"Arrange the following events of the communication process in the correct sequence:<ul class=\"ql\"><li><b>A.</b> The receiver decodes the message</li><li><b>B.</b> The sender encodes the idea into words or symbols</li><li><b>C.</b> The receiver gives feedback</li><li><b>D.</b> The sender forms an idea</li><li><b>E.</b> The message travels through a channel</li></ul>","options":["B, D, E, A, C","D, E, B, A, C","D, B, A, E, C","D, B, E, A, C"],"correct":3,"expl":"Idea, encoding, transmission, decoding, feedback."},
+{"id":18,"unit":2,"sub":"Unit 2 · Communication","src":"NTET 2025","stem":"Identify the combination of correct features of written communication.<ul class=\"ql\"><li><b>A.</b> This mode of communication is generally formal.</li><li><b>B.</b> Written communication is faster than oral communication.</li><li><b>C.</b> Direct contact between sender and receiver is not needed here.</li><li><b>D.</b> Written information is mostly reliable and clear.</li></ul>","options":["A, C and D only","A, B and C only","B, C and D only","A, B and D only"],"correct":0,"expl":"Written communication is formal, needs no direct contact and is reliable. It is usually slower than oral communication."},
+{"id":19,"unit":2,"sub":"Unit 2 · Communication","src":"","stem":"<p><b>Assertion (A):</b> A doctor should begin a consultation with open-ended questions.</p><p><b>Reason (R):</b> Open-ended questions allow patients to describe their problems in their own words.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":0,"expl":"Open questions are preferred at the start because they let the patient tell the story."},
+{"id":20,"unit":2,"sub":"Unit 2 · Communication","src":"NTET 2025","stem":"Match List I with List II:<table class=\"qt\"><tr><th>Barriers of communication</th><th>Features</th></tr><tr><td><b>A.</b> Semantic barrier</td><td><b>I.</b> Lack of confidence between the sender and the receiver</td></tr><tr><td><b>B.</b> Presentation barrier</td><td><b>II.</b> Lack of availability of communication equipment</td></tr><tr><td><b>C.</b> Personal barrier</td><td><b>III.</b> Using highly technical words in the message</td></tr><tr><td><b>D.</b> Organizational barrier</td><td><b>IV.</b> Including too many facts and information in one paragraph</td></tr></table>","options":["A-I, B-II, C-III, D-IV","A-III, B-IV, C-I, D-II","A-IV, B-III, C-II, D-I","A-II, B-I, C-IV, D-III"],"correct":1,"expl":"Technical words are semantic, crowded text is presentation, lack of trust is personal, and missing equipment is organizational."},
+{"id":21,"unit":2,"sub":"Unit 2 · Communication","src":"","stem":"<p><b>Statement I:</b> In high-context cultures, much of the meaning is conveyed through the situation and non-verbal cues.</p><p><b>Statement II:</b> In low-context cultures, messages are expected to be direct and explicit.</p>Choose the most appropriate answer:","options":["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],"correct":0,"expl":"High-context cultures rely on context. Low-context cultures rely on the words themselves."},
+{"id":22,"unit":2,"sub":"Unit 2 · Communication","src":"NTET 2026","stem":"Which is NOT a function of communication?","options":["Command or instructive function","Influence or persuasive function","Integrative function","Designing function"],"correct":3,"expl":"Instructing, persuading and integrating are functions of communication. Designing is not."},
+{"id":23,"unit":2,"sub":"Unit 2 · Communication","src":"","stem":"Which of the following are semantic barriers to communication?<ul class=\"ql\"><li><b>A.</b> Unexplained technical jargon</li><li><b>B.</b> A word that has more than one meaning</li><li><b>C.</b> Inaccurate translation of a message</li><li><b>D.</b> A noisy ceiling fan</li><li><b>E.</b> Hearing loss in the listener</li></ul>","options":["A and D only","B, D and E only","A, B and C only","C and E only"],"correct":2,"expl":"Semantic barriers concern meaning. Noise is physical and hearing loss is physiological."},
+{"id":24,"unit":2,"sub":"Unit 2 · Communication","src":"NTET 2026","stem":"Arrange the different communication models as per their year of development.<ul class=\"ql\"><li><b>A.</b> Lasswell's Linear Model</li><li><b>B.</b> Shannon-Weaver Model</li><li><b>C.</b> Osgood-Schramm Model</li><li><b>D.</b> Westley-Maclean Model</li></ul>","options":["B, A, C, D","D, A, C, B","A, B, C, D","B, C, A, D"],"correct":2,"expl":"Lasswell (1948), Shannon-Weaver (1949), Osgood-Schramm (1954), Westley-Maclean (1957)."},
+{"id":25,"unit":2,"sub":"Unit 2 · Communication","src":"","stem":"After explaining a dosage schedule, a clinician asks the patient, \"Could you tell me how you will take this medicine at home?\" The MAIN purpose of this question is to:","options":["Check whether the explanation was understood","Test the patient's general intelligence","End the consultation quickly","Transfer responsibility for errors to the patient"],"correct":0,"expl":"This is the teach-back technique. It checks how clearly the clinician has explained."},
+{"id":26,"unit":3,"sub":"Unit 3 · Classroom Management","src":"NTET 2024","stem":"<p><b>Assertion (A):</b> There may be some students who always ask you to repeat what you said or go slower, as they come from a different language background.</p><p><b>Reason (R):</b> Such students typically enjoy harassing the teacher.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":2,"expl":"A different language background is a genuine reason for such requests. The reason given is false."},
+{"id":27,"unit":3,"sub":"Unit 3 · Classroom Management","src":"","stem":"Match List I with List II:<table class=\"qt\"><tr><th>Seating arrangement</th><th>Best suited for</th></tr><tr><td><b>A.</b> Rows</td><td><b>I.</b> Whole-class discussion with the teacher moving in the centre</td></tr><tr><td><b>B.</b> Clusters</td><td><b>II.</b> Lecture or written examination</td></tr><tr><td><b>C.</b> Circle</td><td><b>III.</b> Small-group case work</td></tr><tr><td><b>D.</b> U-shape</td><td><b>IV.</b> Reflective discussion with little hierarchy</td></tr></table>","options":["A-III, B-II, C-I, D-IV","A-IV, B-I, C-II, D-III","A-II, B-III, C-IV, D-I","A-I, B-IV, C-III, D-II"],"correct":2,"expl":"Rows suit one-way input, clusters suit group tasks, a circle reduces hierarchy, and a U-shape supports teacher-led discussion."},
+{"id":28,"unit":3,"sub":"Unit 3 · Classroom Management","src":"NTET 2024","stem":"Match List I with List II:<table class=\"qt\"><tr><th>List I</th><th>List II</th></tr><tr><td><b>A.</b> Inclusive classroom</td><td><b>I.</b> Students actively involved in teaching-learning</td></tr><tr><td><b>B.</b> Disciplined classroom</td><td><b>II.</b> Thinking/evaluating regular teaching-learning</td></tr><tr><td><b>C.</b> Technology integrated classroom</td><td><b>III.</b> Respect for every student</td></tr><tr><td><b>D.</b> Reflective practices</td><td><b>IV.</b> Using educational apps</td></tr></table>","options":["A-II, B-III, C-IV, D-I","A-III, B-I, C-IV, D-II","A-IV, B-III, C-II, D-I","A-I, B-II, C-III, D-IV"],"correct":1,"expl":"Inclusion means respect for all, discipline shows as active involvement, technology means apps, and reflection means evaluating practice."},
+{"id":29,"unit":3,"sub":"Unit 3 · Classroom Management","src":"","stem":"A student is repeatedly off-task. Arrange the following teacher responses from the LEAST to the MOST intrusive:<ul class=\"ql\"><li><b>A.</b> A private conversation after class</li><li><b>B.</b> Involving a senior faculty member</li><li><b>C.</b> Eye contact or moving closer to the student</li><li><b>D.</b> A clear, related consequence</li><li><b>E.</b> A quiet verbal reminder of the rule</li></ul>","options":["E, C, A, D, B","C, E, A, D, B","A, C, E, D, B","C, A, E, B, D"],"correct":1,"expl":"Begin with the lightest response and escalate only if it does not work."},
+{"id":30,"unit":3,"sub":"Unit 3 · Classroom Management","src":"NTET 2025","stem":"A teacher can promote self-regulation among their pupils by taking which of the following steps?","options":["Imposing strict rules and constant personal monitoring","Providing restricted opportunities to pupils regarding autonomy and decision-making","Offering rewards or prizes for even minimal classroom participation","Providing opportunities for pupils to practice self-reflection and goal setting"],"correct":3,"expl":"Self-regulation grows when learners set goals and reflect on their own progress."},
+{"id":31,"unit":3,"sub":"Unit 3 · Classroom Management","src":"","stem":"<p><b>Assertion (A):</b> Preventive classroom management is preferable to depending mainly on corrective measures.</p><p><b>Reason (R):</b> A well-managed classroom is always a silent classroom.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":2,"expl":"Prevention is preferable. A silent class may be disengaged, so the reason is false."},
+{"id":32,"unit":3,"sub":"Unit 3 · Classroom Management","src":"NTET 2025","stem":"Match List I with List II:<table class=\"qt\"><tr><th>Classroom management approach</th><th>Explanation</th></tr><tr><td><b>A.</b> Exploratory approach</td><td><b>I.</b> Provides an environment of autonomy and free expression by learners, wherein the teacher intervenes little and the learners express themselves.</td></tr><tr><td><b>B.</b> Permissive approach</td><td><b>II.</b> Teachers educate by planting questions like seeds that urge learners to examine their own ways of dealing with the material.</td></tr><tr><td><b>C.</b> Authoritative approach</td><td><b>III.</b> Consists of the teacher's role in encouraging learners to develop appropriate behaviours, preventing as well as resolving behaviour-related issues.</td></tr><tr><td><b>D.</b> Behaviorist approach</td><td><b>IV.</b> Provides firm, realistic boundaries in a compassionate way. The teacher focuses on maintaining high standards and projecting genuine warmth.</td></tr></table>","options":["A-II, B-I, C-IV, D-III","A-I, B-IV, C-III, D-II","A-I, B-II, C-IV, D-III","A-I, B-II, C-III, D-IV"],"correct":0,"expl":"Exploratory uses questions, permissive gives freedom, authoritative joins firmness with warmth, and behaviorist shapes behaviour."},
+{"id":33,"unit":3,"sub":"Unit 3 · Classroom Management","src":"","stem":"<p><b>Statement I:</b> Equity in the classroom means giving every student exactly the same support.</p><p><b>Statement II:</b> Equity in the classroom means giving each student the support that he or she needs.</p>Choose the most appropriate answer:","options":["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],"correct":3,"expl":"Identical support is equality. Support according to need is equity."},
+{"id":34,"unit":3,"sub":"Unit 3 · Classroom Management","src":"NTET 2026","stem":"Arrange the basic stages of Maslow's Hierarchy of Needs Theory in an appropriate sequence:<ul class=\"ql\"><li><b>A.</b> Esteem needs</li><li><b>B.</b> Affiliation or acceptance needs</li><li><b>C.</b> Needs for self-actualization</li><li><b>D.</b> Physiological needs</li><li><b>E.</b> Security or safety needs</li></ul>","options":["D, A, C, B, E","B, D, E, A, C","D, E, B, A, C","E, C, D, B, A"],"correct":2,"expl":"Physiological, safety, affiliation, esteem, self-actualization."},
+{"id":35,"unit":3,"sub":"Unit 3 · Classroom Management","src":"","stem":"Several students in a class are learning in a language that is not their first language. Which teacher actions support them?<ul class=\"ql\"><li><b>A.</b> Speaking at a moderate pace and defining key terms</li><li><b>B.</b> Giving a short written summary of the main points</li><li><b>C.</b> Correcting their pronunciation in front of the class</li><li><b>D.</b> Allowing brief discussion with peers</li><li><b>E.</b> Avoiding asking them any questions</li></ul>","options":["A and C only","B, C and E only","A, D and E only","A, B and D only"],"correct":3,"expl":"Clear pace, written support and peer talk help. Public correction and exclusion reduce participation."},
+{"id":36,"unit":3,"sub":"Unit 3 · Classroom Management","src":"NTET 2026","stem":"Which of the following classroom practices help to establish a positive learning environment?<ul class=\"ql\"><li><b>A.</b> Providing feedback on student's work every seven weeks</li><li><b>B.</b> Having daily routines for students to follow</li><li><b>C.</b> Calling your favorite students by their names</li><li><b>D.</b> Providing a warm welcome for every student as they arrive in class</li><li><b>E.</b> Encouraging students to ask and answer questions</li></ul>","options":["A and E only","B, D and E only","B and C only","A, D and E only"],"correct":1,"expl":"Routines, a warm welcome and open questioning help. Feedback after seven weeks is late, and favouritism is harmful."},
+{"id":37,"unit":3,"sub":"Unit 3 · Classroom Management","src":"","stem":"Forty students must practise a procedure in a skills laboratory that has only four manikins. The BEST management plan is to:","options":["Rotate small groups through supervised stations with fixed times","Let all the students practise at the same time without a schedule","Demonstrate once and allow only volunteers to practise","Replace the practice with a lecture on the procedure"],"correct":0,"expl":"Small groups, supervision and timed rotation give every student safe hands-on practice."},
+{"id":38,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"NTET 2024","stem":"Arrange the following in proper sequence for test preparation:<ul class=\"ql\"><li><b>A.</b> Defining the purpose of the test</li><li><b>B.</b> Finalising the test</li><li><b>C.</b> Writing the learning outcomes</li><li><b>D.</b> Writing the test item</li><li><b>E.</b> Tryout the items</li></ul>","options":["A, B, C, D, E","A, C, D, B, E","A, C, D, E, B","E, D, C, B, A"],"correct":2,"expl":"Purpose, outcomes, items, tryout, final test."},
+{"id":39,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"","stem":"Match List I with List II:<table class=\"qt\"><tr><th>Rating error</th><th>Description</th></tr><tr><td><b>A.</b> Halo effect</td><td><b>I.</b> Average marks are given to almost everyone</td></tr><tr><td><b>B.</b> Central tendency error</td><td><b>II.</b> Marks are consistently higher than deserved</td></tr><tr><td><b>C.</b> Severity error</td><td><b>III.</b> One good impression raises all other ratings</td></tr><tr><td><b>D.</b> Leniency error</td><td><b>IV.</b> Marks are consistently lower than deserved</td></tr></table>","options":["A-I, B-III, C-II, D-IV","A-IV, B-II, C-III, D-I","A-II, B-IV, C-I, D-III","A-III, B-I, C-IV, D-II"],"correct":3,"expl":"Halo spreads one good impression, central tendency avoids extremes, severity is the harsh examiner, and leniency is the generous one."},
+{"id":40,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"NTET 2024","stem":"<p><b>Assertion (A):</b> Formative assessment accelerates the process of learning.</p><p><b>Reason (R):</b> Summative assessment is the final outcome of learning process.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":1,"expl":"Both are accepted as correct, but the reason describes summative assessment, so it does not explain the assertion."},
+{"id":41,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"","stem":"<p><b>Assertion (A):</b> A test can be reliable without being valid.</p><p><b>Reason (R):</b> Reliability refers to the consistency of scores, and consistent scores may still not measure the intended ability.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":0,"expl":"A test may give the same wrong measurement each time, so consistency does not guarantee validity."},
+{"id":42,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"NTET 2025","stem":"Which of the following is an important component for generating required number of question papers for On-Demand Examination System?","options":["Question bank","Study material","Books","Student enrolment"],"correct":0,"expl":"Many different papers can be generated only from a large question bank."},
+{"id":43,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"","stem":"<p><b>Statement I:</b> In criterion-referenced assessment, a candidate's result is judged against a predetermined standard.</p><p><b>Statement II:</b> In norm-referenced assessment, a candidate's result is judged in relation to the performance of the group.</p>Choose the most appropriate answer:","options":["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],"correct":0,"expl":"Criterion-referenced means against a standard. Norm-referenced means against other candidates."},
+{"id":44,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"NTET 2025","stem":"What is the correct order of the following steps to be followed in evaluation of students?<ul class=\"ql\"><li><b>A.</b> Identification of objectives</li><li><b>B.</b> Selection of evaluation tools</li><li><b>C.</b> Writing objectives in terms of behavioral change of learners</li><li><b>D.</b> Scoring and interpretation of result</li><li><b>E.</b> Administration of evaluation tool</li></ul>","options":["A, B, C, E, D","B, A, D, C, E","B, A, C, D, E","A, C, B, E, D"],"correct":3,"expl":"Identify objectives, state them behaviourally, select tools, administer, then score and interpret."},
+{"id":45,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"","stem":"Which of the following are limitations of computer-based testing?<ul class=\"ql\"><li><b>A.</b> Dependence on hardware and power supply</li><li><b>B.</b> Disadvantage to candidates with low computer literacy</li><li><b>C.</b> High initial cost of infrastructure</li><li><b>D.</b> Slow scoring of objective questions</li><li><b>E.</b> Cost of printing question booklets</li></ul>","options":["A, B and C only","A, D and E only","B, C and D only","C, D and E only"],"correct":0,"expl":"Technical dependence, the digital divide and set-up cost are limitations. Objective items are scored quickly and no booklets are printed."},
+{"id":46,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"NTET 2026","stem":"Match List I with List II:<table class=\"qt\"><tr><th>List I</th><th>List II</th></tr><tr><td><b>A.</b> Placement evaluation</td><td><b>I.</b> To certify the learner</td></tr><tr><td><b>B.</b> Diagnostic evaluation</td><td><b>II.</b> To know mastery in content</td></tr><tr><td><b>C.</b> Formative evaluation</td><td><b>III.</b> To identify learning difficulties</td></tr><tr><td><b>D.</b> Summative evaluation</td><td><b>IV.</b> To know entry behavior</td></tr></table>","options":["A-II, B-IV, C-I, D-III","A-III, B-IV, C-I, D-II","A-I, B-III, C-II, D-IV","A-IV, B-III, C-II, D-I"],"correct":3,"expl":"Placement checks entry behaviour, diagnostic finds difficulties, formative follows mastery, and summative certifies."},
+{"id":47,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"","stem":"Before writing a question paper, a teacher prepares a table showing how many questions will come from each topic and each cognitive level. This table is called a:","options":["Rubric","Test blueprint","Checklist","Portfolio"],"correct":1,"expl":"A blueprint, or table of specifications, ensures balanced coverage of content and levels."},
+{"id":48,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"NTET 2026","stem":"Match List I with List II:<table class=\"qt\"><tr><th>List I</th><th>List II</th></tr><tr><td><b>A.</b> Validity</td><td><b>I.</b> It is accepted as being credible to relevant stakeholders</td></tr><tr><td><b>B.</b> Educational effect</td><td><b>II.</b> A body of evidence that supports the use of assessment results for a particular purpose</td></tr><tr><td><b>C.</b> Acceptability</td><td><b>III.</b> The assessment provides feedback to support, enhance and drive future learning</td></tr><tr><td><b>D.</b> Catalytic effect</td><td><b>IV.</b> It motivates in a way that is academically beneficial</td></tr></table>","options":["A-II, B-IV, C-III, D-I","A-II, B-IV, C-I, D-III","A-IV, B-I, C-II, D-III","A-III, B-I, C-IV, D-II"],"correct":1,"expl":"Validity is evidence, educational effect is motivation to study, acceptability is credibility, and catalytic effect is feedback that drives learning."},
+{"id":49,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"","stem":"Arrange the following steps of organising an OSCE in the correct sequence:<ul class=\"ql\"><li><b>A.</b> Run the circuit</li><li><b>B.</b> Decide the competencies to be tested</li><li><b>C.</b> Analyse the results and give feedback</li><li><b>D.</b> Brief the examiners and simulated patients</li><li><b>E.</b> Prepare the stations and checklists</li></ul>","options":["E, B, D, A, C","B, D, A, E, C","B, E, A, D, C","B, E, D, A, C"],"correct":3,"expl":"Decide what to test, build the stations, brief those involved, run the circuit, then analyse."},
+{"id":50,"unit":4,"sub":"Unit 4 · Assessment Methods","src":"NTET 2026","stem":"A student performs well in theory but fails to demonstrate patient handling skills. Which assessment should be strengthened?","options":["Home assignment","Multiple choice questions","Objective Structured Clinical Examination","Online quiz"],"correct":2,"expl":"The gap is in clinical skill, and the OSCE tests skill directly."},
+{"id":51,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"NTET 2024","stem":"Which of the following is not a video conferencing tool?","options":["WebEx","Skype","Google Meet","Google Keep"],"correct":3,"expl":"Google Keep is a note-taking application. The other three were made for video calls."},
+{"id":52,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"","stem":"Match List I with List II:<table class=\"qt\"><tr><th>Component of a SWAYAM course</th><th>What it provides</th></tr><tr><td><b>A.</b> e-Tutorial</td><td><b>I.</b> Quizzes and assignments</td></tr><tr><td><b>B.</b> e-Content</td><td><b>II.</b> Video lectures and animations</td></tr><tr><td><b>C.</b> Assessment</td><td><b>III.</b> Clearing of doubts with the course team and peers</td></tr><tr><td><b>D.</b> Discussion forum</td><td><b>IV.</b> Downloadable reading material</td></tr></table>","options":["A-IV, B-II, C-III, D-I","A-II, B-IV, C-I, D-III","A-I, B-III, C-II, D-IV","A-III, B-I, C-IV, D-II"],"correct":1,"expl":"SWAYAM's four-quadrant approach combines video, reading material, assessment and discussion."},
+{"id":53,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"NTET 2024","stem":"<p><b>Assertion (A):</b> Use of ICT makes teaching-learning and assessment easy and innovative.</p><p><b>Reason (R):</b> ICT includes both hardware and software technologies.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":1,"expl":"Both are true, but the make-up of ICT does not explain why it makes teaching easier."},
+{"id":54,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"","stem":"<p><b>Assertion (A):</b> Asynchronous online learning is convenient for working professionals.</p><p><b>Reason (R):</b> Asynchronous online learning requires all learners to be online at the same time.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":2,"expl":"Asynchronous learning can be done at any time. Being online together describes synchronous learning."},
+{"id":55,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"NTET 2025","stem":"Which of the following refers to the software and online devices and environment that adjust to individual needs?","options":["Presentation package","Adaptive learning technologies","Web 2.0","Mobile app"],"correct":1,"expl":"Adaptive technologies change the content or pace to suit each learner."},
+{"id":56,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"","stem":"Arrange the following tools in the order in which they became defining features of educational technology:<ul class=\"ql\"><li><b>A.</b> CD-ROM and educational software</li><li><b>B.</b> Artificial intelligence and virtual reality</li><li><b>C.</b> Blackboard and printed textbooks</li><li><b>D.</b> Learning Management Systems and mobile learning</li><li><b>E.</b> Overhead projector and educational television</li></ul>","options":["C, A, E, D, B","E, C, A, D, B","C, E, A, D, B","C, E, D, A, B"],"correct":2,"expl":"Traditional, audio-visual, computer-assisted, digital, then intelligent and immersive."},
+{"id":57,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"NTET 2025","stem":"Which of the following refers to expandable, on-demand services and tools that serve users via the Internet from a specialized data center and that are not installed on users' devices?","options":["Augmented Reality","Learning Management System","Cloud Computing","Client Management System"],"correct":2,"expl":"Cloud computing delivers services from remote data centres over the Internet."},
+{"id":58,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"","stem":"<p><b>Statement I:</b> With IMAP, a user can read the same mailbox from more than one device.</p><p><b>Statement II:</b> SMTP is mainly used to receive e-mail from the server.</p>Choose the most appropriate answer:","options":["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],"correct":2,"expl":"IMAP keeps mail on the server and synchronises devices. SMTP is used to send mail."},
+{"id":59,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"NTET 2026","stem":"The National Repository of Open Educational Resources (NROER) was developed by:","options":["NCERT","NIEPA","NITTTR","NPTEL"],"correct":0,"expl":"NROER was developed by CIET, a unit of NCERT."},
+{"id":60,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"","stem":"Which of the following are learner-centred methods?<ul class=\"ql\"><li><b>A.</b> Problem-based learning</li><li><b>B.</b> Dictation of notes</li><li><b>C.</b> Role play</li><li><b>D.</b> Peer teaching</li><li><b>E.</b> Formal lecture</li></ul>","options":["A and B only","B and E only","C, D and E only","A, C and D only"],"correct":3,"expl":"In PBL, role play and peer teaching the learner is active. Dictation and formal lecture are teacher-centred."},
+{"id":61,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"NTET 2026","stem":"Arrange the following in order of increasing size.<ul class=\"ql\"><li><b>A.</b> Tera Byte</li><li><b>B.</b> Exa Byte</li><li><b>C.</b> Peta Byte</li><li><b>D.</b> Zetta Byte</li><li><b>E.</b> Giga Byte</li></ul>","options":["E, A, C, D, B","A, E, B, C, D","E, A, C, B, D","D, A, B, E, C"],"correct":2,"expl":"Giga, Tera, Peta, Exa, Zetta."},
+{"id":62,"unit":5,"sub":"Unit 5 · Educational Technologies","src":"","stem":"A department wants ONE platform on which teachers can upload notes, collect assignments, conduct quizzes and track the progress of each student. The most suitable choice is a:","options":["Learning Management System","Video-conferencing tool","Presentation package","Search engine"],"correct":0,"expl":"An LMS combines content, assignments, quizzes and progress records."},
+{"id":63,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"NTET 2024","stem":"Which statement is not correct with respect to brain development in humans?","options":["The synaptic connections are dynamic.","Amygdala is important in recall of new information.","Axon and dendrites are part of neuron.","Cerebellum relates with coordination."],"correct":1,"expl":"Recall of new information depends on the hippocampus. The amygdala is concerned with emotions."},
+{"id":64,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"","stem":"Match List I with List II:<table class=\"qt\"><tr><th>Family of theories</th><th>Central idea</th></tr><tr><td><b>A.</b> Behaviourist</td><td><b>I.</b> Learners build knowledge from experience</td></tr><tr><td><b>B.</b> Cognitive</td><td><b>II.</b> Behaviour is shaped by reinforcement</td></tr><tr><td><b>C.</b> Constructivist</td><td><b>III.</b> People learn by observing models</td></tr><tr><td><b>D.</b> Social-cognitive</td><td><b>IV.</b> Learning is the mental processing of information</td></tr></table>","options":["A-II, B-IV, C-I, D-III","A-IV, B-II, C-III, D-I","A-I, B-III, C-II, D-IV","A-III, B-I, C-IV, D-II"],"correct":0,"expl":"Behaviourists stress reinforcement, cognitivists mental processing, constructivists knowledge building, and social-cognitive theorists modelling."},
+{"id":65,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"NTET 2024","stem":"<p><b>Assertion (A):</b> Vygotsky assumed that every function in a child's cultural development appears twice: interpsychological first and then intrapsychological.</p><p><b>Reason (R):</b> Because all the higher functions originate as actual relations between human individuals.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":0,"expl":"Higher functions begin between people, so they appear first at the social level and then within the individual."},
+{"id":66,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"","stem":"Arrange the following bases of moral reasoning in the order of Kohlberg's stages, from lowest to highest:<ul class=\"ql\"><li><b>A.</b> Maintaining law and order</li><li><b>B.</b> Avoiding punishment</li><li><b>C.</b> Honouring a social contract</li><li><b>D.</b> Personal gain through exchange</li><li><b>E.</b> Winning approval from others</li></ul>","options":["D, B, E, A, C","B, E, D, A, C","B, D, A, E, C","B, D, E, A, C"],"correct":3,"expl":"Punishment, exchange, approval, law and order, social contract. Universal ethical principles form the final stage."},
+{"id":67,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"NTET 2025","stem":"Knowing that someone grew up before mobiles existed is an example of understanding someone based on their:","options":["Exosystem","Microsystem","Mesosystem","Chronosystem"],"correct":3,"expl":"The chronosystem covers the influence of time and historical change."},
+{"id":68,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"","stem":"<p><b>Assertion (A):</b> The cerebellum coordinates balance and movement.</p><p><b>Reason (R):</b> The occipital lobe processes visual information.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":1,"expl":"Both statements are true, but the function of the occipital lobe does not explain that of the cerebellum."},
+{"id":69,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"NTET 2025","stem":"Arrange the following definitions of Psychology in chronological order:<ul class=\"ql\"><li><b>A.</b> Psychology as the science of soul</li><li><b>B.</b> Psychology as the science of mind</li><li><b>C.</b> Psychology as the science of consciousness</li><li><b>D.</b> Psychology as the science of behavior</li></ul>","options":["B, C, A, D","A, B, C, D","A, B, D, C","B, A, C, D"],"correct":1,"expl":"Soul, mind, consciousness, behaviour."},
+{"id":70,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"","stem":"<p><b>Statement I:</b> According to Vygotsky, learning through social interaction can lead to cognitive development.</p><p><b>Statement II:</b> According to Piaget, children construct knowledge through their own activity.</p>Choose the most appropriate answer:","options":["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],"correct":0,"expl":"Vygotsky stressed social interaction. Piaget stressed the child's own exploration."},
+{"id":71,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"NTET 2025","stem":"Schema Theory in psychology is primarily associated with the work of which psychologists?<ul class=\"ql\"><li><b>A.</b> Frederic Bartlett</li><li><b>B.</b> Vygotsky</li><li><b>C.</b> Bronfenbrenner</li><li><b>D.</b> Jean Piaget</li><li><b>E.</b> Robert Sears</li></ul>","options":["C and E only","A and D only","D and E only","B and D only"],"correct":1,"expl":"Bartlett used schemas to explain memory. Piaget used them to explain cognitive development."},
+{"id":72,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"","stem":"Which of the following belong to the macrosystem in Bronfenbrenner's theory?<ul class=\"ql\"><li><b>A.</b> Cultural beliefs</li><li><b>B.</b> National laws and policies</li><li><b>C.</b> The child's peer group</li><li><b>D.</b> Customs of the society</li><li><b>E.</b> Meetings between parents and teachers</li></ul>","options":["A, C and D only","A, B and D only","B, C and E only","D and E only"],"correct":1,"expl":"The macrosystem is culture, laws and customs. Peers are in the microsystem and parent-teacher meetings are in the mesosystem."},
+{"id":73,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"NTET 2026","stem":"Which is NOT correct in terms of distinctive features of learning?","options":["It is an ability to bring relatively permanent changes in behaviour","It is a universal phenomenon and limited to time process","It is purposive and goal-directed","It transfers ability from one situation to another"],"correct":1,"expl":"Learning is universal and lifelong. It is not limited by time."},
+{"id":74,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"","stem":"A student who has learnt to interpret one type of graph finds it easier to learn a second type. This is an example of:","options":["Negative transfer of learning","Zero transfer of learning","Positive transfer of learning","Extinction of learning"],"correct":2,"expl":"Earlier learning helps later learning, so the transfer is positive."},
+{"id":75,"unit":6,"sub":"Unit 6 · Educational Psychology","src":"NTET 2026","stem":"Which of the following are core components of cognition?<ul class=\"ql\"><li><b>A.</b> Perception</li><li><b>B.</b> Attention</li><li><b>C.</b> Understanding</li><li><b>D.</b> Height growth</li><li><b>E.</b> Memory</li></ul>","options":["A, B and D only","B, C, D and E only","A, B, C and E only","B, C and E only"],"correct":2,"expl":"Perception, attention, understanding and memory are mental processes. Height growth is physical."},
+{"id":76,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"NTET 2024","stem":"<p><b>Statement I:</b> Andragogic classes and teaching learning methods vary significantly from pedagogic methods.</p><p><b>Statement II:</b> As andragogy is concerned with adult learners, the teachers/trainers need NOT ensure 'hands-on experience' for the adult learners.</p>Choose the most appropriate answer:","options":["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],"correct":2,"expl":"Andragogic methods do differ. Adults need hands-on experience, so Statement II is incorrect."},
+{"id":77,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"","stem":"Match List I with List II:<table class=\"qt\"><tr><th>Knowles' assumption</th><th>Behaviour of the adult learner</th></tr><tr><td><b>A.</b> Need to know</td><td><b>I.</b> Learns when a real-life role demands it</td></tr><tr><td><b>B.</b> Self-concept</td><td><b>II.</b> Prefers problems to subjects</td></tr><tr><td><b>C.</b> Readiness to learn</td><td><b>III.</b> Wants to direct his or her own learning</td></tr><tr><td><b>D.</b> Orientation to learning</td><td><b>IV.</b> Asks why a topic should be learnt</td></tr></table>","options":["A-III, B-IV, C-II, D-I","A-I, B-II, C-IV, D-III","A-II, B-I, C-III, D-IV","A-IV, B-III, C-I, D-II"],"correct":3,"expl":"Each assumption has its own trait: the reason, self-direction, real-life need, and problem-centredness."},
+{"id":78,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"NTET 2024","stem":"Match List I with List II:<table class=\"qt\"><tr><th>List I</th><th>List II</th></tr><tr><td><b>A.</b> In andragogy, learning topics are organized around …</td><td><b>I.</b> Trainer is adaptable, sincere and takes interest in learners.</td></tr><tr><td><b>B.</b> In adult learning, the learner is …</td><td><b>II.</b> Life/work situation rather than subject matter units.</td></tr><tr><td><b>C.</b> In adult education, the pace and timing is …</td><td><b>III.</b> Self-motivated and self-directed.</td></tr><tr><td><b>D.</b> In adult trainers, essential characteristic is …</td><td><b>IV.</b> Influenced by adult learners, availability of time.</td></tr></table>","options":["A-I, B-II, C-IV, D-III","A-II, B-III, C-IV, D-I","A-II, B-III, C-I, D-IV","A-III, B-IV, C-I, D-II"],"correct":1,"expl":"Topics follow life situations, the learner is self-directed, timing follows the adult's availability, and the trainer is adaptable."},
+{"id":79,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"","stem":"Arrange the following events in the development of andragogy in chronological order:<ul class=\"ql\"><li><b>A.</b> Knowles popularises andragogy in the United States</li><li><b>B.</b> Rosenstock reintroduces the term in Germany</li><li><b>C.</b> Kapp uses the term 'Andragogik' in Germany</li><li><b>D.</b> Lindeman publishes The Meaning of Adult Education</li></ul>","options":["C, B, D, A","B, C, D, A","C, D, B, A","D, C, B, A"],"correct":0,"expl":"Kapp (1833), Rosenstock (1921), Lindeman (1926), Knowles (from 1968)."},
+{"id":80,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"NTET 2025","stem":"Which one is not a characteristic of andragogy?","options":["Collaboration and discussion","Reflective practice","Self-directed learning","Standardized assessment and evaluation"],"correct":3,"expl":"Andragogy favours flexible assessment and self-evaluation over standardized testing."},
+{"id":81,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"","stem":"<p><b>Assertion (A):</b> Adult learners engage better with tasks related to their own work.</p><p><b>Reason (R):</b> Adult learners depend completely on the teacher to decide what they should learn.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":2,"expl":"Relevance motivates adults. They are self-directing, so the reason is false."},
+{"id":82,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"NTET 2025","stem":"Which of the following hypotheses were formulated by Knowles (1980) regarding andragogy?<ul class=\"ql\"><li><b>A.</b> Adults approach learning as judgmental</li><li><b>B.</b> Adults approach learning as problem-solving</li><li><b>C.</b> Adults learn most effectively when the issue is of immediate importance</li><li><b>D.</b> Adults must learn by experience</li><li><b>E.</b> Adults must understand why they must learn anything</li></ul>","options":["A, B, C and E only","A, B, D and E only","B, C, D and E only","A, B, C and D only"],"correct":2,"expl":"Problem-solving, immediate importance, experience and knowing why are Knowles' ideas. Being judgmental is not."},
+{"id":83,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"","stem":"<p><b>Statement I:</b> Self-directed learning means that the learner must study without help from anyone.</p><p><b>Statement II:</b> In self-directed learning, the learner takes the main responsibility for goals, resources and evaluation.</p>Choose the most appropriate answer:","options":["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],"correct":3,"expl":"Self-directed learners may take help. What matters is that they take responsibility."},
+{"id":84,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"NTET 2026","stem":"'An adult learning programme emphasizes learner's prior experiences by incorporating peer discussions, case analysis and reflective activities.' Which characteristic feature of andragogy is prominently reflected here?","options":["Readiness to learn","Learner's self-respect","Role of experience","Need to learn"],"correct":2,"expl":"The programme uses what learners have already experienced as a resource."},
+{"id":85,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"","stem":"Which of the following strategies are appropriate for adult learners?<ul class=\"ql\"><li><b>A.</b> Discussing cases from their own practice</li><li><b>B.</b> Offering a choice of project topics</li><li><b>C.</b> Keeping the purpose of the session undisclosed</li><li><b>D.</b> Asking them to keep a reflective journal</li><li><b>E.</b> Allowing no questions until the end of the course</li></ul>","options":["A and C only","B, C and E only","A, B and D only","C, D and E only"],"correct":2,"expl":"Cases, choice and reflection respect adult experience and autonomy. Hiding the purpose and blocking questions do not."},
+{"id":86,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"NTET 2026","stem":"Suppose an educational institution plans to redesign its curriculum based on giving importance to heutagogy approaches. Which of the following strategies would be most appropriate?","options":["Prescribing detailed theory and fixed assessments","Encouraging learners to co-create learning materials and assessment methods","Introducing standardized teaching approaches","Emphasizing technology-based lecturing in classrooms"],"correct":1,"expl":"Heutagogy is self-determined learning, so learners help to decide content and assessment."},
+{"id":87,"unit":7,"sub":"Unit 7 · Andragogy in Education","src":"","stem":"Working doctors are leaving an evening course because classes clash with hospital duty and family responsibilities. The MOST appropriate response is to:","options":["Introduce a stricter attendance penalty","Offer flexible timings and recorded sessions","Increase the length of each session","Add more compulsory written tests"],"correct":1,"expl":"The obstacle is competing roles and lack of time, so flexibility addresses the cause."},
+{"id":88,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"NTET 2024","stem":"Match List I with List II:<table class=\"qt\"><tr><th>List I</th><th>List II</th></tr><tr><td><b>A.</b> Factual questions</td><td><b>I.</b> Reflection</td></tr><tr><td><b>B.</b> Practical based questions</td><td><b>II.</b> Analysis</td></tr><tr><td><b>C.</b> Questioning one's own practices</td><td><b>III.</b> Memory</td></tr><tr><td><b>D.</b> Comparing and contrasting</td><td><b>IV.</b> Application</td></tr></table>","options":["A-II, B-IV, C-III, D-I","A-IV, B-III, C-II, D-I","A-I, B-II, C-III, D-IV","A-III, B-IV, C-I, D-II"],"correct":3,"expl":"Facts test memory, practical questions test application, questioning one's practice is reflection, and comparing is analysis."},
+{"id":89,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"","stem":"Match List I with List II:<table class=\"qt\"><tr><th>Concept</th><th>Meaning</th></tr><tr><td><b>A.</b> Banking model</td><td><b>I.</b> Reflection joined with action</td></tr><tr><td><b>B.</b> Problem-posing education</td><td><b>II.</b> Teacher and students learn through dialogue</td></tr><tr><td><b>C.</b> Conscientization</td><td><b>III.</b> Critical awareness of social reality</td></tr><tr><td><b>D.</b> Praxis</td><td><b>IV.</b> Students receive and store information passively</td></tr></table>","options":["A-IV, B-II, C-III, D-I","A-II, B-IV, C-I, D-III","A-III, B-I, C-IV, D-II","A-I, B-III, C-II, D-IV"],"correct":0,"expl":"These are Freire's key ideas: passive storing, dialogue, critical awareness, and reflection with action."},
+{"id":90,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"NTET 2024","stem":"Arrange the following levels of affective domain in correct sequence:<ul class=\"ql\"><li><b>A.</b> Value complex</li><li><b>B.</b> Receiving</li><li><b>C.</b> Valuing</li><li><b>D.</b> Organization</li><li><b>E.</b> Responding</li></ul>","options":["B, C, A, D, E","C, D, A, B, E","B, E, C, D, A","D, C, E, B, A"],"correct":2,"expl":"Receiving, responding, valuing, organization, value complex (characterization)."},
+{"id":91,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"","stem":"Arrange the following thinkers in chronological order, from the earliest to the most recent:<ul class=\"ql\"><li><b>A.</b> Rousseau</li><li><b>B.</b> Dewey</li><li><b>C.</b> Socrates</li><li><b>D.</b> Froebel</li><li><b>E.</b> Comenius</li></ul>","options":["C, A, E, D, B","E, C, A, D, B","C, E, D, A, B","C, E, A, D, B"],"correct":3,"expl":"Socrates (ancient Greece), Comenius (17th century), Rousseau (18th), Froebel (early 19th), Dewey (late 19th to 20th)."},
+{"id":92,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"NTET 2025","stem":"The ability to use new and creative applications of prior knowledge and skills is known as:","options":["Analysis","Understanding","Remembering","Synthesis"],"correct":3,"expl":"Synthesis combines earlier knowledge into something new."},
+{"id":93,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"","stem":"<p><b>Assertion (A):</b> 'The student will know the anatomy of the heart' is a weak learning objective.</p><p><b>Reason (R):</b> The verb 'know' does not describe an observable and measurable action.</p>Choose the most appropriate answer:","options":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],"correct":0,"expl":"An objective needs a verb such as 'list' or 'label', whose performance can be observed."},
+{"id":94,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"NTET 2025","stem":"The word 'Pedagogy' is derived from a Greek word, which literally means:","options":["To educate the child","To lead the child","To mentor the child","To recognize the child"],"correct":1,"expl":"The Greek roots are pais (child) and agogos (leader)."},
+{"id":95,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"","stem":"<p><b>Statement I:</b> Pedagogy is concerned only with the transmission of content.</p><p><b>Statement II:</b> Pedagogy includes the choice of methods, assessment and teacher-learner interaction.</p>Choose the most appropriate answer:","options":["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],"correct":3,"expl":"Pedagogy covers the whole teaching-learning process, not content alone."},
+{"id":96,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"NTET 2026","stem":"The innovative pedagogy propagated by Gloria Ladson-Billings and Geneva Gay is:","options":["Critical Pedagogy","Culturally Responsive Pedagogy","Microlearning method","Problem posed pedagogy"],"correct":1,"expl":"Both are known for teaching that uses and respects learners' cultural backgrounds."},
+{"id":97,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"","stem":"Which of the following action verbs indicate the 'Analyse' level of the revised Bloom's taxonomy?<ul class=\"ql\"><li><b>A.</b> Differentiate</li><li><b>B.</b> List</li><li><b>C.</b> Deconstruct</li><li><b>D.</b> Recall</li><li><b>E.</b> Organise</li></ul>","options":["A, B and D only","A, C and E only","B, C and D only","B, D and E only"],"correct":1,"expl":"Differentiating, deconstructing and organising all break material into parts and show how they relate. List and recall belong to the Remember level."},
+{"id":98,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"NTET 2026","stem":"What are the process levels from lower to higher order in cognitive domain as per Revised Bloom's Taxonomy, after commencing with the level 'remember'?<ul class=\"ql\"><li><b>A.</b> Evaluate</li><li><b>B.</b> Understand</li><li><b>C.</b> Create</li><li><b>D.</b> Analyze</li><li><b>E.</b> Apply</li></ul>","options":["A, C, D, E, B","A, B, C, D, E","B, C, E, D, A","B, E, D, A, C"],"correct":3,"expl":"Remember, Understand, Apply, Analyze, Evaluate, Create."},
+{"id":99,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"","stem":"'Given a manikin, the student will perform chest compressions at the correct rate for two minutes.' In the ABCD format, the words 'Given a manikin' represent the:","options":["Audience","Behaviour","Condition","Degree"],"correct":2,"expl":"The condition states the circumstances or equipment under which the behaviour is performed."},
+{"id":100,"unit":8,"sub":"Unit 8 · Learning &amp; Pedagogy","src":"","stem":"Which of the following is NOT a feature of inquiry-based pedagogy?","options":["Learning begins with a question","Learners collect and examine evidence","Learners draw their own conclusions","The teacher supplies all the answers at the beginning"],"correct":3,"expl":"In inquiry-based pedagogy learners move from a question to understanding through investigation."}
 ];
-
-const SUBMODULES = [
-  "U6.4 Adaptation",
-  "U6.4 Sensorimotor Stage",
-  "U6.4 Preoperational Stage",
-  "U6.4 Order of Stages",
-  "U6.4 Formal Operational Stage",
-  "U6.5 Zone of Proximal Development",
-  "U6.5 Scaffolding",
-  "U6.5 Language and Thought",
-  "U6.5 Modes of Representation",
-  "U6.5 Curriculum",
-  "U6.6 Exosystem",
-  "U6.6 Mesosystem",
-  "U6.6 Microsystem",
-  "U6.6 Self-Development",
-  "U6.6 Moral Development"
-];
+const UNITS = [1,2,3,4,5,6,7,8];
 
 let currentIdx = 0;
 let answered = []; // index of selected option per question (-1 = unanswered)
 let correctCount = 0;
+
+const SAVE_KEY = 'ntet-grand-quiz-1';
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ i: currentIdx, a: answered })); } catch (e) {} }
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+    return s && Array.isArray(s.a) && s.a.length === QUESTIONS.length && s.a.some(x => x !== -1) ? s : null;
+  } catch (e) { return null; }
+}
+function offerResume() {
+  const s = load(), b = document.getElementById('resumeBtn');
+  const done = s ? s.a.filter(x => x !== -1).length : 0;
+  const show = done > 0 && done < QUESTIONS.length;
+  b.style.display = show ? 'inline-block' : 'none';
+  if (show) b.textContent = 'Resume (' + done + ' of ' + QUESTIONS.length + ' done)';
+}
+function resumeQuiz() {
+  const s = load(); if (!s) return;
+  answered = s.a;
+  correctCount = answered.filter((x, i) => x === QUESTIONS[i].correct).length;
+  currentIdx = answered.indexOf(-1);
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quizShell').classList.add('active');
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
 
 function startQuiz() {
   document.getElementById('welcome').style.display = 'none';
@@ -779,7 +762,7 @@ function renderQuestion() {
   document.getElementById('sectionTag').innerHTML = q.sub;
   document.getElementById('stem').innerHTML = q.stem;
 
-  const letters = ['A', 'B', 'C', 'D'];
+  const letters = ['1', '2', '3', '4'];
   const optionsHtml = q.options.map((opt, i) => `
     <li>
       <button class="option" data-idx="${i}" onclick="selectOption(${i})">
@@ -804,6 +787,7 @@ function selectOption(idx) {
   const q = QUESTIONS[currentIdx];
   const isCorrect = idx === q.correct;
   if (isCorrect) correctCount++;
+  save();
 
   const buttons = document.querySelectorAll('#options .option');
   buttons.forEach((btn, i) => {
@@ -817,7 +801,7 @@ function selectOption(idx) {
   const fbText = document.getElementById('feedbackText');
   fb.classList.add('active', isCorrect ? 'right' : 'wrong');
   fbHeading.textContent = isCorrect ? '✓ Correct' : '✗ Not quite';
-  const correctLetter = ['A', 'B', 'C', 'D'][q.correct];
+  const correctLetter = ['1', '2', '3', '4'][q.correct];
   fbText.innerHTML = isCorrect
     ? `<em>${q.expl}</em>`
     : `Correct answer: <strong>${correctLetter}. ${q.options[q.correct]}</strong><br><em>${q.expl}</em>`;
@@ -847,7 +831,7 @@ function showResults() {
   document.getElementById('scorePercent').textContent = `${pct}%`;
 
   // Unit breakdown
-  ['U6.4', 'U6.5', 'U6.6'].forEach((unit, k) => {
+  UNITS.forEach((unit, k) => {
     let right = 0, total = 0;
     QUESTIONS.forEach((q, i) => {
       if (q.unit !== unit) return;
@@ -859,34 +843,13 @@ function showResults() {
   });
 
 
-  // Submodule breakdown
-  const subScores = {};
-  SUBMODULES.forEach(s => subScores[s] = { correct: 0, total: 0 });
-  for (let i = 0; i < QUESTIONS.length; i++) {
-    const s = QUESTIONS[i].sub;
-    if (subScores[s]) {
-      subScores[s].total++;
-      if (answered[i] === QUESTIONS[i].correct) subScores[s].correct++;
-    }
-  }
-  const rowsHtml = SUBMODULES.map(s => {
-    const r = subScores[s];
-    return `
-      <div class="submodule-row">
-        <span class="name">${s}</span>
-        <span class="result">${r.correct}/${r.total}</span>
-      </div>
-    `;
-  }).join('');
-  document.getElementById('submoduleRows').innerHTML = rowsHtml;
-
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function showReview() {
   document.getElementById('resultsShell').classList.remove('active');
   document.getElementById('reviewShell').classList.add('active');
-  const letters = ['A', 'B', 'C', 'D'];
+  const letters = ['1', '2', '3', '4'];
   const html = QUESTIONS.map((q, i) => {
     const picked = answered[i];
     const correct = picked === q.correct;
@@ -902,7 +865,7 @@ function showReview() {
     }
     return `
       <div class="review-item ${cls}">
-        <div class="review-meta">Q${q.id} · ${q.sub}</div>
+        <div class="review-meta">Q${q.id} · ${q.sub}${q.src ? " · " + q.src : ""}</div>
         <div class="review-stem">${q.stem}</div>
         ${answerLine}
         <div class="review-expl">${q.expl}</div>
@@ -917,8 +880,10 @@ function restartQuiz() {
   document.getElementById('resultsShell').classList.remove('active');
   document.getElementById('reviewShell').classList.remove('active');
   document.getElementById('welcome').style.display = '';
+  offerResume();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+offerResume();
 </script>
 </body>
 </html>
