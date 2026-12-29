@@ -25,6 +25,13 @@
   hr { width: 72px; height: 2px; border: 0; background: #C9A24B; margin: 24px auto; }
   .name { font-size: 26px; font-weight: 600; line-height: 1.3; }
   .cred { font-size: 20px; line-height: 1.5; color: #55603F; }
+  .contact { margin-top: 28px; }
+  .contact a {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 44px; font-size: 20px; color: #2F3D1C; text-decoration: none;
+  }
+  .contact a:hover, .contact a:focus-visible { text-decoration: underline; }
+  .contact svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #A17E2C; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 </head>
 <body>
@@ -35,6 +42,10 @@
   <p class="name">Dr. Vimal Vijayan</p>
   <p class="cred">BAMS, MD (Kriya Sharira)</p>
   <p class="cred">NTET Faculty</p>
+  <div class="contact">
+    <a href="https://wa.me/917012898502" aria-label="WhatsApp +91 70128 98502"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4a8.6 8.6 0 1 1 3.2 3.1z"/><path d="M9 8.2c-.6 3.400 3.300 7.200 6.700 6.700l.5-1.900-2-.9-.9 1c-1.200-.5-2-1.300-2.500-2.500l1-.9-.9-2z"/></svg>+91 70128 98502</a>
+    <a href="mailto:ntetonline@gmail.com" aria-label="Email ntetonline@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.500"/><path d="M3.500 6l8.500 7 8.500-7"/></svg>ntetonline@gmail.com</a>
+  </div>
 </main>
 </body>
 </html>
